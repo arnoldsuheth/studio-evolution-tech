@@ -30,7 +30,8 @@ while($true){
       continue
     }
     # consulta rápido (4 s) quando o app está aberto; devagar (30 s) quando ninguém usa; pausado: 2 min
-    if(-not $r.ativo){ Start-Sleep -Seconds 120 } elseif($r.rapido){ Start-Sleep -Seconds 4 } else { Start-Sleep -Seconds 30 }
+    # sem chave ou pausado: espera mais (60 s), mas fica rápido enquanto o app está aberto para a ativação valer na hora
+    if($r.rapido){ Start-Sleep -Seconds 4 } elseif(-not $r.ativo){ Start-Sleep -Seconds 60 } else { Start-Sleep -Seconds 30 }
   }catch{
     Lite-Log ("sem conexão: " + $_.Exception.Message); Start-Sleep -Seconds 30
   }

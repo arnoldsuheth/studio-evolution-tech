@@ -18,13 +18,14 @@ header{padding:18px 20px 10px}
 .dot{width:10px;height:10px;border-radius:50%;background:#555}.on .dot{background:var(--vd);box-shadow:0 0 10px var(--vd)}
 .est{margin-left:auto;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mute)}.on .est{color:var(--vd)}
 .bar{height:6px;background:var(--linha);border-radius:9px;margin:12px 0 7px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff8a2a,#ffc07a);transition:width .6s}
-.pm{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}
+.pm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:11px;color:var(--mute)}.pm span{white-space:nowrap}
 h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:18px 20px 10px;color:var(--mute)}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
 .b{display:flex;gap:10px;align-items:center;padding:13px 12px;text-align:left;border-radius:14px}.b:active{transform:scale(.98)}
 .b b{display:block;font-size:13px}.b small{display:block;font-size:11px;color:#8a9099}
 .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--lj);color:#1a1208}.ic svg{width:19px;height:19px}
 .off{opacity:.45}.b.fila .ic{animation:pulsa 1s infinite alternate}@keyframes pulsa{to{opacity:.4}}
+.ativa{margin:10px 16px 0;padding:14px;border-color:#ff8a2a66;font-size:13px}.ativa b{color:var(--lj);font-size:15px}.ativa small{display:block;color:#c9cdd3;margin-top:2px}.ativa-l{display:flex;gap:8px;margin-top:10px}.ativa-l input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--linha);background:#141518;color:var(--txt);font:700 15px ui-monospace,Consolas,monospace;letter-spacing:.06em;outline:none;text-transform:uppercase}.ativa-l input:focus{border-color:var(--lj)}.ativa-l button{padding:0 16px;border-radius:10px;background:var(--lj);color:#1a1208;font-weight:800}.ativa .msg{margin-top:8px;text-align:left}
 .pausa{margin:10px 16px 0;padding:12px 14px;border-color:#ff5c5c66;font-size:13px}.pausa b{color:var(--vm)}.pausa small{display:block;color:#c9cdd3;margin-top:2px}
 .ult{margin:14px 16px;padding:11px 14px;font-size:12px}.ult span{display:block;color:#8a9099;font-size:10px;text-transform:uppercase}
 .srch{display:block;width:calc(100% - 32px);margin:6px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--txt);font:inherit;outline:none}
@@ -60,6 +61,7 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
  body.solo{display:block}body.solo main header{display:block}body.solo #lado,body.solo #direita{display:none!important}#ligar{max-width:440px;margin:40px auto}
 }
 #lado,#direita{display:none}
+html{background-color:#0c0d0f!important}
 </style></head><body>
 <aside id="lado"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div>
 <button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aAgenda">Agenda</button></aside>
@@ -75,7 +77,9 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
  <header><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div></header>
  <div class="card pc" id="pcBox"><div class="pt"><span class="dot"></span><b id="pcNome">Meu PC</b><span class="est" id="pcEst">...</span></div>
  <div class="bar"><i id="pcBar"></i></div><div class="pm"><span id="pcDisco">Disco: ...</span><span id="pcVisto"></span></div></div>
- <div class="card pausa" id="pausa" hidden><b>AI Node Lite pausado</b><small>Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
+ <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
+ <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
+  <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
  <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
  <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b></div>
 </section>
@@ -147,9 +151,13 @@ function online(){return est&&est.pc.visto_em&&(new Date(est.pc.agora)-new Date(
 const vistos=new Set();let primeira=true;
 function desenha(){
  const p=est.pc,on=online(),i=p.info||{};
- $('#pcNome').textContent=p.nome;$('#pausa').hidden=p.ativo!==false;$('#pcBox').classList.toggle('on',on);$('#pcEst').textContent=on?'ligado':'desligado';
+ $('#pcNome').textContent=p.nome;const lic=(est.licenca||{}).status||'ok';
+ $('#ativa').hidden=lic!=='sem';
+ const bloq=p.ativo===false||lic==='pausada'||lic==='vencida';$('#pausa').hidden=!bloq;
+ if(lic==='vencida'){$('#pausaT').textContent='Sua chave venceu';$('#pausaM').textContent='Os botões voltam quando a assinatura for renovada. Fale com o Studio Evolution Tech.'}
+ else{$('#pausaT').textContent='AI Node Lite pausado';$('#pausaM').textContent='Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.'}$('#pcBox').classList.toggle('on',on);$('#pcEst').textContent=on?'ligado':'desligado';
  if(i.total){$('#pcBar').style.width=Math.round((1-i.livre/i.total)*100)+'%';$('#pcDisco').textContent=`Disco: ${tam(i.livre)} livres de ${tam(i.total)}`}
- $('#pcVisto').textContent=on?'':(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou');
+ const L=est.licenca||{};$('#pcVisto').textContent=!on?(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou'):(L.vence_em?'Plano '+L.plano+' até '+L.vence_em.split('-').reverse().join('/'):'');
  const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u)$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro'})[u.status]}`;
  const html=ps.length?ps.map(x=>`<div class="card pd"><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro'})[x.status]}</span>${NOME[x.botao]||x.botao}<small>${quando(x.criado_em)}</small>${x.resultado?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:''}</div>`).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
  $$('.lp').forEach(e=>e.innerHTML=html);
@@ -168,6 +176,10 @@ async function ligar(){const c=ins.map(x=>x.value).join('');if(c.length<6){$('#m
  try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg});if(!r.ok){$('#msgL').textContent=r.erro;ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
  catch(e){$('#msgL').textContent='Sem conexão. Tente de novo.'}$('#bLigar').disabled=false}
 $('#bLigar').onclick=ligar;
+/* Ativar a chave de licença pelo celular */
+async function ativar(){const c=$('#chaveIn').value.trim();if(c.replace(/[^A-Za-z0-9]/g,'').length<8){$('#msgA').textContent='Digite a chave completa.';return}
+ $('#bAtivar').disabled=true;$('#msgA').textContent='';try{const r=await rpc('lite_cel_ativar',{p_cel:eu.cel,p_segredo:eu.seg,p_codigo:c});if(r.ok){aviso('Chave ativada! Plano '+r.plano+'.');$('#chaveIn').value='';atualiza()}else $('#msgA').textContent=r.erro}catch(e){$('#msgA').textContent='Sem conexão. Tente de novo.'}$('#bAtivar').disabled=false}
+$('#bAtivar').onclick=ativar;$('#chaveIn').onkeydown=e=>{if(e.key==='Enter')ativar()};
 function sair(sozinho){localStorage.removeItem(GUARDA);eu=null;est=null;clearInterval(timer);inicio();if(sozinho)aviso('Este celular foi desligado do PC.')}
 $('#bSair').onclick=()=>{if(confirm('Desligar este celular do PC? Para usar de novo, gere outro código no PC.'))sair()};
 function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar()}

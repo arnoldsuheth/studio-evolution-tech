@@ -1,6 +1,6 @@
 ﻿# AI Node Lite - partes usadas por todos os arquivos (endereço da caixa de recados e leitura da configuração)
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$LiteVersao = '0.2.1'
+$LiteVersao = '0.3.0'
 $LiteUrl    = 'https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/'
 $LiteChave  = 'sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc'   # chave pública: sozinha não abre nada
 $LiteApp    = 'https://www.studioevolutiontech.com.br/ainodelite/'
