@@ -1,0 +1,80 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
+<link rel="icon" href="icone-32.png"><link rel="apple-touch-icon" href="icone-180.png">
+<title>AI Node Lite · Painel de clientes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html{background-color:#0c0d0f}
+:root{--card:#1d1f24;--linha:#2c2f36;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c;--vm:#ff5c5c}
+html,body{min-height:100%;background:radial-gradient(ellipse at 50% -10%,#34373e,#141518 55%,#0c0d0f) fixed;color:#f2f2f2;font:15px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif}
+body{padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+.topo{max-width:1100px;margin:0 auto 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lg{font:900 24px system-ui;background:linear-gradient(180deg,#fff,#9aa0a8);-webkit-background-clip:text;background-clip:text;color:transparent}.lg em{font-style:normal;-webkit-text-fill-color:var(--lj);color:var(--lj)}
+.mono{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--lj);text-transform:uppercase;margin-top:2px}
+.topo .acoes{margin-left:auto;display:flex;gap:8px}
+.sec{border:1px solid var(--linha);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer}
+main{max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px}
+.resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.resumo div{padding:12px 14px}.resumo b{display:block;font-size:26px;line-height:1.1}.resumo span{font-size:12px;color:var(--mute)}
+.lista{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.pc{padding:14px 16px}.l1{display:flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;background:#555;flex:none}.on .dot{background:var(--vd);box-shadow:0 0 10px var(--vd)}
+.pc h3{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.est{margin-left:auto;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mute);white-space:nowrap}.on .est{color:var(--vd)}.pausado .est{color:var(--vm)}
+.cli{display:flex;gap:8px;margin-top:10px}.cli input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid var(--linha);background:#141518;outline:none}.cli input:focus{border-color:var(--lj)}
+.dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:10px;font-size:12px;color:var(--mute)}.dados b{color:#f2f2f2;font-weight:600}
+.bts{display:flex;gap:8px;margin-top:12px}.bts button{flex:1;padding:10px;border-radius:10px;font-weight:800;cursor:pointer;border:1px solid var(--linha);background:#141518}
+.bt-pausar{color:var(--vm)}.bt-ativar{color:var(--vd)}
+.vazio{padding:24px;text-align:center;color:var(--mute)}
+/* entrada */
+.entrada{max-width:380px;margin:40px auto 0;padding:22px}.entrada h2{font-size:20px;margin-bottom:6px}.entrada p{color:#c9cdd3;font-size:14px}
+.entrada input{display:block;width:100%;margin-top:12px;padding:13px 14px;border-radius:12px;border:1px solid var(--linha);background:#141518;outline:none}.entrada input:focus{border-color:var(--lj)}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:12px;border:0;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;cursor:pointer}
+.msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--vm);text-align:center}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-120px);transition:transform .25s;z-index:20;padding:10px 16px;border-radius:99px;background:var(--lj);color:#1a1208;font-weight:700;font-size:13px}#toast.v{transform:translate(-50%,0)}
+@media(min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.resumo b{font-size:30px}}
+@media(min-width:1100px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body>
+<div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel de clientes</div></div>
+ <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
+<main>
+ <section class="card entrada" id="criar" hidden><h2>Crie a senha do painel</h2><p>Só você vai usar. Ela fica guardada de forma protegida e não aparece para ninguém, nem para o Claude.</p>
+  <input type="password" id="s1" placeholder="Senha (8 ou mais caracteres)" autocomplete="new-password"><input type="password" id="s2" placeholder="Repita a senha" autocomplete="new-password">
+  <button class="btn" id="bCriar">Criar senha</button><div class="msg" id="mC"></div></section>
+ <section class="card entrada" id="login" hidden><h2>Entrar no painel</h2><p>Digite a senha do painel do AI Node Lite.</p>
+  <input type="password" id="s0" placeholder="Senha" autocomplete="current-password"><button class="btn" id="bEntrar">Entrar</button><div class="msg" id="mL"></div></section>
+ <section id="painel" hidden><div class="resumo"><div class="card"><b id="rT">0</b><span>instalados</span></div><div class="card"><b id="rL">0</b><span>ligados</span></div><div class="card"><b id="rP">0</b><span>pausados</span></div></div><div class="lista" id="lista"></div></section>
+</main>
+<div id="toast"></div>
+<script>
+/* Painel do dono: lista os PCs dos clientes, mostra quem está ligado e permite pausar quem parar de pagar */
+const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',SESSAO='ainodelite_painel';
+const $=s=>document.querySelector(s);let senha=sessionStorage.getItem(SESSAO)||'',dados=null,timer=null;
+async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify(a||{})});if(!r.ok)throw new Error(await r.text());return r.json()}
+function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),2800)}
+function mostra(id){['criar','login','painel'].forEach(x=>$('#'+x).hidden=x!==id);$('#acoes').hidden=id!=='painel'}
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function quando(iso){if(!iso)return'ainda não';const d=new Date(iso),h=new Date(),hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
+const gb=b=>(b/1073741824).toFixed(0);
+async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
+function desenha(){const ag=new Date(dados.agora),pcs=dados.pcs;
+ const on=p=>p.visto_em&&ag-new Date(p.visto_em)<75000;
+ $('#rT').textContent=pcs.length;$('#rL').textContent=pcs.filter(on).length;$('#rP').textContent=pcs.filter(p=>!p.ativo).length;
+ $('#lista').innerHTML=pcs.length?pcs.map(p=>{const i=p.info||{};return `<div class="card pc ${on(p)?'on':''} ${p.ativo?'':'pausado'}">
+  <div class="l1"><span class="dot"></span><h3>${esc(p.nome)}</h3><span class="est">${p.ativo?(on(p)?'ligado':'desligado'):'pausado'}</span></div>
+  <div class="cli"><input value="${esc(p.obs)}" placeholder="De quem é este PC?" data-obs="${p.id}" maxlength="120"><button class="sec" data-salva="${p.id}">Salvar</button></div>
+  <div class="dados"><span>Visto: <b>${quando(p.visto_em)}</b></span><span>Instalado: <b>${quando(p.criado_em)}</b></span><span>Disco livre: <b>${i.total?gb(i.livre)+' de '+gb(i.total)+' GB':'aguardando'}</b></span><span>Versão: <b>${esc(i.versao||'aguardando')}</b></span><span>Celulares: <b>${p.celulares}</b></span><span>Pedidos: <b>${p.pedidos}</b></span></div>
+  <div class="bts">${p.ativo?`<button class="bt-pausar" data-ativo="0" data-id="${p.id}">Pausar</button>`:`<button class="bt-ativar" data-ativo="1" data-id="${p.id}">Reativar</button>`}</div></div>`}).join(''):'<div class="card vazio">Nenhum PC instalado ainda.</div>';
+ document.querySelectorAll('[data-salva]').forEach(b=>b.onclick=()=>muda(b.dataset.salva,null,document.querySelector(`[data-obs="${b.dataset.salva}"]`).value.trim()));
+ document.querySelectorAll('[data-ativo]').forEach(b=>b.onclick=()=>{const at=b.dataset.ativo==='1';if(at||confirm('Pausar este PC? O cliente não vai conseguir usar os botões até você reativar.'))muda(b.dataset.id,at,null)});
+}
+async function muda(id,ativo,obs){try{const r=await rpc('lite_admin_pc',{p_senha:senha,p_pc:id,p_ativo:ativo,p_obs:obs});aviso(r.ok?'Salvo.':r.erro);carrega()}catch(e){aviso('Sem conexão.')}}
+async function entrar(s){senha=s;const r=await rpc('lite_admin_lista',{p_senha:s}).catch(()=>null);if(!r){$('#mL').textContent='Sem conexão.';return}
+ if(!r.ok){$('#mL').textContent=r.erro;senha='';return}sessionStorage.setItem(SESSAO,s);dados=r;mostra('painel');desenha();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)carrega()},20000)}
+$('#bEntrar').onclick=()=>entrar($('#s0').value);$('#s0').onkeydown=e=>{if(e.key==='Enter')entrar($('#s0').value)};
+$('#bCriar').onclick=async()=>{const a=$('#s1').value,b=$('#s2').value;if(a!==b){$('#mC').textContent='As duas senhas estão diferentes.';return}
+ try{const r=await rpc('lite_admin_criar',{p_senha:a});if(!r.ok){$('#mC').textContent=r.erro;return}aviso('Senha criada!');entrar(a)}catch(e){$('#mC').textContent='Sem conexão.'}};
+$('#bAtual').onclick=carrega;$('#bSair').onclick=()=>{sessionStorage.removeItem(SESSAO);senha='';clearInterval(timer);mostra('login');$('#s0').value=''};
+(async()=>{if(senha)return entrar(senha);try{mostra(await rpc('lite_admin_tem_senha')?'login':'criar')}catch(e){mostra('login');$('#mL').textContent='Sem conexão.'}})();
+</script></body></html>

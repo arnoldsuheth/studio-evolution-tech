@@ -1,0 +1,176 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-32.png">
+<title>AI Node Lite</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html{background-color:#0c0d0f}
+:root{--bg:#141518;--card:#1d1f24;--linha:#2c2f36;--txt:#f2f2f2;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c;--vm:#ff5c5c}
+html,body{background:radial-gradient(ellipse at 50% -10%,#34373e,#141518 55%,#0c0d0f) fixed;color:var(--txt);font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100%}
+body{padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lg{font:900 26px system-ui;background:linear-gradient(180deg,#fff,#9aa0a8);-webkit-background-clip:text;background-clip:text;color:transparent}.lg em{font-style:normal;-webkit-text-fill-color:var(--lj);color:var(--lj)}
+.sl{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--lj);text-transform:uppercase;margin-top:4px}
+header{padding:18px 20px 10px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px}
+.pc{margin:6px 16px;padding:14px 16px}.pt{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#555}.on .dot{background:var(--vd);box-shadow:0 0 10px var(--vd)}
+.est{margin-left:auto;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mute)}.on .est{color:var(--vd)}
+.bar{height:6px;background:var(--linha);border-radius:9px;margin:12px 0 7px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff8a2a,#ffc07a);transition:width .6s}
+.pm{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}
+h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:18px 20px 10px;color:var(--mute)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.b{display:flex;gap:10px;align-items:center;padding:13px 12px;text-align:left;border-radius:14px}.b:active{transform:scale(.98)}
+.b b{display:block;font-size:13px}.b small{display:block;font-size:11px;color:#8a9099}
+.ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--lj);color:#1a1208}.ic svg{width:19px;height:19px}
+.off{opacity:.45}.b.fila .ic{animation:pulsa 1s infinite alternate}@keyframes pulsa{to{opacity:.4}}
+.pausa{margin:10px 16px 0;padding:12px 14px;border-color:#ff5c5c66;font-size:13px}.pausa b{color:var(--vm)}.pausa small{display:block;color:#c9cdd3;margin-top:2px}
+.ult{margin:14px 16px;padding:11px 14px;font-size:12px}.ult span{display:block;color:#8a9099;font-size:10px;text-transform:uppercase}
+.srch{display:block;width:calc(100% - 32px);margin:6px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--txt);font:inherit;outline:none}
+.cat{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.14em;color:var(--lj);margin:14px 20px 6px}
+.li{display:flex;width:calc(100% - 32px);margin:0 16px 6px;padding:11px 12px;border-radius:12px;align-items:center;gap:10px;font-size:14px;text-align:left}.li .ic{width:30px;height:30px;border-radius:9px}.li small{display:block;color:#8a9099;font-size:11px}.li .go{margin-left:auto;color:var(--lj);font-weight:800}
+.pd{margin:0 16px 8px;padding:12px 14px;font-size:14px}.pd small{display:block;color:#8a9099;font-size:11px;margin-top:2px}.pd p{margin-top:8px;font-size:12px;color:#c9cdd3;white-space:pre-line}
+.tag{float:right;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;margin-left:8px}.t-pronto{background:#2ad07c22;color:var(--vd)}.t-fazendo,.t-fila{background:#ff8a2a22;color:var(--lj)}.t-erro{background:#ff5c5c22;color:var(--vm)}
+.vazio{margin:20px;color:var(--mute);font-size:13px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#0f1012ee;border-top:1px solid var(--linha);z-index:5}
+nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav button.a{color:var(--lj)}
+.aba{display:none}.aba.a{display:block}
+/* ligar ao PC */
+#ligar{padding:0 22px}.cx{color:#c9cdd3;font-size:14px;margin:24px 0 16px;text-align:center}
+.cod{display:flex;gap:8px;justify-content:center}.cod input{width:44px;height:56px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--lj);text-align:center;font:800 26px ui-monospace,Consolas,monospace;outline:none}.cod input:focus{border-color:var(--lj)}
+.btn{display:block;width:100%;margin-top:20px;padding:15px;border-radius:14px;text-align:center;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208}.btn:disabled{opacity:.5}
+.msg{min-height:20px;margin-top:12px;text-align:center;font-size:13px;color:var(--vm)}
+.passos{margin-top:26px;padding:14px 16px;font-size:13px;color:#c9cdd3}.passos li{margin:4px 0 4px 18px}
+/* aviso e confirmacao */
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-120px);transition:transform .25s;z-index:20;padding:10px 16px;border-radius:99px;background:var(--lj);color:#1a1208;font-weight:700;font-size:13px;max-width:90vw}
+#toast.v{transform:translate(-50%,0)}
+#conf{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:30}#conf.v{display:flex}
+#conf .card{width:100%;max-width:460px;margin:12px;padding:20px}#conf h3{font-size:18px}#conf p{color:#c9cdd3;font-size:14px;margin:8px 0 4px}
+.dois{display:flex;gap:10px;margin-top:16px}.dois button{flex:1;padding:13px;border-radius:12px;font-weight:800}.nao{background:var(--card);border:1px solid var(--linha)}.sim{background:var(--lj);color:#1a1208}
+.mais{margin:30px 16px;text-align:center}.mais button{color:var(--mute);font-size:12px;text-decoration:underline}
+/* computador */
+@media(min-width:900px){
+ body{padding:0;display:grid;grid-template-columns:230px minmax(0,1fr) 340px;min-height:100vh}
+ #lado{display:block!important;border-right:1px solid var(--linha);padding:26px 18px}
+ #lado .sl{margin-bottom:28px}#lado button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px;color:var(--mute);font-weight:600;margin-bottom:4px}#lado button.a{background:var(--card);color:var(--lj)}
+ nav{display:none}main{padding:10px 12px}main header{display:none}
+ .g{grid-template-columns:repeat(3,1fr)}#aPedidos.aba{display:none!important}
+ #direita{display:block!important;border-left:1px solid var(--linha);padding:22px 4px;overflow:auto;max-height:100vh}
+ body.solo{display:block}body.solo main header{display:block}body.solo #lado,body.solo #direita{display:none!important}#ligar{max-width:440px;margin:40px auto}
+}
+#lado,#direita{display:none}
+</style></head><body>
+<aside id="lado"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div>
+<button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aAgenda">Agenda</button></aside>
+<main>
+<section id="ligar" class="aba">
+ <header style="padding:18px 0 0"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Ligar ao seu PC</div></header>
+ <div class="cx">No PC, abra <b>AI Node Lite &gt; Ligar um celular</b> e digite aqui o código de 6 números que aparece na tela.</div>
+ <div class="cod" id="cod"></div>
+ <button class="btn" id="bLigar">Ligar</button><div class="msg" id="msgL"></div>
+ <ol class="card passos"><li>O PC precisa ter o AI Node Lite instalado.</li><li>O código vale 10 minutos.</li><li>Depois é só usar: o PC faz o que você pedir daqui.</li></ol>
+</section>
+<section id="aInicio" class="aba">
+ <header><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div></header>
+ <div class="card pc" id="pcBox"><div class="pt"><span class="dot"></span><b id="pcNome">Meu PC</b><span class="est" id="pcEst">...</span></div>
+ <div class="bar"><i id="pcBar"></i></div><div class="pm"><span id="pcDisco">Disco: ...</span><span id="pcVisto"></span></div></div>
+ <div class="card pausa" id="pausa" hidden><b>AI Node Lite pausado</b><small>Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
+ <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
+ <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b></div>
+</section>
+<section id="aBotoes" class="aba">
+ <header><div class="lg">Botões</div><div class="sl">Tudo que o seu PC sabe fazer</div></header>
+ <input class="srch" id="busca" placeholder="Buscar um botão..." autocomplete="off"><div id="lista"></div>
+</section>
+<section id="aAgenda" class="aba">
+ <header><div class="lg">Agenda</div><div class="sl">O PC faz sozinho</div></header>
+ <div class="card pd">Em breve<small>Você vai poder marcar dias e horas, e o PC faz sozinho: check-up toda manhã, limpeza toda semana.</small></div>
+</section>
+<section id="aPedidos" class="aba"><header><div class="lg">Pedidos</div><div class="sl">O que o seu PC fez</div></header><div class="lp"></div></section>
+<div class="mais" id="mais" hidden><button id="bSair">Desligar este celular do PC</button></div>
+</main>
+<aside id="direita"><h4 style="margin-top:4px">Pedidos</h4><div class="lp"></div></aside>
+<nav id="nav"><button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aAgenda">Agenda</button><button data-ir="aPedidos">Pedidos</button></nav>
+<div id="toast"></div>
+<div id="conf"><div class="card"><h3 id="cT"></h3><p id="cP"></p><div class="dois"><button class="nao" id="cN">Cancelar</button><button class="sim" id="cS">Pode fazer</button></div></div></div>
+<script>
+/* Endereço da caixa de recados (chave pública: sozinha não abre nada, tudo depende do segredo deste celular) */
+const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',GUARDA='ainodelite_cel_v1';
+const IC={limpar:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',downloads:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',mesa:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',checkup:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',duplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',lento:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',lixeira:'<path d="M3 6h18M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
+/* Lista de botões: grupo, nome, descrição e o aviso antes de fazer (quando mexe em algo) */
+const BOT=[
+ {k:'limpar',g:'Arrumar',t:'Limpar o PC',d:'temporários e lixeira',c:'Os arquivos temporários com mais de 2 dias vão para a Lixeira. Dá para restaurar por lá.'},
+ {k:'downloads',g:'Arrumar',t:'Arrumar Downloads',d:'pastas por tipo',c:'Os arquivos soltos em Downloads vão para pastas (Fotos, PDFs, Vídeos...). Dá para desfazer.'},
+ {k:'mesa',g:'Arrumar',t:'Área de Trabalho',d:'tudo no lugar',c:'Os arquivos soltos na Área de Trabalho vão para pastas por tipo. Os atalhos ficam. Dá para desfazer.'},
+ {k:'backup',g:'Proteger',t:'Backup no Drive',d:'em breve',off:1},
+ {k:'checkup',g:'Saúde do PC',t:'Check-up',d:'saúde do PC'},
+ {k:'desfazer',g:'Arrumar',t:'Desfazer',d:'volta como era',c:'A última arrumação volta exatamente como estava.'},
+ {k:'duplicados',g:'Saúde do PC',t:'Arquivos duplicados',d:'só a lista, nada é apagado'},
+ {k:'lento',g:'Saúde do PC',t:'O que deixa o PC lento',d:'programas que abrem com o Windows'},
+ {k:'lixeira',g:'Arrumar',t:'Esvaziar a Lixeira',d:'libera espaço de vez',c:'Tudo que está na Lixeira será apagado de vez. Isso não tem volta.'},
+];
+const INICIO=['limpar','downloads','mesa','backup','checkup','desfazer'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let eu=null,est=null,timer=null;
+try{eu=JSON.parse(localStorage.getItem(GUARDA)||'null')}catch(e){}
+async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+function svg(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.checkup}</svg>`}
+function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),3200)}
+function tam(b){return b>=1e9?(b/1073741824).toFixed(0)+' GB':Math.round(b/1048576)+' MB'}
+function quando(iso){if(!iso)return'';const d=new Date(iso),h=new Date();const hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
+const NOME=Object.fromEntries(BOT.map(b=>[b.k,b.t]));
+/* Troca de aba */
+function ir(id){$$('.aba').forEach(a=>a.classList.toggle('a',a.id===id));$$('[data-ir]').forEach(b=>b.classList.toggle('a',b.dataset.ir===id));scrollTo(0,0)}
+$$('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+/* Botões */
+function botao(b,cls){const fila=est&&est.pedidos.some(p=>p.botao===b.k&&(p.status==='fila'||p.status==='fazendo'));
+ return `<button class="card ${cls} ${b.off?'off':''} ${fila?'fila':''}" data-k="${b.k}"><span class="ic">${svg(b.k)}</span><span><b>${b.t}</b><small>${fila?'fazendo...':b.d}</small></span>${cls==='li'?'<span class="go">›</span>':''}</button>`}
+function desenhaBotoes(){
+ $('#gInicio').innerHTML=INICIO.map(k=>botao(BOT.find(b=>b.k===k),'b')).join('');
+ const q=$('#busca').value.trim().toLowerCase(),grupos={};
+ BOT.filter(b=>!q||(b.t+' '+b.d).toLowerCase().includes(q)).forEach(b=>(grupos[b.g]=grupos[b.g]||[]).push(b));
+ $('#lista').innerHTML=Object.keys(grupos).map(g=>`<div class="cat">${g}</div>`+grupos[g].map(b=>botao(b,'li')).join('')).join('')||'<div class="vazio">Nenhum botão com esse nome.</div>';
+ $$('[data-k]').forEach(e=>e.onclick=()=>pedir(e.dataset.k));
+}
+$('#busca').oninput=desenhaBotoes;
+/* Pedir: confirma antes quando o botão mexe em algo */
+let pendente=null;
+function pedir(k){const b=BOT.find(x=>x.k===k);if(b.off)return aviso('Este botão chega na próxima versão.');
+ if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
+ if(b.c){pendente=k;$('#cT').textContent=b.t+'?';$('#cP').textContent=b.c;$('#cS').textContent=k==='lixeira'?'Apagar de vez':'Pode fazer';$('#conf').classList.add('v')}else enviar(k)}
+$('#cN').onclick=()=>{$('#conf').classList.remove('v');pendente=null};
+$('#cS').onclick=()=>{$('#conf').classList.remove('v');if(pendente)enviar(pendente);pendente=null};
+async function enviar(k){try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:k});aviso(r.ok?'Pedido enviado. O PC começa em alguns segundos.':r.erro);atualiza()}catch(e){aviso('Sem conexão. Tente de novo.')}}
+/* Estado do PC */
+function online(){return est&&est.pc.visto_em&&(new Date(est.pc.agora)-new Date(est.pc.visto_em))<75000}   /* sem ninguém usando, o PC consulta a cada 30 s */
+const vistos=new Set();let primeira=true;
+function desenha(){
+ const p=est.pc,on=online(),i=p.info||{};
+ $('#pcNome').textContent=p.nome;$('#pausa').hidden=p.ativo!==false;$('#pcBox').classList.toggle('on',on);$('#pcEst').textContent=on?'ligado':'desligado';
+ if(i.total){$('#pcBar').style.width=Math.round((1-i.livre/i.total)*100)+'%';$('#pcDisco').textContent=`Disco: ${tam(i.livre)} livres de ${tam(i.total)}`}
+ $('#pcVisto').textContent=on?'':(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou');
+ const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u)$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro'})[u.status]}`;
+ const html=ps.length?ps.map(x=>`<div class="card pd"><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro'})[x.status]}</span>${NOME[x.botao]||x.botao}<small>${quando(x.criado_em)}</small>${x.resultado?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:''}</div>`).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
+ $$('.lp').forEach(e=>e.innerHTML=html);
+ ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
+ desenhaBotoes();
+}
+async function atualiza(){if(!eu)return;try{const r=await rpc('lite_cel_estado',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok){sair(true);return}est=r;desenha()}catch(e){$('#pcEst').textContent='sem internet'}}
+function rodar(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)atualiza()},4000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualiza()});
+/* Ligar ao PC com o código */
+const cx=$('#cod');cx.innerHTML='<input inputmode="numeric" maxlength="1" aria-label="número">'.repeat(6);
+const ins=[...cx.querySelectorAll('input')];
+ins.forEach((e,i)=>{e.oninput=()=>{const v=e.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>ins[i+j].value=c);ins[Math.min(5,i+v.length-1)].focus();return}e.value=v;if(v&&i<5)ins[i+1].focus();if(ins.every(x=>x.value))ligar()};e.onkeydown=ev=>{if(ev.key==='Backspace'&&!e.value&&i>0)ins[i-1].focus()}});
+async function ligar(){const c=ins.map(x=>x.value).join('');if(c.length<6){$('#msgL').textContent='Digite os 6 números.';return}
+ $('#bLigar').disabled=true;$('#msgL').textContent='';const a=new Uint8Array(32);crypto.getRandomValues(a);const seg=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+ try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg});if(!r.ok){$('#msgL').textContent=r.erro;ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
+ catch(e){$('#msgL').textContent='Sem conexão. Tente de novo.'}$('#bLigar').disabled=false}
+$('#bLigar').onclick=ligar;
+function sair(sozinho){localStorage.removeItem(GUARDA);eu=null;est=null;clearInterval(timer);inicio();if(sozinho)aviso('Este celular foi desligado do PC.')}
+$('#bSair').onclick=()=>{if(confirm('Desligar este celular do PC? Para usar de novo, gere outro código no PC.'))sair()};
+function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar()}
+function inicio(){if(eu)return entrar();document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins[0].focus()}
+inicio();
+</script></body></html>

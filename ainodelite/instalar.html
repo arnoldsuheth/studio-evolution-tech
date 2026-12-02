@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
+<link rel="icon" href="icone-32.png"><title>Como instalar o AI Node Lite</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{background-color:#0c0d0f}
+:root{--card:#1d1f24;--linha:#2c2f36;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c}
+html,body{height:100%;background:radial-gradient(ellipse at 50% -10%,#34373e,#141518 55%,#0c0d0f) fixed;color:#f2f2f2;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
+.trilho{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sl{flex:0 0 100%;height:100%;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 22px 120px;display:flex;flex-direction:column;align-items:center}
+.in{width:100%;max-width:460px}
+.lg{font:900 26px system-ui;background:linear-gradient(180deg,#fff,#9aa0a8);-webkit-background-clip:text;background-clip:text;color:transparent}.lg em{font-style:normal;-webkit-text-fill-color:var(--lj);color:var(--lj)}
+.mono{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--lj);text-transform:uppercase}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--lj);color:#1a1208;font-weight:900;margin-bottom:10px}
+h1{font-size:30px;line-height:1.15;margin:16px 0 10px}h2{font-size:22px;line-height:1.2;margin-bottom:8px}
+p{color:#c9cdd3}p+p{margin-top:8px}b.lj{color:var(--lj)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:14px 16px;margin-top:16px}
+.lista li{margin:6px 0 6px 18px;color:#c9cdd3}
+.btn{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;text-decoration:none}
+.btn2{display:block;text-align:center;margin-top:10px;padding:13px;border-radius:14px;font-weight:700;border:1px solid var(--linha);background:var(--card);color:#f2f2f2;text-decoration:none}
+.cel{display:block;width:42%;max-width:160px;margin:18px auto 0;border-radius:22px;border:6px solid #000;box-shadow:0 20px 40px -18px #000}
+/* janelas de mentira, para o cliente reconhecer o que vai ver */
+.win{margin-top:16px;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -16px #000;font-family:'Segoe UI',system-ui,sans-serif}
+.azul{background:#0067b8;color:#fff;padding:18px 18px 14px}.azul h3{font-size:19px;font-weight:600;margin-bottom:8px}.azul p{color:#fff;font-size:13px}
+.azul u{display:inline-block;margin-top:10px;font-size:13px;outline:2px solid #ffd400;outline-offset:3px;border-radius:2px}
+.azul .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.azul .bt span{padding:6px 14px;border:1px solid #fff;font-size:12px}.azul .bt .x{outline:2px solid #ffd400;outline-offset:2px}
+.cinza{background:#f3f3f3;color:#111;padding:14px 16px;font-size:13px}.cinza .ti{font-weight:600;margin-bottom:8px}.cinza .cx{background:#fff;border:1px solid #888;padding:6px 8px;margin:6px 0 12px}.cinza .bt{text-align:right}.cinza .bt span{display:inline-block;padding:4px 18px;border:1px solid #0067b8;background:#e5f1fb;margin-left:6px}
+.escura{background:#141518;padding:18px;text-align:center}.escura .t{font-weight:800;color:#fff}.escura .m{font:9px ui-monospace,monospace;letter-spacing:.2em;color:var(--lj);margin:3px 0 12px}.escura .c{font:800 34px Consolas,ui-monospace,monospace;color:var(--lj);letter-spacing:.08em}.escura small{display:block;color:var(--mute);font-size:11px;margin-top:8px}
+.pasta{display:flex;align-items:center;gap:10px;background:#fff;color:#111;padding:10px 12px;font-size:13px;border-bottom:1px solid #eee}.pasta i{width:22px;height:18px;border-radius:3px;background:#f6c344;flex:none}.pasta i.bat{background:#4a4f57}.pasta.sel{background:#cce8ff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.g2 div{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:10px;font-size:12px;color:#c9cdd3}.g2 b{display:block;color:#fff;font-size:13px}
+.ok{display:inline-block;color:var(--vd);font-weight:800}
+/* navegação */
+nav{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0c0d0f 40%);display:flex;align-items:center;gap:12px;justify-content:center}
+nav button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+#ant{background:var(--card);color:#f2f2f2;border:1px solid var(--linha)}#prox{background:var(--lj);color:#1a1208;min-width:130px}
+#pts{display:flex;gap:6px}#pts i{width:7px;height:7px;border-radius:9px;background:#444;transition:.3s}#pts i.a{width:20px;background:var(--lj)}
+button:disabled{opacity:.35}
+.fx{opacity:0;transform:translateY(14px);transition:.5s}.on .fx{opacity:1;transform:none}.on .fx:nth-child(2){transition-delay:.08s}.on .fx:nth-child(3){transition-delay:.16s}.on .fx:nth-child(4){transition-delay:.24s}.on .fx:nth-child(5){transition-delay:.32s}.on .fx:nth-child(6){transition-delay:.4s}
+@media(min-width:900px){.sl{justify-content:center}.in{max-width:520px}}
+</style></head><body>
+<div class="trilho" id="tr">
+
+<section class="sl"><div class="in">
+ <div class="fx"><div class="lg">AI Node <em>Lite</em></div><div class="mono">Pensa. Conecta. Executa.</div></div>
+ <h1 class="fx">Seu PC organizado pela palma da mão.</h1>
+ <p class="fx">Você toca num botão no celular e o seu computador se limpa, se organiza e faz o check-up sozinho, de onde você estiver.</p>
+ <div class="card fx"><b>Você vai precisar de:</b><ul class="lista"><li>Um PC com Windows ligado na internet</li><li>Seu celular</li><li>Uns 5 minutos</li></ul></div>
+ <p class="fx" style="margin-top:14px;color:var(--mute);font-size:13px">Toque em <b class="lj">Começar</b> e siga os passos.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">1</span><h2 class="fx">No PC: baixe o instalador</h2>
+ <p class="fx">Abra este link <b>no computador</b> e toque no botão abaixo. O arquivo é pequeno e baixa na hora.</p>
+ <a class="btn fx" href="AI-Node-Lite-instalador.zip" download>Baixar o instalador</a>
+ <p class="fx" style="margin-top:10px;font-size:13px;color:var(--mute)">Recebeu este link no celular? Abra o <b>WhatsApp Web</b> no computador e clique no link por lá.</p>
+ <div class="card fx"><p>Depois abra a pasta <b>Downloads</b>, clique com o botão direito em <b>AI-Node-Lite-instalador</b> e escolha <b class="lj">Extrair tudo</b> &gt; <b>Extrair</b>.</p></div>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">2</span><h2 class="fx">Abra o instalador</h2>
+ <p class="fx">Na pasta que abriu, entre em <b>AI Node Lite</b> e dê dois cliques em <b class="lj">Instalar AI Node Lite</b>.</p>
+ <div class="win fx"><div class="pasta"><i></i>acoes.ps1</div><div class="pasta"><i></i>ai-node-lite.ps1</div><div class="pasta"><i></i>comum.ps1</div><div class="pasta sel"><i class="bat"></i><b>Instalar AI Node Lite</b></div></div>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">3</span><h2 class="fx">Se aparecer a tela azul</h2>
+ <p class="fx">O Windows mostra este aviso em todo programa novo. Clique em <b class="lj">Mais informações</b> e depois em <b class="lj">Executar assim mesmo</b>.</p>
+ <div class="win fx"><div class="azul"><h3>O Windows protegeu o computador</h3><p>O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido fosse iniciado.</p><u>Mais informações</u><div class="bt"><span class="x">Executar assim mesmo</span><span>Não executar</span></div></div></div>
+ <p class="fx" style="margin-top:14px;font-size:13px">Pode ficar tranquilo: o AI Node Lite nunca apaga nada de vez, nunca mexe no Windows e só faz o que você pedir pelo celular.</p>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">4</span><h2 class="fx">Dê um nome ao seu PC</h2>
+ <p class="fx">É o nome que vai aparecer no app. Pode ser "PC de Casa", "PC da Loja"... Depois clique em <b>OK</b>.</p>
+ <div class="win fx"><div class="cinza"><div class="ti">AI Node Lite</div>Que nome este PC vai ter no app?<div class="cx">PC de Casa</div><div class="bt"><span>OK</span><span>Cancelar</span></div></div></div>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">5</span><h2 class="fx">Anote o código</h2>
+ <p class="fx">Vai aparecer uma janela com um <b class="lj">código de 6 números</b>. Deixe ela aberta: você vai digitar esse código no celular. Ele vale 10 minutos.</p>
+ <div class="win fx"><div class="escura"><div class="t">AI Node Lite</div><div class="m">PENSA. CONECTA. EXECUTA.</div><small style="margin:0 0 6px">Código para ligar o celular</small><div class="c">482 915</div><small>No celular, abra o app AI Node Lite e digite este código.</small></div></div>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">6</span><h2 class="fx">No celular: abra o app</h2>
+ <p class="fx">Toque no botão abaixo <b>no celular</b>. Depois coloque o app na tela inicial:</p>
+ <div class="g2 fx"><div><b>iPhone (Safari)</b>Compartilhar &gt; Adicionar à Tela de Início</div><div><b>Android (Chrome)</b>3 pontinhos &gt; Instalar app</div></div>
+ <a class="btn fx" href="./">Abrir o app AI Node Lite</a>
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">7</span><h2 class="fx">Digite o código</h2>
+ <p class="fx">No app, digite os 6 números que estão na tela do PC. A janela do PC vai mudar para <span class="ok">Ligado!</span></p>
+ <img class="cel fx" src="tela-ligar.jpg" alt="Tela do app pedindo o código de 6 números">
+</div></section>
+
+<section class="sl"><div class="in">
+ <span class="num fx">8</span><h2 class="fx">Pronto! É só tocar</h2>
+ <p class="fx">Toque num botão e o PC faz sozinho. O resultado aparece em <b class="lj">Pedidos</b>.</p>
+ <img class="cel fx" src="tela-inicio.jpg" alt="Tela inicial do app com os botões">
+ <div class="card fx"><ul class="lista"><li>Antes de mexer em algo, o app pergunta.</li><li>Arrumou e não gostou? Toque em <b>Desfazer</b>.</li><li>O PC precisa estar ligado. Se estiver desligado, o pedido espera.</li><li>Toda vez que o Windows liga, o AI Node Lite liga junto.</li></ul></div>
+</div></section>
+
+<section class="sl"><div class="in">
+ <div class="fx"><div class="lg">AI Node <em>Lite</em></div><div class="mono">Studio Evolution Tech</div></div>
+ <h2 class="fx" style="margin-top:18px">Precisa de ajuda?</h2>
+ <p class="fx">Fale com a gente pelo WhatsApp. A gente pode até instalar com você pela <b>Assistência Rápida</b> do Windows.</p>
+ <a class="btn fx" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20AI%20Node%20Lite.">Chamar no WhatsApp</a>
+ <div class="card fx"><b>Para tirar do PC</b><p style="margin-top:6px;font-size:13px">No app: <b>Desligar este celular do PC</b>. No PC: Menu Iniciar &gt; AI Node Lite &gt; <b>Desinstalar AI Node Lite</b>.</p></div>
+</div></section>
+
+</div>
+<nav><button id="ant" aria-label="Voltar">‹</button><div id="pts"></div><button id="prox">Começar</button></nav>
+<script>
+/* Troca de passo: botões, setas do teclado e arrastar o dedo */
+const tr=document.getElementById('tr'),sls=[...tr.children],pts=document.getElementById('pts'),ant=document.getElementById('ant'),prox=document.getElementById('prox');
+let i=0;pts.innerHTML=sls.map(()=>'<i></i>').join('');
+function vai(n){i=Math.max(0,Math.min(sls.length-1,n));tr.style.transform=`translateX(${-i*100}%)`;
+ sls.forEach((s,k)=>s.classList.toggle('on',k===i));[...pts.children].forEach((p,k)=>p.classList.toggle('a',k===i));
+ ant.disabled=i===0;prox.textContent=i===0?'Começar':i===sls.length-1?'Voltar ao início':'Próximo';sls[i].scrollTop=0}
+ant.onclick=()=>vai(i-1);prox.onclick=()=>vai(i===sls.length-1?0:i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(i+1);if(e.key==='ArrowLeft')vai(i-1)});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)vai(i+(d<0?1:-1));x0=null});
+vai(0);
+</script></body></html>
