@@ -32,7 +32,8 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 .cat{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.14em;color:var(--lj);margin:14px 20px 6px}
 .li{display:flex;width:calc(100% - 32px);margin:0 16px 6px;padding:11px 12px;border-radius:12px;align-items:center;gap:10px;font-size:14px;text-align:left}.li .ic{width:30px;height:30px;border-radius:9px}.li small{display:block;color:#8a9099;font-size:11px}.li .go{margin-left:auto;color:var(--lj);font-weight:800}
 .pd{margin:0 16px 8px;padding:12px 14px;font-size:14px}.pd small{display:block;color:#8a9099;font-size:11px;margin-top:2px}.pd p{margin-top:8px;font-size:12px;color:#c9cdd3;white-space:pre-line}
-.tag{float:right;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;margin-left:8px}.t-pronto{background:#2ad07c22;color:var(--vd)}.t-fazendo,.t-fila{background:#ff8a2a22;color:var(--lj)}.t-erro{background:#ff5c5c22;color:var(--vm)}
+.tag{float:right;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;margin-left:8px}.t-pronto{background:#2ad07c22;color:var(--vd)}.t-fazendo,.t-fila{background:#ff8a2a22;color:var(--lj)}.t-erro{background:#ff5c5c22;color:var(--vm)}.t-cancelado{background:#9aa0a822;color:var(--mute)}
+.canc{display:block;margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid #ff5c5c55;color:var(--vm);font-weight:700;font-size:13px}.canc:disabled{opacity:.6;color:var(--mute);border-color:var(--linha)}
 .vazio{margin:20px;color:var(--mute);font-size:13px;text-align:center}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#0f1012ee;border-top:1px solid var(--linha);z-index:5}
 nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav button.a{color:var(--lj)}
@@ -87,7 +88,7 @@ html{background-color:#0c0d0f!important}
  <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
  <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
- <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b></div>
+ <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b><div id="ultC"></div></div>
  <h4>Celulares ligados a este PC</h4><div class="card cels" id="cels"><div class="cel-v">Carregando...</div></div>
 </section>
 <section id="aBotoes" class="aba">
@@ -156,6 +157,9 @@ async function enviar(k){try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_
 /* Estado do PC */
 function online(){return est&&est.pc.visto_em&&(new Date(est.pc.agora)-new Date(est.pc.visto_em))<75000}   /* sem ninguém usando, o PC consulta a cada 30 s */
 const vistos=new Set();let primeira=true;
+/* Cancelar: na fila some na hora; se o PC já está fazendo, ele para em alguns segundos */
+function btCanc(x){if(x.status!=='fila'&&x.status!=='fazendo')return'';return x.cancelar?'<button class="canc" disabled>Parando...</button>':`<button class="canc" data-canc="${x.id}">Cancelar</button>`}
+async function cancelar(id){try{const r=await rpc('lite_cel_cancelar',{p_cel:eu.cel,p_segredo:eu.seg,p_pedido:id});aviso(r.ok?r.msg:r.erro);atualiza()}catch(e){aviso('Sem conexão.')}}
 function desenha(){
  const p=est.pc,on=online(),i=p.info||{};
  $('#pcNome').textContent=p.nome;const lic=(est.licenca||{}).status||'ok';
@@ -165,9 +169,10 @@ function desenha(){
  else{$('#pausaT').textContent='AI Node Lite pausado';$('#pausaM').textContent='Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.'}$('#pcBox').classList.toggle('on',on);$('#pcEst').textContent=on?'ligado':'desligado';
  if(i.total){$('#pcBar').style.width=Math.round((1-i.livre/i.total)*100)+'%';$('#pcDisco').textContent=`Disco: ${tam(i.livre)} livres de ${tam(i.total)}`}
  const L=est.licenca||{};$('#pcVisto').textContent=!on?(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou'):(L.vence_em?'Plano '+L.plano+' até '+L.vence_em.split('-').reverse().join('/'):'');
- const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u)$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro'})[u.status]}`;
- const html=ps.length?ps.map(x=>`<div class="card pd"><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro'})[x.status]}</span>${NOME[x.botao]||x.botao}<small>${quando(x.criado_em)}</small>${x.resultado?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:''}</div>`).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
+ const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u){$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro',cancelado:'cancelado'})[u.status]}`;$('#ultC').innerHTML=btCanc(u)}
+ const html=ps.length?ps.map(x=>`<div class="card pd"><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro',cancelado:'cancelado'})[x.status]}</span>${NOME[x.botao]||x.botao}<small>${quando(x.criado_em)}</small>${x.resultado?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:''}${btCanc(x)}</div>`).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
  $$('.lp').forEach(e=>e.innerHTML=html);
+ $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));
  ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
  desenhaBotoes();
 }
