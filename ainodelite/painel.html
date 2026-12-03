@@ -57,6 +57,12 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 @media(min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.resumo b{font-size:30px}.form .g{grid-template-columns:repeat(2,minmax(0,1fr))}.form .g .todo{grid-column:1/-1}.abas{max-width:520px}}
 @media(min-width:1100px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}#aPlano .lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html{background-color:#0c0d0f!important}
+/* clientes em abinhas */
+.filtro{margin-bottom:12px}#lista{align-items:start}@media(min-width:760px){.filtro{max-width:520px}}.filtro button b{margin-left:4px}
+.pc{padding:0}.pc .l1{padding:13px 16px;cursor:pointer;user-select:none}.pc .seta{width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s;flex:none}
+.pc.ab .seta{transform:rotate(225deg);margin-top:4px}.pc .corpo{display:none;padding:0 16px 14px;border-top:1px solid #ffffff0d}.pc.ab .corpo{display:block}
+.pc .sub{font-size:12px;color:var(--mute);margin-left:18px;margin-top:-8px;padding:0 16px 10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bts .exc{flex:0 0 auto;color:var(--vm);border-color:#ff5c5c44}
 </style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel do Studio</div></div>
  <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
@@ -72,6 +78,7 @@ html{background-color:#0c0d0f!important}
 
   <div id="aClientes" class="aba">
    <div class="resumo"><div class="card"><b id="rT">0</b><span>instalados</span></div><div class="card"><b id="rL">0</b><span>ligados</span></div><div class="card"><b id="rP">0</b><span>bloqueados</span></div></div>
+   <div class="seg filtro" id="filtro"><button data-f="todos" class="a">Todos<b id="fT">0</b></button><button data-f="ligados">Ligados<b id="fL">0</b></button><button data-f="pausados">Bloqueados<b id="fP">0</b></button></div>
    <div class="lista" id="lista"></div>
   </div>
 
@@ -127,18 +134,29 @@ function zap(fone,txt){let n=String(fone||'').replace(/\D/g,'');if(n&&n.length<=
 $$('[data-aba]').forEach(b=>b.onclick=()=>{$$('.aba').forEach(a=>a.hidden=a.id!==b.dataset.aba);$$('[data-aba]').forEach(x=>x.classList.toggle('a',x===b));scrollTo(0,0)});
 async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
 const LIC={ok:'',sem:'sem chave',vencida:'chave vencida',pausada:'chave pausada'};
+let filtro='todos';const abertos=new Set();
+$$('#filtro button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('#filtro button').forEach(x=>x.classList.toggle('a',x===b));desenha()});
 function desenha(){const ag=new Date(dados.agora),pcs=dados.pcs;
  const on=p=>p.visto_em&&ag-new Date(p.visto_em)<75000,bloq=p=>!p.ativo||p.licenca!=='ok';
  $('#rT').textContent=pcs.length;$('#rL').textContent=pcs.filter(on).length;$('#rP').textContent=pcs.filter(bloq).length;
- $('#lista').innerHTML=pcs.length?pcs.map(p=>{const i=p.info||{};const st=!p.ativo?'pausado':p.licenca!=='ok'?LIC[p.licenca]:on(p)?'ligado':'desligado';return `<div class="card pc ${on(p)?'on':''} ${bloq(p)?'pausado':''}">
-  <div class="l1"><span class="dot"></span><h3>${esc(p.nome)}</h3><span class="est">${st}</span></div>
+ $('#fT').textContent=pcs.length;$('#fL').textContent=pcs.filter(on).length;$('#fP').textContent=pcs.filter(bloq).length;
+ const vis=pcs.filter(p=>filtro==='ligados'?on(p):filtro==='pausados'?bloq(p):true);
+ $('#lista').innerHTML=vis.length?vis.map(p=>{const i=p.info||{};const st=!p.ativo?'pausado':p.licenca!=='ok'?LIC[p.licenca]:on(p)?'ligado':'desligado';return `<div class="card pc ${on(p)?'on':''} ${bloq(p)?'pausado':''} ${abertos.has(p.id)?'ab':''}" data-pc="${p.id}">
+  <div class="l1" data-abre="${p.id}"><span class="dot"></span><h3>${esc(p.nome)}</h3><span class="est">${st}</span><span class="seta"></span></div>
+  ${p.obs?`<div class="sub" data-abre="${p.id}">${esc(p.obs)}</div>`:''}
+  <div class="corpo">
   <div class="cli"><input class="campo" value="${esc(p.obs)}" placeholder="De quem é este PC?" data-obs="${p.id}" maxlength="120"><button class="sec" data-salva="${p.id}">Salvar</button></div>
   <div class="dados"><span>Visto: <b>${quando(p.visto_em)}</b></span><span>Instalado: <b>${quando(p.criado_em)}</b></span><span>Disco livre: <b>${i.total?gb(i.livre)+' de '+gb(i.total)+' GB':'aguardando'}</b></span><span>Versão: <b>${esc(i.versao||'aguardando')}</b></span><span>Chave: <b>${p.piloto?'piloto':esc(p.chave||'nenhuma')}</b></span><span>Pedidos: <b>${p.pedidos}</b></span></div>
-  <div class="bts">${p.ativo?`<button class="vm" data-ativo="0" data-id="${p.id}">Pausar</button>`:`<button class="vd" data-ativo="1" data-id="${p.id}">Reativar</button>`}</div></div>`}).join(''):'<div class="card vazio">Nenhum PC instalado ainda.</div>';
+  <div class="bts">${p.ativo?`<button class="vm" data-ativo="0" data-id="${p.id}">Pausar</button>`:`<button class="vd" data-ativo="1" data-id="${p.id}">Reativar</button>`}<button class="exc" data-exc="${p.id}" data-nome="${esc(p.nome)}">Excluir</button></div></div></div>`}).join(''):`<div class="card vazio">${pcs.length?'Nenhum PC neste filtro.':'Nenhum PC instalado ainda.'}</div>`;
+ $$('[data-abre]').forEach(b=>b.onclick=()=>{const id=b.dataset.abre,c=document.querySelector(`[data-pc="${id}"]`);c.classList.toggle('ab');c.classList.contains('ab')?abertos.add(id):abertos.delete(id)});
  $$('[data-salva]').forEach(b=>b.onclick=()=>mudaPc(b.dataset.salva,null,document.querySelector(`[data-obs="${b.dataset.salva}"]`).value.trim()));
  $$('[data-ativo]').forEach(b=>b.onclick=()=>{const at=b.dataset.ativo==='1';if(at||confirm('Pausar este PC? O cliente não vai conseguir usar os botões até você reativar.'))mudaPc(b.dataset.id,at,null)});
+ $$('[data-exc]').forEach(b=>b.onclick=()=>excluiPc(b.dataset.exc,b.dataset.nome));
  desenhaChaves();desenhaPlano();
 }
+/* Excluir PC: pede para digitar o nome, para nunca apagar por engano */
+async function excluiPc(id,nome){const t=prompt('Excluir "'+nome+'" do painel?\nApaga o PC, os celulares ligados e o histórico de pedidos. Não dá para desfazer.\n\nPara confirmar, digite o nome do PC:');if(t===null)return;if(t.trim().toLowerCase()!==nome.trim().toLowerCase()){aviso('Nome diferente. Nada foi apagado.');return}
+ try{const r=await rpc('lite_admin_excluir_pc',{p_senha:senha,p_pc:id});aviso(r.ok?'PC excluído.':r.erro);abertos.delete(id);carrega()}catch(e){aviso('Sem conexão.')}}
 async function mudaPc(id,ativo,obs){try{const r=await rpc('lite_admin_pc',{p_senha:senha,p_pc:id,p_ativo:ativo,p_obs:obs});aviso(r.ok?'Salvo.':r.erro);carrega()}catch(e){aviso('Sem conexão.')}}
 /* ---------- Chaves ---------- */
 let kPlano={v:'Pessoal',l:1},kPer={m:1};
