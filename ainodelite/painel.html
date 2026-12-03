@@ -94,7 +94,7 @@ html{background-color:#0c0d0f!important}
    <div class="lista">
     <div class="card etapa"><h3>Vendas <span id="pVendasTxt"></span></h3>
      <div class="vendas"><button id="vMenos" aria-label="Menos uma venda">−</button><input class="campo" id="vNum" inputmode="numeric" value="0" aria-label="Número de vendas"><button id="vMais" aria-label="Mais uma venda">+</button></div>
-     <div style="margin-top:12px;font-size:13px;color:var(--mute)">Meta de fundadores: <b id="pMetaTxt" style="color:#f2f2f2"></b></div><div class="barra"><i id="pMeta"></i></div>
+     <div style="margin-top:12px;font-size:13px;color:var(--mute)">Meta dos primeiros 50: <b id="pMetaTxt" style="color:#f2f2f2"></b></div><div class="barra"><i id="pMeta"></i></div>
      <div style="margin-top:8px;font-size:13px;color:var(--mute)">Servidor grátis: <b id="pServTxt" style="color:#f2f2f2"></b></div><div class="barra"><i id="pServ"></i></div>
      <div class="alerta" id="pAlerta"></div>
     </div>
@@ -166,7 +166,7 @@ async function editaChave(id,vence,ativa){try{const r=await rpc('lite_admin_chav
 /* ---------- Plano ---------- */
 const ETAPAS=[
  {t:'Etapa 1 · Piloto',i:['Brunno instala e testa no PC dele','Atualizar o meu PC para a versão nova e criar a senha do painel','Fechar os preços (mensal e anual)','Chave de licença funcionando']},
- {t:'Etapa 2 · Até 50 clientes',i:['Post de lista de espera com 20 vagas de fundador','Página de vendas com botão "Quero minha vaga"','Anúncio de teste: R$ 20 por dia por 5 dias','Instalar com cada cliente (Assistência Rápida quando precisar)','Cadastrar cliente e cobrança na Gestão do Studio','Backup no Drive, Agenda automática e QR Code no app']},
+ {t:'Etapa 2 · Até 50 clientes',i:['Post de lista de espera com os primeiros 50','Página de vendas com botão "Quero minha vaga"','Anúncio de teste: R$ 20 por dia por 5 dias','Instalar com cada cliente (Assistência Rápida quando precisar)','Cadastrar cliente e cobrança na Gestão do Studio','Backup no Drive, Agenda automática e QR Code no app']},
  {t:'Etapa 3 · Até 1.000 clientes',i:['Pagar o Supabase (cerca de US$ 25 por mês)','Cobrança automática por assinatura (Pix e cartão)','Respostas prontas de suporte no WhatsApp Business']},
  {t:'Etapa 4 · Até 10.000 clientes',i:['PC recebe o aviso na hora (corta o tráfego)','Instalador .exe assinado com certificado','Termos de uso e LGPD']},
  {t:'Etapa 5 · 100.000 clientes',i:['CNPJ e contador','Equipe de suporte ou atendente automático','Servidor maior e versão para Mac']}];
@@ -186,7 +186,7 @@ function desenhaPlano(){const v=+plano.vendas||0,pcs=(dados?.pcs||[]).length,fei
 }
 function vendas(n){plano.vendas=Math.max(0,Math.min(100000,Math.round(n)||0));desenhaPlano();salva()}
 $('#vMenos').onclick=()=>vendas((+plano.vendas||0)-1);$('#vMais').onclick=()=>vendas((+plano.vendas||0)+1);$('#vNum').onchange=()=>vendas(+$('#vNum').value.replace(/\D/g,''));
-const MSG={venda:n=>`${ola()}${n?', '+n:''}! Tudo bem?\nCriei o AI Node Lite: você cuida e arruma o seu PC pelo celular, de qualquer lugar.\nVeja como funciona: ${INSTALAR}\nQuer garantir uma vaga de fundador com preço de lançamento?`,
+const MSG={venda:n=>`${ola()}${n?', '+n:''}! Tudo bem?\nCriei o AI Node Lite: você cuida e arruma o seu PC pelo celular, de qualquer lugar.\nVeja como funciona: ${INSTALAR}\nQuer garantir uma das 50 primeiras vagas com preço de lançamento?`,
  teste:n=>`${ola()}${n?', '+n:''}! Tudo bem?\nLembra do app que arruma o PC pelo celular? Ficou pronto.\nPasso a passo: ${INSTALAR}\nTopa testar no seu PC e me dizer o que achou?`};
 $$('[data-env]').forEach(b=>b.onclick=()=>{const t=b.dataset.env;if(t==='ver'){window.open(INSTALAR,'_blank');return}zap($('#eFone').value,MSG[t]($('#eNome').value.trim().split(' ')[0]))});
 async function lePlano(){try{const r=await rpc('lite_admin_plano',{p_senha:senha,p_dados:null});if(r.ok){plano=r.dados||{};desenhaPlano()}}catch(e){}}
