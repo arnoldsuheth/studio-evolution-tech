@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-32.png">
@@ -62,7 +62,7 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 }
 #lado,#direita{display:none}
 html{background-color:#0c0d0f!important}
-</style></head><body>
+</style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <aside id="lado"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div>
 <button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aAgenda">Agenda</button></aside>
 <main>

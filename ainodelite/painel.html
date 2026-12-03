@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
 <link rel="icon" href="icone-32.png"><link rel="apple-touch-icon" href="icone-180.png">
 <title>AI Node Lite · Painel</title>
@@ -57,7 +57,7 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 @media(min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.resumo b{font-size:30px}.form .g{grid-template-columns:repeat(2,minmax(0,1fr))}.form .g .todo{grid-column:1/-1}.abas{max-width:520px}}
 @media(min-width:1100px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}#aPlano .lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html{background-color:#0c0d0f!important}
-</style></head><body>
+</style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel do Studio</div></div>
  <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
 <main>
