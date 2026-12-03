@@ -174,7 +174,7 @@ let kPlano={v:'Pessoal',l:1},kPer={m:1};
 $$('#kPlano button').forEach(b=>b.onclick=()=>{$$('#kPlano button').forEach(x=>x.classList.toggle('a',x===b));kPlano={v:b.dataset.v,l:+b.dataset.l}});
 $$('#kPer button').forEach(b=>b.onclick=()=>{$$('#kPer button').forEach(x=>x.classList.toggle('a',x===b));kPer=b.dataset.d?{d:+b.dataset.d}:{m:+b.dataset.m}});
 function soma(base,per){const d=base?new Date(base+'T12:00:00'):new Date();if(per.d)d.setDate(d.getDate()+per.d);else d.setMonth(d.getMonth()+per.m);return d.toISOString().slice(0,10)}
-const msgChave=(nome,c)=>`${ola()}${nome?', '+nome.split(' ')[0]:''}! Sua chave do AI Node Lite: *${c.codigo}* (plano ${c.plano}, vale até ${dataBR(c.vence_em)}).\nInstale e ative por aqui: ${INSTALAR}\nQualquer dúvida, é só me chamar.`;
+const msgChave=(nome,c)=>`${ola()}${nome?', '+nome.split(' ')[0]:''}! Sua chave do AI Node Lite: *${c.codigo}* (plano ${c.plano}, vale até ${dataBR(c.vence_em)}).\nInstale por aqui (a chave já vai junto): ${INSTALAR}?chave=${c.codigo}\nQualquer dúvida, é só me chamar.`;
 let ultima=null;
 $('#bGerar').onclick=async()=>{const nome=$('#kNome').value.trim();if(!nome){aviso('Escreva o nome do cliente.');$('#kNome').focus();return}
  if($('#bGerar').disabled)return;$('#bGerar').disabled=true;setTimeout(()=>$('#bGerar').disabled=false,2500);
