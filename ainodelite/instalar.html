@@ -134,10 +134,9 @@ html{background-color:#0c0d0f!important}
  S[1].querySelector('.card').innerHTML=`<p>A sua chave <b class="lj">${ch}</b> já vai dentro do instalador. Não precisa digitar nada.</p>`;
  S[2].querySelector('.in').innerHTML=`<span class="num fx">2</span><h2 class="fx">Abra o instalador</h2><p class="fx">Na pasta <b>Downloads</b>, dê dois cliques em <b class="lj">${nome}</b>. Não mude o nome do arquivo.</p>`;
  const novo=(h)=>{const x=document.createElement('section');x.className='sl';x.innerHTML='<div class="in">'+h+'</div>';return x};
- const sim=novo(`<span class="num fx">4</span><h2 class="fx">Clique em Sim</h2><p class="fx">O Windows pergunta <b>"Deseja permitir que este aplicativo faça alterações?"</b>. Clique em <b class="lj">Sim</b>. Ele pergunta só esta vez.</p><div class="card fx"><p>É essa permissão que deixa o AI Node Lite verificar vírus e usar a limpeza do próprio Windows.</p></div>`);
- const qr=novo(`<span class="num fx">5</span><h2 class="fx">Aponte a câmera para o QR Code</h2><p class="fx">Em alguns segundos abre no navegador do PC uma página com um <b class="lj">QR Code</b>. Aponte a câmera do celular para ele: o app abre já ligado ao PC e com a chave ativa.</p><div class="card fx"><p>Sem câmera? Na mesma página tem um código de 6 números. Abra o app no celular e digite.</p></div><a class="btn fx" href="./">Abrir o app AI Node Lite</a>`);
- [4,5,6,7,8].forEach(k=>S[k].remove());S[3].after(sim);sim.after(qr);
- const pr=S[9].querySelector('.num');if(pr)pr.textContent='6';
+ const qr=novo(`<span class="num fx">4</span><h2 class="fx">Aponte a câmera para o QR Code</h2><p class="fx">Não aparece nenhuma janela de instalação: em alguns segundos abre sozinha no navegador do PC uma página com um <b class="lj">QR Code</b>. Aponte a câmera do celular para ele: o app abre já ligado ao PC e com a chave ativa.</p><div class="card fx"><p>Sem câmera? Na mesma página tem um código de 6 números. Abra o app no celular e digite.</p></div><a class="btn fx" href="./">Abrir o app AI Node Lite</a>`);
+ [4,5,6,7,8].forEach(k=>S[k].remove());S[3].after(qr);
+ const pr=S[9].querySelector('.num');if(pr)pr.textContent='5';
 })();
 /* Troca de passo: botões, setas do teclado e arrastar o dedo */
 const tr=document.getElementById('tr'),sls=[...tr.children],pts=document.getElementById('pts'),ant=document.getElementById('ant'),prox=document.getElementById('prox');
