@@ -42,6 +42,7 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 .cod{display:flex;gap:8px;justify-content:center}.cod input{width:44px;height:56px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--lj);text-align:center;font:800 26px ui-monospace,Consolas,monospace;outline:none}.cod input:focus{border-color:var(--lj)}
 .btn{display:block;width:100%;margin-top:20px;padding:15px;border-radius:14px;text-align:center;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208}.btn:disabled{opacity:.5}
 .msg{min-height:20px;margin-top:12px;text-align:center;font-size:13px;color:var(--vm)}
+.leg{margin-top:4px;text-align:center;font-size:12px;color:var(--mute)}.leg a{color:var(--lj)}
 .passos{margin-top:26px;padding:14px 16px;font-size:13px;color:#c9cdd3}.passos li{margin:4px 0 4px 18px}
 /* aviso e confirmacao */
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-120px);transition:transform .25s;z-index:20;padding:10px 16px;border-radius:99px;background:var(--lj);color:#1a1208;font-weight:700;font-size:13px;max-width:90vw}
@@ -49,6 +50,11 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 #conf{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:30}#conf.v{display:flex}
 #conf .card{width:100%;max-width:460px;margin:12px;padding:20px}#conf h3{font-size:18px}#conf p{color:#c9cdd3;font-size:14px;margin:8px 0 4px}
 .dois{display:flex;gap:10px;margin-top:16px}.dois button{flex:1;padding:13px;border-radius:12px;font-weight:800}.nao{background:var(--card);border:1px solid var(--linha)}.sim{background:var(--lj);color:#1a1208}
+/* celulares ligados */
+.cels{margin:0 16px}.cel{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #ffffff0d}.cel:first-child{border-top:0}
+.cel .ic{width:30px;height:30px;border-radius:9px;background:#2a2d33;color:var(--lj)}.cel .ic svg{width:17px;height:17px}.cel b{display:block;font-size:14px}.cel small{display:block;font-size:11px;color:#8a9099}
+.cel .eu{margin-left:auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:#2ad07c22;color:var(--vd);white-space:nowrap}.cel .rm{margin-left:auto;font-size:12px;font-weight:700;color:var(--vm);border:1px solid #ff5c5c44;border-radius:9px;padding:6px 10px;white-space:nowrap}
+.cel-v{padding:12px 14px;font-size:13px;color:var(--mute)}
 .mais{margin:30px 16px;text-align:center}.mais button{color:var(--mute);font-size:12px;text-decoration:underline}
 /* computador */
 @media(min-width:900px){
@@ -70,7 +76,7 @@ html{background-color:#0c0d0f!important}
  <header style="padding:18px 0 0"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Ligar ao seu PC</div></header>
  <div class="cx">No PC, abra <b>AI Node Lite &gt; Ligar um celular</b> e digite aqui o código de 6 números que aparece na tela.</div>
  <div class="cod" id="cod"></div>
- <button class="btn" id="bLigar">Ligar</button><div class="msg" id="msgL"></div>
+ <button class="btn" id="bLigar">Ligar</button><div class="msg" id="msgL"></div><p class="leg">Ao ligar, você concorda com os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="privacidade.html" target="_blank">Política de privacidade</a>.</p>
  <ol class="card passos"><li>O PC precisa ter o AI Node Lite instalado.</li><li>O código vale 10 minutos.</li><li>Depois é só usar: o PC faz o que você pedir daqui.</li></ol>
 </section>
 <section id="aInicio" class="aba">
@@ -82,6 +88,7 @@ html{background-color:#0c0d0f!important}
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
  <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
  <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b></div>
+ <h4>Celulares ligados a este PC</h4><div class="card cels" id="cels"><div class="cel-v">Carregando...</div></div>
 </section>
 <section id="aBotoes" class="aba">
  <header><div class="lg">Botões</div><div class="sl">Tudo que o seu PC sabe fazer</div></header>
@@ -144,7 +151,7 @@ function pedir(k){const b=BOT.find(x=>x.k===k);if(b.off)return aviso('Este botã
  if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
  if(b.c){pendente=k;$('#cT').textContent=b.t+'?';$('#cP').textContent=b.c;$('#cS').textContent=k==='lixeira'?'Apagar de vez':'Pode fazer';$('#conf').classList.add('v')}else enviar(k)}
 $('#cN').onclick=()=>{$('#conf').classList.remove('v');pendente=null};
-$('#cS').onclick=()=>{$('#conf').classList.remove('v');if(pendente)enviar(pendente);pendente=null};
+$('#cS').onclick=()=>{$('#conf').classList.remove('v');if(typeof pendente==='function')pendente();else if(pendente)enviar(pendente);pendente=null};
 async function enviar(k){try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:k});aviso(r.ok?'Pedido enviado. O PC começa em alguns segundos.':r.erro);atualiza()}catch(e){aviso('Sem conexão. Tente de novo.')}}
 /* Estado do PC */
 function online(){return est&&est.pc.visto_em&&(new Date(est.pc.agora)-new Date(est.pc.visto_em))<75000}   /* sem ninguém usando, o PC consulta a cada 30 s */
@@ -173,16 +180,26 @@ const ins=[...cx.querySelectorAll('input')];
 ins.forEach((e,i)=>{e.oninput=()=>{const v=e.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>ins[i+j].value=c);ins[Math.min(5,i+v.length-1)].focus();return}e.value=v;if(v&&i<5)ins[i+1].focus();if(ins.every(x=>x.value))ligar()};e.onkeydown=ev=>{if(ev.key==='Backspace'&&!e.value&&i>0)ins[i-1].focus()}});
 async function ligar(){const c=ins.map(x=>x.value).join('');if(c.length<6){$('#msgL').textContent='Digite os 6 números.';return}
  $('#bLigar').disabled=true;$('#msgL').textContent='';const a=new Uint8Array(32);crypto.getRandomValues(a);const seg=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
- try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg});if(!r.ok){$('#msgL').textContent=r.erro;ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
+ try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg,p_aparelho:aparelho()});if(!r.ok){$('#msgL').textContent=r.erro;ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
  catch(e){$('#msgL').textContent='Sem conexão. Tente de novo.'}$('#bLigar').disabled=false}
 $('#bLigar').onclick=ligar;
 /* Ativar a chave de licença pelo celular */
 async function ativar(){const c=$('#chaveIn').value.trim();if(c.replace(/[^A-Za-z0-9]/g,'').length<8){$('#msgA').textContent='Digite a chave completa.';return}
  $('#bAtivar').disabled=true;$('#msgA').textContent='';try{const r=await rpc('lite_cel_ativar',{p_cel:eu.cel,p_segredo:eu.seg,p_codigo:c});if(r.ok){aviso('Chave ativada! Plano '+r.plano+'.');$('#chaveIn').value='';atualiza()}else $('#msgA').textContent=r.erro}catch(e){$('#msgA').textContent='Sem conexão. Tente de novo.'}$('#bAtivar').disabled=false}
 $('#bAtivar').onclick=ativar;$('#chaveIn').onkeydown=e=>{if(e.key==='Enter')ativar()};
-function sair(sozinho){localStorage.removeItem(GUARDA);eu=null;est=null;clearInterval(timer);inicio();if(sozinho)aviso('Este celular foi desligado do PC.')}
-$('#bSair').onclick=()=>{if(confirm('Desligar este celular do PC? Para usar de novo, gere outro código no PC.'))sair()};
-function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar()}
+function sair(sozinho){localStorage.removeItem(GUARDA);eu=null;est=null;clearInterval(timer);clearInterval(timerCels);inicio();if(sozinho)aviso('Este celular foi desligado do PC.')}
+$('#bSair').onclick=()=>{if(confirm('Desligar este celular do PC? Para usar de novo, gere outro código no PC.')){if(eu)rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:eu.cel}).catch(()=>{});sair()}};
+/* Celulares ligados: o cliente vê quem manda no PC dele e tira um celular estranho */
+function aparelho(){const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Celular Android':/Windows/.test(u)?'Computador Windows':/Mac/.test(u)?'Mac':'Celular'}
+const ICEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+function dataCurta(iso){return iso?new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}
+async function lerCels(){if(!eu)return;try{const r=await rpc('lite_cel_lista',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok)return;
+ $('#cels').innerHTML=r.celulares.map(c=>`<div class="cel"><span class="ic">${ICEL}</span><div><b>${c.aparelho?c.aparelho.replace(/[<>&]/g,''):'Celular'}</b><small>Ligado em ${dataCurta(c.criado_em)}${c.visto_em?' · usado '+quando(c.visto_em):''}</small></div>${c.eu?'<span class="eu">ESTE CELULAR</span>':`<button class="rm" data-rm="${c.id}">Remover</button>`}</div>`).join('')||'<div class="cel-v">Nenhum celular.</div>';
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{pendente=()=>removerCel(b.dataset.rm);$('#cT').textContent='Remover este celular?';$('#cP').textContent='Ele para de mandar no seu PC na hora. Para voltar, precisa de um código novo gerado no PC.';$('#cS').textContent='Remover';$('#conf').classList.add('v')})
+}catch(e){}}
+async function removerCel(id){try{const r=await rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:id});aviso(r.ok?'Celular removido.':r.erro);lerCels()}catch(e){aviso('Sem conexão.')}}
+let timerCels=null;
+function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar();lerCels();clearInterval(timerCels);timerCels=setInterval(()=>{if(!document.hidden)lerCels()},60000)}
 function inicio(){if(eu)return entrar();document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins[0].focus()}
 inicio();
 </script></body></html>
