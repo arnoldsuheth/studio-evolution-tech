@@ -66,6 +66,8 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 .cel .ic{width:30px;height:30px;border-radius:9px;background:#2a2d33;color:var(--lj)}.cel .ic svg{width:17px;height:17px}.cel b{display:block;font-size:14px}.cel small{display:block;font-size:11px;color:#8a9099}
 .cel .eu{margin-left:auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:#2ad07c22;color:var(--vd);white-space:nowrap}.cel .rm{margin-left:auto;font-size:12px;font-weight:700;color:var(--vm);border:1px solid #ff5c5c44;border-radius:9px;padding:6px 10px;white-space:nowrap}
 .cel-v{padding:12px 14px;font-size:13px;color:var(--mute)}
+.cel-mais{display:block;width:100%;padding:12px 14px;border:0;border-top:1px solid #ffffff0d;background:none;color:var(--lj);font:700 14px inherit;text-align:left;cursor:pointer}
+.qrc{width:200px;height:200px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:10px}.qrc svg{width:100%;height:100%;display:block}.qrn{text-align:center;font:700 26px ui-monospace,Consolas,monospace;letter-spacing:.18em;margin-bottom:6px}
 .mais{margin:30px 16px;text-align:center}.mais button{color:var(--mute);font-size:12px;text-decoration:underline}
 /* computador */
 @media(min-width:900px){
@@ -85,7 +87,7 @@ html{background-color:#0c0d0f!important}
 <main>
 <section id="ligar" class="aba">
  <header style="padding:18px 0 0"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Ligar ao seu PC</div></header>
- <div class="cx">No PC, abra <b>AI Node Lite &gt; Ligar um celular</b> e digite aqui o código de 6 números que aparece na tela.</div>
+ <div class="cx">No PC, abra <b>Ligar celular</b> (ícone na Área de Trabalho ou menu Iniciar &gt; AI Node Lite) e digite aqui o código de 6 números. Já tem outro celular ligado? Nele, toque em <b>+ Ligar outro celular</b>.</div>
  <div class="cod" id="cod"></div>
  <button class="btn" id="bLigar">Ligar</button><div class="msg" id="msgL"></div><p class="leg">Ao ligar, você concorda com os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="privacidade.html" target="_blank">Política de privacidade</a>.</p>
  <ol class="card passos"><li>O PC precisa ter o AI Node Lite instalado.</li><li>O código vale 10 minutos.</li><li>Depois é só usar: o PC faz o que você pedir daqui.</li></ol>
@@ -259,8 +261,15 @@ const ICEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function dataCurta(iso){return iso?new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}
 async function lerCels(){if(!eu)return;try{const r=await rpc('lite_cel_lista',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok)return;
  $('#cels').innerHTML=r.celulares.map(c=>`<div class="cel"><span class="ic">${ICEL}</span><div><b>${c.aparelho?c.aparelho.replace(/[<>&]/g,''):'Celular'}</b><small>Ligado em ${dataCurta(c.criado_em)}${c.visto_em?' · usado '+quando(c.visto_em):''}</small></div>${c.eu?'<span class="eu">ESTE CELULAR</span>':`<button class="rm" data-rm="${c.id}">Remover</button>`}</div>`).join('')||'<div class="cel-v">Nenhum celular.</div>';
+ $('#cels').insertAdjacentHTML('beforeend','<button class="cel-mais" id="celMais">+ Ligar outro celular</button>');$('#celMais').onclick=outroCel;
  $$('[data-rm]').forEach(b=>b.onclick=()=>{pendente=()=>removerCel(b.dataset.rm);$('#cT').textContent='Remover este celular?';$('#cP').textContent='Ele para de mandar no seu PC na hora. Para voltar, precisa de um código novo gerado no PC.';$('#cS').textContent='Remover';$('#conf').classList.add('v')})
 }catch(e){}}
+/* Ligar outro celular: este celular mostra um QR Code para o outro apontar a câmera (não precisa ir ao PC) */
+function carregaQR(){return window.qrcode?Promise.resolve():new Promise((ok,er)=>{const x=document.createElement('script');x.src='qrcode.js';x.onload=ok;x.onerror=er;document.head.appendChild(x)})}
+async function outroCel(){try{const r=await rpc('lite_cel_novo_codigo',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok)return aviso('Não consegui gerar o código agora.');
+ await carregaQR();const q=qrcode(0,'M');q.addData(new URL('./?codigo='+r.codigo,location.href).href);q.make();
+ flAbre('Ligar outro celular','<p class="fq">No outro celular, aponte a câmera para este QR Code. Ou abra o app e digite:</p><div class="qrc">'+q.createSvgTag({cellSize:5,margin:0,scalable:true})+'</div><div class="qrn">'+r.codigo.slice(0,3)+' '+r.codigo.slice(3)+'</div><p class="fq">Vale 10 minutos.</p>','<button class="nao" id="flN">Fechar</button><button class="sim" id="flO">Gerar outro</button>');
+ $('#flO').onclick=outroCel;setTimeout(lerCels,2000)}catch(e){aviso('Sem conexão.')}}
 async function removerCel(id){try{const r=await rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:id});aviso(r.ok?'Celular removido.':r.erro);lerCels()}catch(e){aviso('Sem conexão.')}}
 let timerCels=null;
 function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar();lerCels();clearInterval(timerCels);timerCels=setInterval(()=>{if(!document.hidden)lerCels()},60000)}

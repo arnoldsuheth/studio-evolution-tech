@@ -20,6 +20,8 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
 .vale{margin-top:14px;font-size:13px;color:var(--mute)}
 .etapas{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.etapas span{font-size:12px;padding:5px 10px;border-radius:99px;background:#2ad07c22;color:var(--vd)}.etapas span.f{background:#ff8a2a22;color:var(--lj)}
 .erro{color:#ff8a8a}
+.outro{margin-top:14px;background:none;border:1px solid var(--linha);color:var(--txt);font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;cursor:pointer}.outro:hover{border-color:var(--lj);color:var(--lj)}
+.ligou{margin-top:14px;color:var(--vd);font-weight:700;font-size:17px}
 </style>
 <style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
 </head>
@@ -30,7 +32,9 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
  <div id="qr"></div>
  <div class="passo"><b>Aponte a câmera do celular para o código</b>e o app já abre ligado a este PC.</div>
  <div class="cod">Sem câmera? Abra o app AI Node Lite e digite:<b id="cod">--- ---</b></div>
- <div class="vale">O código vale 10 minutos. Para gerar outro: menu Iniciar &gt; AI Node Lite &gt; Ligar um celular.</div>
+ <div class="vale" id="vale">O código vale 10 minutos. Para gerar outro: ícone <b>Ligar celular - AI Node Lite</b> na Área de Trabalho.</div>
+ <button class="outro" id="outro" hidden>Gerar outro código</button>
+ <div class="ligou" id="ligou" hidden></div>
  <div class="etapas"><span>Baixou</span><span>Instalou</span><span id="eChave">Chave ativa</span><span class="f">Falta só o celular</span></div>
 </div>
 <script src="qrcode.js"></script>
@@ -40,9 +44,24 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
  if(q.get('i')!=='1'){document.querySelector('h1').innerHTML='Ligar um <span>celular</span>';document.getElementById('ok').textContent='Use o código abaixo no celular';document.querySelector('.etapas').remove()}
  else if(q.get('k')!=='1'){document.getElementById('ok').textContent='Instalado. A chave você digita no app.';document.getElementById('ok').classList.add('sem');document.getElementById('eChave').remove()}
  if(c.length!==6){document.getElementById('cod').textContent='erro';document.getElementById('cod').classList.add('erro');document.getElementById('qr').textContent='Abra Ligar um celular no menu Iniciar.';return}
- document.getElementById('cod').textContent=c.slice(0,3)+' '+c.slice(3);
- const link=new URL('./?codigo='+c,location.href).href;   // o app abre e liga sozinho com este código
- const qr=qrcode(0,'M');qr.addData(link);qr.make();document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true});
+ let atual='';
+ function mostra(c){if(c===atual)return;atual=c;document.getElementById('cod').textContent=c.slice(0,3)+' '+c.slice(3);
+  const link=new URL('./?codigo='+c,location.href).href;   // o app abre e liga sozinho com este código
+  const qr=qrcode(0,'M');qr.addData(link);qr.make();document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true})}
+ mostra(c);
+ /* Versão nova: a página tem uma chave (t) que só serve para pedir código novo. O código se renova sozinho. */
+ const t=(q.get('t')||'').replace(/[^a-f0-9]/g,'');if(t.length!==64)return;
+ history.replaceState(null,'',location.pathname+'?c='+c+'&i='+q.get('i')+'&k='+q.get('k'));   // não deixa a chave no endereço
+ const vale=document.getElementById('vale'),bt=document.getElementById('outro'),lg=document.getElementById('ligou');
+ vale.textContent='O código se renova sozinho. Pode deixar esta página aberta.';bt.hidden=false;
+ let cels=null;
+ async function pede(novo){try{const r=await fetch('https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/lite_web_codigo',{method:'POST',headers:{apikey:'sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc','Content-Type':'application/json'},body:JSON.stringify({p_token:t,p_novo:!!novo})}).then(x=>x.json());
+  if(!r.ok){vale.textContent=r.erro||'Esta página venceu.';bt.hidden=true;clearInterval(tm);return}
+  mostra(r.codigo);
+  if(cels!==null&&r.celulares>cels){lg.hidden=false;lg.textContent='Celular ligado! Já pode usar o app. Para ligar mais um, use o código novo acima.'}
+  cels=r.celulares}catch(e){vale.textContent='Sem internet agora. Tentando de novo...'}}
+ bt.onclick=async()=>{bt.disabled=true;await pede(true);bt.disabled=false};
+ const tm=setInterval(()=>pede(false),8000);pede(false);
 })();
 </script>
 </body>
