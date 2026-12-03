@@ -17,6 +17,10 @@ p{color:#c9cdd3}p+p{margin-top:8px}b.lj{color:var(--lj)}
 .card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:14px 16px;margin-top:16px}
 .lista li{margin:6px 0 6px 18px;color:#c9cdd3}
 .btn{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;text-decoration:none}
+.aceite{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px;border-radius:14px;border:1px solid var(--linha);background:var(--card);cursor:pointer;font-size:14px;line-height:1.4;text-align:left}.aceite a{color:#ff8a2a}
+.aceite input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:2px solid #5a5f68;cursor:pointer}
+.aceite input:checked{border-color:#ff8a2a;background:#ff8a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231a1208' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat}
+.btn.desl{opacity:.45!important}.falta{margin-top:8px;font-size:13px;color:#ff8a8a;text-align:center}
 .btn2{display:block;text-align:center;margin-top:10px;padding:13px;border-radius:14px;font-weight:700;border:1px solid var(--linha);background:var(--card);color:#f2f2f2;text-decoration:none}
 .cel{display:block;width:42%;max-width:160px;margin:18px auto 0;border-radius:22px;border:6px solid #000;box-shadow:0 20px 40px -18px #000}
 /* janelas de mentira, para o cliente reconhecer o que vai ver */
@@ -52,7 +56,8 @@ html{background-color:#0c0d0f!important}
 <section class="sl"><div class="in">
  <span class="num fx">1</span><h2 class="fx">No PC: baixe o instalador</h2>
  <p class="fx">Abra este link <b>no computador</b> e toque no botão abaixo. O arquivo é pequeno e baixa na hora.</p>
- <a class="btn fx" href="AI-Node-Lite-instalador.zip" download>Baixar o instalador</a>
+ <label class="aceite fx"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="privacidade.html" target="_blank">Política de privacidade</a></span></label>
+ <a class="btn fx desl" id="bBaixar" href="AI-Node-Lite-instalador.zip" download>Baixar o instalador</a><p class="falta" id="falta" hidden>Marque o quadradinho acima para baixar.</p>
  <p class="fx" style="margin-top:10px;font-size:13px;color:var(--mute)">Recebeu este link no celular? Abra o <b>WhatsApp Web</b> no computador e clique no link por lá.</p>
  <div class="card fx"><p>Depois abra a pasta <b>Downloads</b>, clique com o botão direito em <b>AI-Node-Lite-instalador</b> e escolha <b class="lj">Extrair tudo</b> &gt; <b>Extrair</b>.</p></div>
 </div></section>
@@ -131,4 +136,8 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(i+1);if(e.key==='Arro
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)vai(i+(d<0?1:-1));x0=null});
 vai(0);
-</script></body></html>
+</script><script>/* Li e aceito: o botão de baixar só funciona com o quadradinho marcado */
+(()=>{const c=document.getElementById('aceite'),b=document.getElementById('bBaixar'),f=document.getElementById('falta');
+c.onchange=()=>{b.classList.toggle('desl',!c.checked);if(c.checked)f.hidden=true};
+b.onclick=e=>{if(!c.checked){e.preventDefault();f.hidden=false}}})();</script>
+</body></html>
