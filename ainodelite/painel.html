@@ -60,6 +60,9 @@ html{background-color:#0c0d0f!important}
 /* entrada: olho e lembrar */
 .olho{position:relative;margin-top:12px}.olho input{margin-top:0!important;padding-right:48px!important}.olho button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.olho button.v{color:var(--lj)}.olho button.v .risco{display:none}
 .lembra{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#c9cdd3;cursor:pointer}.lembra input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid #4a4f58;margin:0;display:grid;place-items:center;flex:none;cursor:pointer}.lembra input:checked{border-color:var(--lj);background:var(--lj) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231a1208' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+/* voltar ao topo */
+#topo{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid var(--linha);background:#1d1f24ee;color:var(--lj);display:grid;place-items:center;cursor:pointer;z-index:15;box-shadow:0 6px 20px #0008}
+#chaves{align-items:start}.chave .sub{margin-left:0}body{padding-bottom:80px}.chave .codl{font:700 12px ui-monospace,Consolas,monospace;color:var(--lj)}
 /* clientes em abinhas */
 .filtro{margin-bottom:12px}#lista{align-items:start}@media(min-width:760px){.filtro{max-width:520px}}.filtro button b{margin-left:4px}
 .pc{padding:0}.pc .l1{padding:13px 16px;cursor:pointer;user-select:none}.pc .seta{width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s;flex:none}
@@ -97,7 +100,8 @@ html{background-color:#0c0d0f!important}
    </div>
    <div class="card nova" id="nova" hidden><span class="mute" style="color:var(--mute);font-size:12px">Chave criada para <b id="nNome"></b></span><div class="cod" id="nCod"></div><span style="font-size:12px;color:var(--mute)" id="nInfo"></span>
     <div class="bts"><button id="nCopiar">Copiar</button><button class="zap" id="nZap">Enviar no WhatsApp</button></div></div>
-   <h4>Chaves</h4><div class="lista" id="chaves"></div>
+   <h4>Chaves</h4><div class="seg filtro" id="kFiltro"><button data-kf="todas" class="a">Todas<b id="kT">0</b></button><button data-kf="dia">Em dia<b id="kD">0</b></button><button data-kf="paradas">Pausadas<b id="kP">0</b></button></div>
+   <div class="lista" id="chaves"></div>
   </div>
 
   <div id="aPlano" class="aba" hidden>
@@ -119,6 +123,7 @@ html{background-color:#0c0d0f!important}
  </section>
 </main>
 <div id="toast"></div>
+<button id="topo" aria-label="Voltar ao início" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 /* Painel do dono: clientes, chaves de licença e plano de lançamento */
 const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',SESSAO='ainodelite_painel';
@@ -137,6 +142,9 @@ function zap(fone,txt){let n=String(fone||'').replace(/\D/g,'');if(n&&n.length<=
 $$('[data-aba]').forEach(b=>b.onclick=()=>{$$('.aba').forEach(a=>a.hidden=a.id!==b.dataset.aba);$$('[data-aba]').forEach(x=>x.classList.toggle('a',x===b));scrollTo(0,0)});
 async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
 const LIC={ok:'',sem:'sem chave',vencida:'chave vencida',pausada:'chave pausada'};
+/* Botão de voltar ao início: aparece quando a página desce */
+addEventListener('scroll',()=>{const t=document.getElementById('topo');if(t)t.hidden=scrollY<300},{passive:true});
+document.getElementById('topo')&&(document.getElementById('topo').onclick=()=>scrollTo({top:0,behavior:'smooth'}));
 let filtro='todos';const abertos=new Set();
 $$('#filtro button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('#filtro button').forEach(x=>x.classList.toggle('a',x===b));desenha()});
 function desenha(){const ag=new Date(dados.agora),pcs=dados.pcs;
@@ -169,20 +177,32 @@ function soma(base,per){const d=base?new Date(base+'T12:00:00'):new Date();if(pe
 const msgChave=(nome,c)=>`${ola()}${nome?', '+nome.split(' ')[0]:''}! Sua chave do AI Node Lite: *${c.codigo}* (plano ${c.plano}, vale até ${dataBR(c.vence_em)}).\nInstale e ative por aqui: ${INSTALAR}\nQualquer dúvida, é só me chamar.`;
 let ultima=null;
 $('#bGerar').onclick=async()=>{const nome=$('#kNome').value.trim();if(!nome){aviso('Escreva o nome do cliente.');$('#kNome').focus();return}
+ if($('#bGerar').disabled)return;$('#bGerar').disabled=true;setTimeout(()=>$('#bGerar').disabled=false,2500);
  try{const r=await rpc('lite_admin_chave_criar',{p_senha:senha,p_cliente:nome,p_plano:kPlano.v,p_limite:kPlano.l,p_vence_em:soma(null,kPer)});if(!r.ok){aviso(r.erro);return}
   ultima={c:r.chave,fone:$('#kFone').value};$('#nNome').textContent=nome;$('#nCod').textContent=r.chave.codigo;$('#nInfo').textContent=`${r.chave.plano} · ${r.chave.limite} PC${r.chave.limite>1?'s':''} · vale até ${dataBR(r.chave.vence_em)}`;$('#nova').hidden=false;aviso('Chave criada!');carrega()}catch(e){aviso('Sem conexão.')}};
 $('#nCopiar').onclick=()=>{navigator.clipboard?.writeText(ultima.c.codigo).then(()=>aviso('Chave copiada.'),()=>aviso(ultima.c.codigo))};
 $('#nZap').onclick=()=>zap(ultima.fone,msgChave(ultima.c.cliente,ultima.c));
+let kFiltro='todas';const kAbertas=new Set();
+$$('#kFiltro button').forEach(b=>b.onclick=()=>{kFiltro=b.dataset.kf;$$('#kFiltro button').forEach(x=>x.classList.toggle('a',x===b));desenhaChaves()});
 function desenhaChaves(){const ks=dados.chaves||[],hoje=dados.hoje;
- $('#chaves').innerHTML=ks.length?ks.map(c=>{const venc=c.vence_em<hoje,dias=Math.round((new Date(c.vence_em)-new Date(hoje))/864e5);
+ const parada=c=>!c.ativa||c.vence_em<hoje;
+ $('#kT').textContent=ks.length;$('#kD').textContent=ks.filter(c=>!parada(c)).length;$('#kP').textContent=ks.filter(parada).length;
+ const vis=ks.filter(c=>kFiltro==='dia'?!parada(c):kFiltro==='paradas'?parada(c):true);
+ $('#chaves').innerHTML=vis.length?vis.map(c=>{const venc=c.vence_em<hoje,dias=Math.round((new Date(c.vence_em)-new Date(hoje))/864e5);
   const st=!c.ativa?['pausada','vm']:venc?['vencida','vm']:dias<=5?[`vence em ${dias} dia${dias===1?'':'s'}`,'am']:['em dia','vd'];
-  return `<div class="card pc chave"><div class="l1"><h3>${esc(c.cliente||'Sem nome')}</h3><span class="est ${st[1]}">${st[0]}</span></div>
-  <div class="dados"><span style="grid-column:1/-1">Chave: <b class="cod" style="white-space:nowrap">${esc(c.codigo)}</b></span><span>Plano: <b>${esc(c.plano)}</b></span><span>PCs: <b>${c.usados} de ${c.limite}</b></span><span>Vale até: <b>${dataBR(c.vence_em)}</b></span></div>
-  <div class="bts"><button data-ren="${c.id}" data-m="1">+1 mês</button><button data-ren="${c.id}" data-m="12">+1 ano</button>${c.ativa?`<button class="vm" data-kat="0" data-id="${c.id}">Pausar</button>`:`<button class="vd" data-kat="1" data-id="${c.id}">Reativar</button>`}<button class="zap" data-kzap="${c.id}">WhatsApp</button></div></div>`}).join(''):'<div class="card vazio">Nenhuma chave ainda. Gere a primeira quando o cliente pagar.</div>';
+  return `<div class="card pc chave ${kAbertas.has(c.id)?'ab':''}" data-kc="${c.id}"><div class="l1" data-kab="${c.id}"><h3>${esc(c.cliente||'Sem nome')}</h3><span class="est ${st[1]}">${st[0]}</span><span class="seta"></span></div>
+  <div class="sub" data-kab="${c.id}"><span class="codl">${esc(c.codigo)}</span> · ${c.usados} de ${c.limite} PC${c.limite>1?'s':''}</div>
+  <div class="corpo"><div class="dados"><span style="grid-column:1/-1">Chave: <b class="cod" style="white-space:nowrap">${esc(c.codigo)}</b></span><span>Plano: <b>${esc(c.plano)}</b></span><span>PCs: <b>${c.usados} de ${c.limite}</b></span><span>Vale até: <b>${dataBR(c.vence_em)}</b></span></div>
+  <div class="bts"><button data-ren="${c.id}" data-m="1">+1 mês</button><button data-ren="${c.id}" data-m="12">+1 ano</button>${c.ativa?`<button class="vm" data-kat="0" data-id="${c.id}">Pausar</button>`:`<button class="vd" data-kat="1" data-id="${c.id}">Reativar</button>`}<button class="zap" data-kzap="${c.id}">WhatsApp</button><button class="exc" data-kexc="${c.id}">Excluir</button></div></div></div>`}).join(''):`<div class="card vazio">${ks.length?'Nenhuma chave neste filtro.':'Nenhuma chave ainda. Gere a primeira quando o cliente pagar.'}</div>`;
+ $$('[data-kab]').forEach(b=>b.onclick=()=>{const id=b.dataset.kab,el=document.querySelector(`[data-kc="${id}"]`);el.classList.toggle('ab');el.classList.contains('ab')?kAbertas.add(id):kAbertas.delete(id)});
  $$('[data-ren]').forEach(b=>b.onclick=()=>{const c=ks.find(x=>x.id===b.dataset.ren);const base=c.vence_em<hoje?hoje:c.vence_em;editaChave(c.id,soma(base,{m:+b.dataset.m}),null)});
  $$('[data-kat]').forEach(b=>b.onclick=()=>{const at=b.dataset.kat==='1';if(at||confirm('Pausar esta chave? Os PCs dela param de funcionar até você reativar.'))editaChave(b.dataset.id,null,at)});
  $$('[data-kzap]').forEach(b=>b.onclick=()=>{const c=ks.find(x=>x.id===b.dataset.kzap);zap('',msgChave(c.cliente,c))});
+ $$('[data-kexc]').forEach(b=>b.onclick=()=>excluiChave(ks.find(x=>x.id===b.dataset.kexc)));
 }
+/* Excluir chave: some do painel; PCs que usavam a chave param de funcionar */
+async function excluiChave(c){if(!confirm(`Excluir a chave ${c.codigo} (${c.cliente||'sem nome'})?${c.usados?`\n\n${c.usados} PC${c.usados>1?'s usam':' usa'} esta chave e vai parar de funcionar.`:''}\n\nNão dá para desfazer.`))return;
+ try{const r=await rpc('lite_admin_chave_excluir',{p_senha:senha,p_id:c.id});aviso(r.ok?'Chave excluída.':(r.erro||'Não excluiu.'));kAbertas.delete(c.id);carrega()}catch(e){aviso('Sem conexão.')}}
 async function editaChave(id,vence,ativa){try{const r=await rpc('lite_admin_chave_editar',{p_senha:senha,p_id:id,p_vence_em:vence,p_ativa:ativa,p_limite:null,p_cliente:null});aviso(r.ok?'Salvo.':(r.erro||'Não salvou.'));carrega()}catch(e){aviso('Sem conexão.')}}
 /* ---------- Plano ---------- */
 const ETAPAS=[
