@@ -30,7 +30,8 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 .ult{margin:14px 16px;padding:11px 14px;font-size:12px}.ult span{display:block;color:#8a9099;font-size:10px;text-transform:uppercase}
 .srch{display:block;width:calc(100% - 32px);margin:6px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--txt);font:inherit;outline:none}
 .cat{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.14em;color:var(--lj);margin:14px 20px 6px}
-.li{display:flex;width:calc(100% - 32px);margin:0 16px 6px;padding:11px 12px;border-radius:12px;align-items:center;gap:10px;font-size:14px;text-align:left}.li .ic{width:30px;height:30px;border-radius:9px}.li small{display:block;color:#8a9099;font-size:11px}.li .go{margin-left:auto;color:var(--lj);font-weight:800}
+.li{display:flex;width:calc(100% - 32px);margin:0 16px 6px;padding:11px 12px;border-radius:12px;align-items:center;gap:10px;font-size:14px;text-align:left}.li .ic{width:30px;height:30px;border-radius:9px}.li small{display:block;color:#8a9099;font-size:11px}.li small.fz,.li small.nf{font-size:11.5px;line-height:1.35;margin-top:2px}.li small.fz{color:#c9cdd3}.li small.fz i{font-style:normal;color:var(--vd);font-weight:700}.li small.nf i{font-style:normal;color:var(--vm);font-weight:700}
+.li .go{margin-left:auto;color:var(--lj);font-weight:800}
 .pd{margin:0 16px 8px;padding:12px 14px;font-size:14px}.pd small{display:block;color:#8a9099;font-size:11px;margin-top:2px}.pd p{margin-top:8px;font-size:12px;color:#c9cdd3;white-space:pre-line}
 .tag{float:right;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;margin-left:8px}.t-pronto{background:#2ad07c22;color:var(--vd)}.t-fazendo,.t-fila{background:#ff8a2a22;color:var(--lj)}.t-erro{background:#ff5c5c22;color:var(--vm)}.t-cancelado{background:#9aa0a822;color:var(--mute)}
 .canc{display:block;margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid #ff5c5c55;color:var(--vm);font-weight:700;font-size:13px}.canc:disabled{opacity:.6;color:var(--mute);border-color:var(--linha)}
@@ -109,18 +110,25 @@ html{background-color:#0c0d0f!important}
 <script>
 /* Endereço da caixa de recados (chave pública: sozinha não abre nada, tudo depende do segredo deste celular) */
 const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',GUARDA='ainodelite_cel_v1';
-const IC={limpar:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',downloads:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',mesa:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',checkup:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',duplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',lento:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',lixeira:'<path d="M3 6h18M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
+const IC={espaco:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>',grandes:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',pesado:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',internet:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M2 9.5a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/>',atualizacoes:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',virus:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',drive:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M8 4l6 10H2M16 4l-6 10"/>',limpar:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',downloads:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',mesa:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',checkup:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',duplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',lento:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',lixeira:'<path d="M3 6h18M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
 /* Lista de botões: grupo, nome, descrição e o aviso antes de fazer (quando mexe em algo) */
 const BOT=[
- {k:'limpar',g:'Arrumar',t:'Limpar o PC',d:'temporários e lixeira',c:'Os arquivos temporários com mais de 2 dias vão para a Lixeira. Dá para restaurar por lá.'},
- {k:'downloads',g:'Arrumar',t:'Arrumar Downloads',d:'pastas por tipo',c:'Os arquivos soltos em Downloads vão para pastas (Fotos, PDFs, Vídeos...). Dá para desfazer.'},
- {k:'mesa',g:'Arrumar',t:'Área de Trabalho',d:'tudo no lugar',c:'Os arquivos soltos na Área de Trabalho vão para pastas por tipo. Os atalhos ficam. Dá para desfazer.'},
- {k:'backup',g:'Proteger',t:'Backup no Drive',d:'em breve',off:1},
- {k:'checkup',g:'Saúde do PC',t:'Check-up',d:'saúde do PC'},
- {k:'desfazer',g:'Arrumar',t:'Desfazer',d:'volta como era',c:'A última arrumação volta exatamente como estava.'},
- {k:'duplicados',g:'Saúde do PC',t:'Arquivos duplicados',d:'só a lista, nada é apagado'},
- {k:'lento',g:'Saúde do PC',t:'O que deixa o PC lento',d:'programas que abrem com o Windows'},
- {k:'lixeira',g:'Arrumar',t:'Esvaziar a Lixeira',d:'libera espaço de vez',c:'Tudo que está na Lixeira será apagado de vez. Isso não tem volta.'},
+ {k:'limpar',g:'Arrumar',g5:'Liberar espaço',t:'Limpar o PC',d:'temporários e lixeira',c:'Os arquivos temporários com mais de 2 dias vão para a Lixeira. Dá para restaurar por lá.',f:'manda para a Lixeira os temporários com mais de 2 dias',n:'não mexe em documentos, fotos, programas nem na rede'},
+ {k:'downloads',g:'Arrumar',g5:'Organizar',t:'Arrumar Downloads',d:'pastas por tipo',c:'Os arquivos soltos em Downloads vão para pastas (Fotos, PDFs, Vídeos...). Dá para desfazer.',f:'separa os arquivos soltos em pastas (Fotos, PDFs...)',n:'não apaga e não abre .zip. Dá para desfazer'},
+ {k:'mesa',g:'Arrumar',g5:'Organizar',t:'Área de Trabalho',d:'tudo no lugar',c:'Os arquivos soltos na Área de Trabalho vão para pastas por tipo. Os atalhos ficam. Dá para desfazer.',f:'separa os arquivos soltos da Área de Trabalho em pastas',n:'não mexe nos atalhos e não apaga nada. Dá para desfazer'},
+ {k:'backup',g:'Proteger',g5:'Proteger',t:'Backup no Drive',d:'em breve',off:1},
+ {k:'checkup',g:'Saúde do PC',g5:'Ver sem mexer',t:'Check-up',d:'saúde do PC',f:'mostra disco, memória e há quanto tempo o PC está ligado',n:'não muda nada'},
+ {k:'desfazer',g:'Arrumar',g5:'Organizar',t:'Desfazer',d:'volta como era',c:'A última arrumação volta exatamente como estava.',f:'volta a última arrumação exatamente como era',n:'não desfaz o Limpar nem a Lixeira'},
+ {k:'duplicados',g:'Saúde do PC',g5:'Ver sem mexer',t:'Arquivos duplicados',d:'só a lista, nada é apagado',f:'lista os arquivos repetidos',n:'não apaga nada'},
+ {k:'lento',g:'Saúde do PC',g5:'Ver sem mexer',t:'O que deixa o PC lento',d:'programas que abrem com o Windows',f:'lista os programas que abrem junto com o Windows',n:'não desliga nada sozinho'},
+ {k:'lixeira',g:'Arrumar',g5:'Liberar espaço',t:'Esvaziar a Lixeira',d:'libera espaço de vez',c:'Tudo que está na Lixeira será apagado de vez. Isso não tem volta.',f:'apaga de vez o que está na Lixeira',n:'não tem volta. O app pergunta antes'},
+ {k:'espaco',min:'0.5',g5:'Ver sem mexer',t:'Onde está meu espaço',d:'pastas que mais ocupam',f:'mostra as pastas que mais ocupam o disco',n:'não apaga nada'},
+ {k:'grandes',min:'0.5',g5:'Ver sem mexer',t:'Arquivos grandes',d:'os 20 maiores',f:'mostra os 20 maiores arquivos das suas pastas',n:'não apaga nada'},
+ {k:'pesado',min:'0.5',g5:'Ver sem mexer',t:'O que está pesando agora',d:'programas usando memória',f:'mostra os programas que mais usam memória agora',n:'não fecha nada'},
+ {k:'internet',min:'0.5',g5:'Ver sem mexer',t:'Teste de internet',d:'velocidade agora',f:'mede a velocidade da internet do PC',n:'não muda nenhuma configuração'},
+ {k:'atualizacoes',min:'0.5',g5:'Proteger',t:'Atualizações do Windows',d:'tem alguma pendente?',f:'confere se o Windows tem atualização pendente',n:'não instala nada'},
+ {k:'virus',min:'0.5',g5:'Proteger',t:'Verificar vírus',d:'verificação rápida',f:'faz a verificação rápida do antivírus do próprio Windows',n:'não apaga seus arquivos. Ameaça o Windows trata'},
+ {k:'drive',min:'0.5',g5:'Google Drive',t:'Espaço do Google Drive',d:'o que mais ocupa',link:'https://drive.google.com/drive/quota',f:'abre a página do Google com seus arquivos do maior para o menor',n:'não apaga nada. Lembre: a lixeira do Drive também ocupa espaço'},
 ];
 const INICIO=['limpar','downloads','mesa','backup','checkup','desfazer'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -136,12 +144,16 @@ const NOME=Object.fromEntries(BOT.map(b=>[b.k,b.t]));
 function ir(id){$$('.aba').forEach(a=>a.classList.toggle('a',a.id===id));$$('[data-ir]').forEach(b=>b.classList.toggle('a',b.dataset.ir===id));scrollTo(0,0)}
 $$('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 /* Botões */
+/* Versão 0.5 do PC: mostra os botões novos e as descrições "Faz / Não faz". PC antigo continua igual. */
+function v5(){const v=((est&&est.pc&&est.pc.info)||{}).versao||'0';const[a,b]=v.split('.').map(Number);return a>0||b>=5}
+function botoesVisiveis(){return BOT.filter(b=>!b.min||v5())}
 function botao(b,cls){const fila=est&&est.pedidos.some(p=>p.botao===b.k&&(p.status==='fila'||p.status==='fazendo'));
- return `<button class="card ${cls} ${b.off?'off':''} ${fila?'fila':''}" data-k="${b.k}"><span class="ic">${svg(b.k)}</span><span><b>${b.t}</b><small>${fila?'fazendo...':b.d}</small></span>${cls==='li'?'<span class="go">›</span>':''}</button>`}
+ const desc=fila?'<small>fazendo...</small>':(cls==='li'&&v5()&&b.f)?`<small class="fz"><i>Faz:</i> ${b.f}</small><small class="nf"><i>Não faz:</i> ${b.n}</small>`:`<small>${b.d}</small>`;
+ return `<button class="card ${cls} ${b.off?'off':''} ${fila?'fila':''}" data-k="${b.k}"><span class="ic">${svg(b.k)}</span><span><b>${b.t}</b>${desc}</span>${cls==='li'?'<span class="go">›</span>':''}</button>`}
 function desenhaBotoes(){
  $('#gInicio').innerHTML=INICIO.map(k=>botao(BOT.find(b=>b.k===k),'b')).join('');
  const q=$('#busca').value.trim().toLowerCase(),grupos={};
- BOT.filter(b=>!q||(b.t+' '+b.d).toLowerCase().includes(q)).forEach(b=>(grupos[b.g]=grupos[b.g]||[]).push(b));
+ const G=v5()?'g5':'g';botoesVisiveis().filter(b=>!q||(b.t+' '+b.d+' '+(b.f||'')).toLowerCase().includes(q)).forEach(b=>(grupos[b[G]]=grupos[b[G]]||[]).push(b));
  $('#lista').innerHTML=Object.keys(grupos).map(g=>`<div class="cat">${g}</div>`+grupos[g].map(b=>botao(b,'li')).join('')).join('')||'<div class="vazio">Nenhum botão com esse nome.</div>';
  $$('[data-k]').forEach(e=>e.onclick=()=>pedir(e.dataset.k));
 }
@@ -149,6 +161,7 @@ $('#busca').oninput=desenhaBotoes;
 /* Pedir: confirma antes quando o botão mexe em algo */
 let pendente=null;
 function pedir(k){const b=BOT.find(x=>x.k===k);if(b.off)return aviso('Este botão chega na próxima versão.');
+ if(b.link){window.open(b.link,'_blank');return}
  if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
  if(b.c){pendente=k;$('#cT').textContent=b.t+'?';$('#cP').textContent=b.c;$('#cS').textContent=k==='lixeira'?'Apagar de vez':'Pode fazer';$('#conf').classList.add('v')}else enviar(k)}
 $('#cN').onclick=()=>{$('#conf').classList.remove('v');pendente=null};
@@ -205,6 +218,9 @@ async function lerCels(){if(!eu)return;try{const r=await rpc('lite_cel_lista',{p
 async function removerCel(id){try{const r=await rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:id});aviso(r.ok?'Celular removido.':r.erro);lerCels()}catch(e){aviso('Sem conexão.')}}
 let timerCels=null;
 function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar();lerCels();clearInterval(timerCels);timerCels=setInterval(()=>{if(!document.hidden)lerCels()},60000)}
-function inicio(){if(eu)return entrar();document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins[0].focus()}
+/* QR Code do instalador: o endereço traz ?codigo=123456 e o app liga sozinho */
+function codigoDoQR(){const c=(new URLSearchParams(location.search).get('codigo')||'').replace(/\D/g,'');if(c)history.replaceState(null,'',location.pathname);return c.length===6?c:''}
+function inicio(){const qr=codigoDoQR();if(eu){if(qr)setTimeout(()=>aviso('Este celular já está ligado a um PC.'),600);return entrar()}
+ if(qr){document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins.forEach((x,i)=>x.value=qr[i]);ligar();return}document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins[0].focus()}
 inicio();
 </script></body></html>

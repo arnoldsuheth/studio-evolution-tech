@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0d0f">
+<title>Ligar o celular · AI Node Lite</title>
+<link rel="icon" href="icone-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0d0f;--card:#17191d;--linha:#2a2d33;--txt:#f2f2f2;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c}
+html{background:var(--bg)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#24262c,var(--bg));color:var(--txt);min-height:100vh;display:grid;place-items:center;padding:24px}
+.c{width:100%;max-width:520px;background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:28px 24px;text-align:center}
+h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;margin:6px 0 18px}.ok.sem{color:var(--mute);font-weight:600}
+#qr{width:240px;height:240px;margin:0 auto;background:#fff;border-radius:16px;padding:12px;display:grid;place-items:center}#qr img,#qr svg{width:100%;height:100%}
+.passo{font-size:17px;margin-top:18px;line-height:1.4}.passo b{display:block;font-size:18px}
+.cod{margin-top:14px;color:var(--mute);font-size:14px}.cod b{display:block;margin-top:4px;color:var(--txt);font:700 30px ui-monospace,Consolas,monospace;letter-spacing:.2em}
+.vale{margin-top:14px;font-size:13px;color:var(--mute)}
+.etapas{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.etapas span{font-size:12px;padding:5px 10px;border-radius:99px;background:#2ad07c22;color:var(--vd)}.etapas span.f{background:#ff8a2a22;color:var(--lj)}
+.erro{color:#ff8a8a}
+</style>
+<style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
+</head>
+<body>
+<div class="c">
+ <h1>AI Node <span>Lite</span> instalado</h1>
+ <div class="ok" id="ok">Tudo pronto neste PC</div>
+ <div id="qr"></div>
+ <div class="passo"><b>Aponte a câmera do celular para o código</b>e o app já abre ligado a este PC.</div>
+ <div class="cod">Sem câmera? Abra o app AI Node Lite e digite:<b id="cod">--- ---</b></div>
+ <div class="vale">O código vale 10 minutos. Para gerar outro: menu Iniciar &gt; AI Node Lite &gt; Ligar um celular.</div>
+ <div class="etapas"><span>Baixou</span><span>Instalou</span><span id="eChave">Chave ativa</span><span class="f">Falta só o celular</span></div>
+</div>
+<script src="qrcode.js"></script>
+<script>
+/* Mostra o QR Code com o código de 6 números que o instalador gerou (vem no endereço: ligar.html?c=123456&k=1) */
+(()=>{const q=new URLSearchParams(location.search),c=(q.get('c')||'').replace(/\D/g,'');
+ if(q.get('i')!=='1'){document.querySelector('h1').innerHTML='Ligar um <span>celular</span>';document.getElementById('ok').textContent='Use o código abaixo no celular';document.querySelector('.etapas').remove()}
+ else if(q.get('k')!=='1'){document.getElementById('ok').textContent='Instalado. A chave você digita no app.';document.getElementById('ok').classList.add('sem');document.getElementById('eChave').remove()}
+ if(c.length!==6){document.getElementById('cod').textContent='erro';document.getElementById('cod').classList.add('erro');document.getElementById('qr').textContent='Abra Ligar um celular no menu Iniciar.';return}
+ document.getElementById('cod').textContent=c.slice(0,3)+' '+c.slice(3);
+ const link=new URL('./?codigo='+c,location.href).href;   // o app abre e liga sozinho com este código
+ const qr=qrcode(0,'M');qr.addData(link);qr.make();document.getElementById('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true});
+})();
+</script>
+</body>
+</html>
