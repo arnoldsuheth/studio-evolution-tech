@@ -57,6 +57,9 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 @media(min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.resumo b{font-size:30px}.form .g{grid-template-columns:repeat(2,minmax(0,1fr))}.form .g .todo{grid-column:1/-1}.abas{max-width:520px}}
 @media(min-width:1100px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}#aPlano .lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html{background-color:#0c0d0f!important}
+/* entrada: olho e lembrar */
+.olho{position:relative;margin-top:12px}.olho input{margin-top:0!important;padding-right:48px!important}.olho button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.olho button.v{color:var(--lj)}.olho button.v .risco{display:none}
+.lembra{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#c9cdd3;cursor:pointer}.lembra input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid #4a4f58;margin:0;display:grid;place-items:center;flex:none;cursor:pointer}.lembra input:checked{border-color:var(--lj);background:var(--lj) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231a1208' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 /* clientes em abinhas */
 .filtro{margin-bottom:12px}#lista{align-items:start}@media(min-width:760px){.filtro{max-width:520px}}.filtro button b{margin-left:4px}
 .pc{padding:0}.pc .l1{padding:13px 16px;cursor:pointer;user-select:none}.pc .seta{width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s;flex:none}
@@ -71,7 +74,7 @@ html{background-color:#0c0d0f!important}
   <input type="password" id="s1" placeholder="Senha (8 ou mais caracteres)" autocomplete="new-password"><input type="password" id="s2" placeholder="Repita a senha" autocomplete="new-password">
   <button class="btn" id="bCriar">Criar senha</button><div class="msg" id="mC"></div></section>
  <section class="card entrada" id="login" hidden><h2>Entrar no painel</h2><p>Digite a senha do painel do AI Node Lite.</p>
-  <input type="password" id="s0" placeholder="Senha" autocomplete="current-password"><button class="btn" id="bEntrar">Entrar</button><div class="msg" id="mL"></div></section>
+  <input type="text" name="username" value="painel-ai-node-lite" autocomplete="username" hidden><div class="olho"><input type="password" id="s0" name="password" placeholder="Senha" autocomplete="current-password"><button type="button" id="bOlho" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><label class="lembra"><input type="checkbox" id="cLembra"> Lembrar neste aparelho</label><button class="btn" id="bEntrar">Entrar</button><div class="msg" id="mL"></div></section>
 
  <section id="painel" hidden>
   <nav class="abas"><button data-aba="aClientes" class="a">Clientes</button><button data-aba="aChaves">Chaves</button><button data-aba="aPlano">Plano</button></nav>
@@ -120,7 +123,7 @@ html{background-color:#0c0d0f!important}
 /* Painel do dono: clientes, chaves de licença e plano de lançamento */
 const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',SESSAO='ainodelite_painel';
 const SITE='https://www.studioevolutiontech.com.br/ainodelite/',INSTALAR=SITE+'instalar.html';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let senha=sessionStorage.getItem(SESSAO)||'',dados=null,plano={},timer=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let senha=sessionStorage.getItem(SESSAO)||localStorage.getItem(SESSAO)||'',dados=null,plano={},timer=null;
 async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify(a||{})});if(!r.ok)throw new Error(await r.text());return r.json()}
 function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),2800)}
 function mostra(id){['criar','login','painel'].forEach(x=>$('#'+x).hidden=x!==id);$('#acoes').hidden=id!=='painel'}
@@ -132,7 +135,7 @@ function ola(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&
 function zap(fone,txt){let n=String(fone||'').replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;window.open((n?'https://wa.me/'+n:'https://wa.me/')+'?text='+encodeURIComponent(txt),'_blank')}
 /* Abas */
 $$('[data-aba]').forEach(b=>b.onclick=()=>{$$('.aba').forEach(a=>a.hidden=a.id!==b.dataset.aba);$$('[data-aba]').forEach(x=>x.classList.toggle('a',x===b));scrollTo(0,0)});
-async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
+async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
 const LIC={ok:'',sem:'sem chave',vencida:'chave vencida',pausada:'chave pausada'};
 let filtro='todos';const abertos=new Set();
 $$('#filtro button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('#filtro button').forEach(x=>x.classList.toggle('a',x===b));desenha()});
@@ -210,10 +213,12 @@ $$('[data-env]').forEach(b=>b.onclick=()=>{const t=b.dataset.env;if(t==='ver'){w
 async function lePlano(){try{const r=await rpc('lite_admin_plano',{p_senha:senha,p_dados:null});if(r.ok){plano=r.dados||{};desenhaPlano()}}catch(e){}}
 /* ---------- Entrada ---------- */
 async function entrar(s){senha=s;const r=await rpc('lite_admin_lista',{p_senha:s}).catch(()=>null);if(!r){$('#mL').textContent='Sem conexão.';return}
- if(!r.ok){$('#mL').textContent=r.erro;senha='';return}sessionStorage.setItem(SESSAO,s);dados=r;mostra('painel');desenha();lePlano();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)carrega()},20000)}
+ if(!r.ok){$('#mL').textContent=r.erro;senha='';sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);mostra('login');return}if($('#cLembra').checked||localStorage.getItem(SESSAO)){localStorage.setItem(SESSAO,s)}else{sessionStorage.setItem(SESSAO,s)}dados=r;mostra('painel');desenha();lePlano();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)carrega()},20000)}
+/* Olho: mostra ou esconde a senha */
+$('#bOlho').onclick=()=>{const i=$('#s0'),v=i.type==='password';i.type=v?'text':'password';$('#bOlho').classList.toggle('v',v);$('#bOlho').setAttribute('aria-label',v?'Esconder senha':'Mostrar senha')};
 $('#bEntrar').onclick=()=>entrar($('#s0').value);$('#s0').onkeydown=e=>{if(e.key==='Enter')entrar($('#s0').value)};
 $('#bCriar').onclick=async()=>{const a=$('#s1').value,b=$('#s2').value;if(a!==b){$('#mC').textContent='As duas senhas estão diferentes.';return}
  try{const r=await rpc('lite_admin_criar',{p_senha:a});if(!r.ok){$('#mC').textContent=r.erro;return}aviso('Senha criada!');entrar(a)}catch(e){$('#mC').textContent='Sem conexão.'}};
-$('#bAtual').onclick=()=>{carrega();lePlano()};$('#bSair').onclick=()=>{sessionStorage.removeItem(SESSAO);senha='';clearInterval(timer);mostra('login');$('#s0').value=''};
+$('#bAtual').onclick=()=>{carrega();lePlano()};$('#bSair').onclick=()=>{sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';clearInterval(timer);mostra('login');$('#s0').value=''};
 (async()=>{if(senha)return entrar(senha);try{mostra(await rpc('lite_admin_tem_senha')?'login':'criar')}catch(e){mostra('login');$('#mL').textContent='Sem conexão.'}})();
 </script></body></html>
