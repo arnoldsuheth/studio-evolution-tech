@@ -124,7 +124,7 @@ h2.g{font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margi
 /* preço */
 section{padding:50px 0}
 .pr{background:#fff;border:3px solid var(--lj);border-radius:22px;padding:22px;box-shadow:8px 8px 0 var(--lj);max-width:520px}
-.pr .nm{font:800 13px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--lj)}.pr .vl{font-size:46px;font-weight:900;line-height:1.05;margin:6px 0}.pr .vl small{font-size:16px;color:var(--mute);font-weight:700}
+.pr .nm{font:800 13px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--lj)}.pr .de{font-size:15px;color:var(--mute);margin-top:4px}.pr .de s{text-decoration-color:var(--vm)}.pr .vl{font-size:46px;font-weight:900;line-height:1.05;margin:6px 0}.pr .vl small{font-size:16px;color:var(--mute);font-weight:700}
 .pr ul{list-style:none;margin:12px 0 4px;display:grid;gap:8px}.pr li{display:flex;gap:10px;align-items:center;font-size:16.5px}.pr li svg{flex:none;width:20px;height:20px;color:var(--vd)}
 .pr .cta{width:100%}
 .outros{font-size:15px;color:var(--mute);margin-top:14px}
@@ -139,6 +139,24 @@ details p{padding:0 18px 16px;color:#3b4047}
 footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}footer a{margin:0 6px}
 .fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:#111214f2;color:#fff;box-shadow:0 14px 30px -10px #0008;transform:translateY(150%);transition:transform .35s}
 .fixo.v{transform:none}.fixo span{font-size:14px;color:#c9ccd1;line-height:1.2}.fixo span b{display:block;color:#fff;font-size:16px}.fixo a{margin-left:auto;padding:13px 16px;border-radius:13px;background:var(--lj);color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
+
+.fixo span small{display:block;font-size:12px;color:#c9ccd1;line-height:1.25}.fixo span small s{text-decoration-color:var(--vm)}
+.fixo span b{font-size:21px;line-height:1.1}
+.fixo button{margin-left:auto;padding:14px 16px;border:0;border-radius:13px;background:var(--lj);color:#fff;font:900 16px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.veu{position:fixed;inset:0;z-index:60;background:#1112148c;opacity:0;pointer-events:none;transition:opacity .3s}.veu.v{opacity:1;pointer-events:auto}
+.planos{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:560px;margin:0 auto;background:var(--fundo);border:1.5px solid var(--tx);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);max-height:88vh;overflow:auto}
+.planos.v{transform:none}
+.pega{width:44px;height:5px;border-radius:5px;background:#cfc8bc;margin:0 auto 10px}
+.pl-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pl-top b{font-size:21px;font-weight:900}
+.pl-top button{border:0;background:#fff;border:1px solid var(--linha);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--tx)}.pl-top svg{width:20px;height:20px}
+.pl{position:relative;display:flex;align-items:center;gap:12px;padding:16px;margin-bottom:10px;background:#fff;border:1.5px solid var(--tx);border-radius:16px;text-decoration:none;box-shadow:4px 4px 0 var(--tx)}
+.pl.dest{border:3px solid var(--lj);box-shadow:5px 5px 0 var(--lj);margin-top:8px}
+.pl .sel{position:absolute;top:-11px;left:14px;padding:3px 9px;border-radius:7px;background:var(--lj);color:#fff;font:900 10.5px ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.pl div{flex:1;min-width:0}.pl small{font:800 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--mute)}.pl.dest small{color:var(--lj)}
+.pl b{display:block;font-size:26px;font-weight:900;line-height:1.15}.pl b em{font-size:14px;font-style:normal;color:var(--mute);font-weight:700}
+.pl span{font-size:14.5px;color:#3b4047}.pl>svg{flex:none;width:22px;height:22px;color:var(--lj)}
+.pl-gar{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:14.5px;color:#3b4047}.pl-gar svg{flex:none;width:24px;height:24px;color:var(--vd)}
+@media(min-width:900px){.planos{bottom:50%;transform:translateY(60%) scale(.96);opacity:0;pointer-events:none;border-bottom:1.5px solid var(--tx);border-radius:24px;transition:all .3s}.planos.v{transform:translateY(50%);opacity:1;pointer-events:auto}}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(min-width:900px){
  body{font-size:18px}h1{font-size:72px}.perdas li{font-size:24px}
@@ -312,10 +330,10 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 <section id="preco" style="padding-top:0"><div class="w">
  <div class="tag">QUANTO CUSTA</div>
  <h2 class="g">Menos que <mark>um lanche</mark> por mês.</h2>
- <div class="pr rv"><div class="nm">LANÇAMENTO</div><div class="vl">R$ 19,90 <small>no 1º mês</small></div>
+ <div class="pr rv"><div class="nm">LANÇAMENTO</div><div class="de">De <s>R$ 49,90</s> por</div><div class="vl">R$ 19,90 <small>no 1º mês</small></div>
   <ul><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Os 4 remédios no mesmo app</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Depois R$ 49,90 por mês</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Cancele pelo WhatsApp quando quiser</li></ul>
   <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20(R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs).">Quero começar por R$ 19,90 →</a></div>
- <p class="outros">Também tem plano anual (paga 10 meses e leva 12) e plano para empresa com vários PCs.</p>
+ <p class="outros">Também tem plano anual (paga 10 meses e leva 12) e plano para empresa. <a href="#" id="verPl">Ver todos os planos</a></p>
  <div class="gar rv"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>7 dias de garantia</b>Não gostou? Devolvemos todo o seu dinheiro.</div></div>
 </div></section>
 
@@ -331,7 +349,15 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
  <a class="cta" href="#preco">Quero resolver isso hoje →</a></div></div>
 <a class="feito" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><div><small>PRODUTO CRIADO POR</small><b>Studio Evolution Tech</b><br><span>Sites, apps e sistemas · studioevolutiontech.com.br</span></div></a>
 <footer>AI Node Lite · Studio Evolution Tech<br><a href="termos.html">Termos de uso</a>·<a href="privacidade.html">Privacidade</a></footer>
-<div class="fixo" id="fixo"><span><b>R$ 19,90</b>no 1º mês · 7 dias de garantia</span><a href="#preco">Quero resolver</a></div>
+<div class="fixo" id="fixo"><span><small>1º mês: de <s>R$ 49,90</s> por</small><b>R$ 19,90</b><small>depois R$ 49,90/mês · 7 dias de garantia</small></span><button id="abrePl">Quero resolver</button></div>
+<div class="veu" id="veu"></div>
+<div class="planos" id="planos" role="dialog" aria-label="Escolha o seu plano"><div class="pega"></div>
+ <div class="pl-top"><b>Escolha o seu plano</b><button id="fechaPl" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+ <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%281%C2%BA%20m%C3%AAs%20R%24%2019%2C90%29."><span class="sel">MAIS ESCOLHIDO</span><div><small>MENSAL</small><b>R$ 19,90 <em>no 1º mês</em></b><span>Depois R$ 49,90 por mês. Cancele quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20anual%20%28R%24%20499%20por%20ano%29."><div><small>ANUAL</small><b>R$ 499 <em>por ano</em></b><span>Paga 10 meses e leva 12. Sai R$ 41,58 por mês.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20saber%20do%20plano%20empresa%20do%20AI%20Node%20Lite."><div><small>EMPRESA</small><b>R$ 297 <em>a partir de</em></b><span>Até 5 PCs da empresa no mesmo celular.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <div class="pl-gar"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia em todos os planos: não gostou, devolvemos tudo.</div>
+</div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -354,6 +380,11 @@ $$('.jan').forEach(j=>{let t=[],vis=false;const st=j.querySelector('.st');
 /* perdas aparecem uma por uma */
 $$('#perdas li').forEach((l,i)=>setTimeout(()=>l.classList.add('v'),350+i*450));
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});$$('.rv').forEach(e=>rv.observe(e));
+
+/* janela de planos */
+const abre=()=>{$('#planos').classList.add('v');$('#veu').classList.add('v')},fecha=()=>{$('#planos').classList.remove('v');$('#veu').classList.remove('v')};
+$('#abrePl').onclick=abre;$('#verPl').onclick=e=>{e.preventDefault();abre()};$('#fechaPl').onclick=fecha;$('#veu').onclick=fecha;addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+$$('a[href="#preco"]').forEach(a=>a.onclick=e=>{e.preventDefault();abre()});
 addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{passive:true});
 </script>
 </body></html>
