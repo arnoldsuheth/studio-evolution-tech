@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AI Node Lite · Exame grátis do seu PC</title><meta name="robots" content="noindex">
+<meta name="description" content="Limpa o PC, tira arquivos repetidos, organiza o Google Drive e separa suas fotos por data. Tudo pelo celular.">
+<meta name="theme-color" content="#faf7f2">
+<link rel="icon" href="icone-192.png">
+<style>
+:root{--lj:#ff6a00;--lj2:#ff8a2a;--tx:#111214;--mute:#5d636b;--card:#fff;--linha:#ece6dc;--fundo:#faf7f2;--vd:#11a85c;--vm:#d84040}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fundo)}
+body{color:var(--tx);font:17px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 20px}.lj{color:var(--lj)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+/* topo */
+.top{position:sticky;top:0;z-index:6;background:#faf7f2e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sombra{border-color:var(--linha)}
+.top .w{display:flex;align-items:center;gap:10px;height:62px}.top img{width:32px;height:32px;border-radius:9px}.top b span{color:var(--lj)}
+.top a.mini{margin-left:auto;padding:10px 14px;border-radius:12px;background:var(--tx);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+/* hero estilo comando */
+.hero{padding-top:36px;padding-bottom:30px;text-align:left}
+.cmd{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--tx);font:700 13px ui-monospace,Consolas,monospace;background:#fff}
+.cmd i{width:8px;height:8px;border-radius:50%;background:var(--vd);animation:pul 1.6s infinite}@keyframes pul{50%{opacity:.3}}
+h1{font-size:48px;line-height:1.02;font-weight:900;letter-spacing:-.03em;margin:18px 0 14px}
+h1 .mira{position:relative;display:inline-block;color:var(--lj);padding:0 .08em}
+h1 .mira:before,h1 .mira:after{content:"";position:absolute;width:.32em;height:.32em;border:3px solid var(--lj)}
+h1 .mira:before{left:-.06em;top:.02em;border-right:0;border-bottom:0}h1 .mira:after{right:-.06em;bottom:.02em;border-left:0;border-top:0}
+.frase{font:800 13px ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--mute);margin-bottom:6px}
+.sub{font-size:20px;color:#3b4047;max-width:600px}.sub b{color:var(--tx)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding:19px 26px;border-radius:14px;background:var(--lj);color:#fff;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 16px 34px -14px #ff6a00;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 22px 40px -14px #ff6a00}.cta:active{transform:scale(.98)}
+.cta.preto{background:var(--tx);box-shadow:0 16px 34px -16px #000}
+.mini-p{margin-top:12px;color:var(--mute);font-size:15px}.mini-p b{color:var(--tx);font-size:18px}
+/* HISTÓRIA QUE ROLA: a tela do PC fica parada e muda conforme a pessoa desce */
+.hist{position:relative}
+.palco{position:sticky;top:76px;height:calc(100vh - 96px);max-height:620px;display:flex;align-items:center;justify-content:center;z-index:1}
+.monitor{position:relative;width:min(560px,92vw);aspect-ratio:16/10.5;border-radius:18px;background:#1a1c20;padding:10px;box-shadow:0 40px 70px -30px #0006}
+.area{position:relative;height:100%;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#3a7bd5,#1f4e8c)}
+.area.limpa{background:linear-gradient(160deg,#ff9a3c,#ff6a00)}
+.area{transition:background .6s}
+.ic{position:absolute;width:16%;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 2px #000a;transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),opacity .5s,transform .9s}
+.ic span{display:block;font-size:24px;line-height:1.2;text-shadow:none}
+.ic.some{opacity:0;transform:scale(.3)}
+.pastas{position:absolute;left:3%;bottom:6%;right:25%;display:flex;gap:3%;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.pastas div{flex:1;text-align:center;background:#ffffff26;border:1px solid #ffffff55;border-radius:10px;padding:6px 2px;font-size:10.5px;font-weight:800;color:#fff}.pastas div svg{display:block;width:clamp(18px,5vw,26px);height:clamp(18px,5vw,26px);margin:0 auto 2px}.pastas div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.on .pastas{opacity:1;transform:none}
+.barra-disco{position:absolute;left:4%;right:4%;top:5%;padding:8px 10px;border-radius:10px;background:#0009;color:#fff;font:700 11px ui-monospace,Consolas,monospace}
+.barra-disco .b{height:7px;border-radius:7px;background:#ffffff33;margin-top:5px;overflow:hidden}.barra-disco .b i{display:block;height:100%;width:8%;background:#ff6b6b;transition:width 1s,background .6s}
+.cel2{position:absolute;right:-4%;bottom:-9%;width:22%;aspect-ratio:9/18;border-radius:18px;background:#111;padding:5px;box-shadow:0 20px 40px -10px #0008;transform:rotate(4deg)}
+.cel2 .t{height:100%;border-radius:14px;background:#17181c;padding:8px 6px;display:grid;align-content:start;gap:5px}
+.cel2 .bt{border-radius:7px;padding:6px 5px;font-size:7.5px;font-weight:800;color:#fff;background:#2a2c31;border:1px solid #3a3d44;transition:background .3s,transform .2s}
+.cel2 .bt.ac{background:var(--lj2);color:#111;transform:scale(1.06);border-color:var(--lj2)}
+.toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);opacity:0;background:#fff;color:var(--tx);font-weight:900;padding:10px 16px;border-radius:12px;box-shadow:0 18px 30px -10px #0008;transition:all .4s cubic-bezier(.2,1.4,.4,1);white-space:nowrap;font-size:14px}
+.toast.v{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cap{position:relative;z-index:2;margin-top:-20vh}
+.cena{min-height:85vh;display:flex;align-items:flex-end;padding-bottom:6vh}
+.txt{max-width:440px;background:#fffffff2;border:1.5px solid var(--tx);border-radius:18px;padding:20px;box-shadow:6px 6px 0 var(--tx)}
+.txt .n{font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj)}
+.txt h2{font-size:30px;line-height:1.08;font-weight:900;margin:4px 0 6px}.txt p{font-size:17px;color:#3b4047}
+/* ajustes propostos: logo, ênfase e respiro */
+.marca2{display:flex;flex-direction:column;line-height:1.1}.marca2 .por{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--mute);text-decoration:none;font-weight:700}.marca2 .por:hover{color:var(--tx)}
+.evo{width:15px;height:15px}.evo rect,.evo path{transform-box:fill-box;transform-origin:bottom;animation:subir .9s cubic-bezier(.2,.8,.2,1) both}.evo rect:nth-child(2){animation-delay:.12s}.evo path{animation-delay:.24s}
+@keyframes subir{from{transform:scaleY(0)}}
+.h1b{display:block;margin-top:.12em}
+mark{background:linear-gradient(transparent 58%,#ff6a0040 58%);color:inherit;border-radius:3px}
+.sub2{list-style:none;margin:6px 0 14px;display:grid;gap:8px}.sub2 li{font-size:21px;font-weight:600;display:flex;gap:10px;align-items:center}.sub2 li:before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--lj);transform:rotate(45deg)}
+.sub b{font-weight:900}
+.txt{padding:24px 22px}.txt h2{margin:8px 0 12px}.txt p{line-height:1.7}.txt strong{color:var(--tx);font-weight:900}
+.feito{display:flex;align-items:center;gap:14px;margin:0 auto 22px;max-width:520px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--tx);box-shadow:5px 5px 0 var(--tx);text-decoration:none;text-align:left}
+.feito svg{width:46px;height:46px;flex:none}.feito small{display:block;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}.feito b{font-size:20px}.feito span{color:#3b4047;font-size:14px}
+/* ícones novos */
+.ic svg{display:block;width:clamp(22px,6.5vw,34px);height:clamp(22px,6.5vw,34px);margin:0 auto 2px;filter:drop-shadow(0 2px 3px #0005)}
+.q em svg{width:28px;height:28px}
+/* celular: a tela do PC fica fixa no alto, com fundo, e os textos aparecem embaixo dela (nunca por cima) */
+@media(max-width:899px){
+ .palco{top:var(--topo,116px);height:auto;max-height:none;padding:6px 0 14px;background:var(--fundo);z-index:3;box-shadow:0 14px 14px -14px #0003}
+ .cap{margin-top:0;z-index:1}
+ .cena{min-height:78vh;display:block;padding:16px 0 0}
+ .cena:last-child{min-height:62vh}
+ /* o cartão fica parado logo abaixo da tela do PC enquanto a pessoa desce; o próximo empurra */
+ .txt{position:sticky;top:calc(var(--topo,116px) + 60vw + 34px)}
+}
+@media(max-width:899px) and (max-height:720px){
+ .txt{padding:14px 16px}.txt h2{font-size:22px;margin:4px 0 6px}.txt p{font-size:14.5px;line-height:1.5}
+ .ic{font-size:8.5px}.pastas div{font-size:8.5px;padding:5px 1px}.cel2{bottom:-3%;width:20%}.palco{padding-bottom:22px}
+ .barra-disco{font-size:10px;padding:6px 8px}
+}
+/* seções normais */
+section{padding:60px 0}
+h2.g{font-size:38px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
+.lead{font-size:19px;color:#3b4047;max-width:640px;margin-bottom:26px}
+.quatro{display:grid;gap:14px}
+.q{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1.5px solid var(--tx);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--tx);transition:transform .2s,box-shadow .2s}
+.q:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--lj)}
+.q em{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--lj);color:#fff;font-size:24px;font-style:normal}
+.q b{display:block;font-size:22px;line-height:1.15}.q span{color:#3b4047;font-size:16px}
+.conf{display:grid;gap:10px}.conf div{display:flex;gap:12px;align-items:center;font-size:18px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px}
+.conf div:before{content:"✓";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#11a85c1c;color:var(--vd);font-weight:900}
+/* contador de vagas grande */
+.vagas{display:flex;align-items:center;gap:18px;background:var(--tx);color:#fff;border-radius:22px;padding:22px;margin-bottom:18px}
+.vagas .nb{font:900 64px/1 ui-monospace,Consolas,monospace;color:var(--lj2)}
+.vagas p{font-size:17px;color:#d3d6db}.vagas p b{display:block;color:#fff;font-size:21px}
+.precos{display:grid;gap:14px}
+.pr{background:#fff;border:1.5px solid var(--tx);border-radius:22px;padding:22px}
+.pr.top1{border:3px solid var(--lj);box-shadow:8px 8px 0 var(--lj)}
+.pr .nm{font:800 13px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--lj)}.pr .vl{font-size:46px;font-weight:900;line-height:1.05;margin:6px 0}.pr .vl small{font-size:16px;color:var(--mute);font-weight:700;white-space:nowrap}
+.pr ul{list-style:none;margin:12px 0 18px;display:grid;gap:7px}.pr li{font-size:16px}.pr li:before{content:"✓ ";color:var(--vd);font-weight:900}
+.pr .cta{width:100%;margin-top:4px}
+.gar{display:flex;gap:14px;align-items:center;margin-top:18px;border-radius:20px;padding:18px;background:#11a85c14;border:1.5px solid var(--vd)}.gar b{color:var(--vd);font-size:20px;display:block}.gar svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--vd);stroke-width:2}
+details{background:#fff;border:1px solid var(--linha);border-radius:14px;margin-bottom:10px}
+summary{padding:16px 18px;font-size:18px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--lj);font-size:24px;line-height:1;transition:transform .3s}details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 18px 16px;color:#3b4047}
+.fim{text-align:center;padding:70px 0 50px;background:var(--tx);color:#fff;border-radius:28px;margin:20px 0 30px}.fim h2{font-size:40px;font-weight:900;line-height:1.05}.fim p{color:#c9ccd1;margin-top:10px}
+footer{padding:10px 0 110px;text-align:center;color:var(--mute);font-size:13px}footer a{margin:0 6px}
+.fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:#111214f2;color:#fff;box-shadow:0 14px 30px -10px #0008;transform:translateY(150%);transition:transform .35s}
+.fixo.v{transform:none}.fixo span{font-size:14px;color:#c9ccd1;line-height:1.2}.fixo span b{display:block;color:#fff;font-size:17px}.fixo a{margin-left:auto;padding:13px 18px;border-radius:13px;background:var(--lj);color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(min-width:900px){
+ body{font-size:18px}h1{font-size:80px}.sub{font-size:23px}
+ .hist{display:grid;grid-template-columns:1fr 1.15fr;gap:30px}
+ .palco{grid-column:2;grid-row:1;top:90px}.cap{grid-column:1;grid-row:1;margin-top:0}
+ .cena{min-height:90vh;align-items:center;padding:0}
+ h2.g{font-size:52px}.quatro{grid-template-columns:1fr 1fr}.conf{grid-template-columns:1fr 1fr}
+ .precos{grid-template-columns:1.2fr 1fr 1fr;align-items:start}.fim h2{font-size:60px}
+ .fixo{display:none}footer{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
+<style id="montagens">
+/* 3 jeitos da apresentação no celular, para o Arnold escolher (?mt=1, 2 ou 3) */
+@media(max-width:899px){
+ /* 1: monitor no meio da tela, o texto sobe e passa por cima; no fim o último texto sai antes do monitor ir embora */
+ html.mt1 .palco{top:var(--topo,168px);height:calc(100vh - var(--topo,168px) - 70px);padding:0;background:none;box-shadow:none;z-index:1;display:flex;align-items:center}
+ html.mt1 .cap{margin-top:-35vh;z-index:2}
+ html.mt1 .cena{min-height:88vh;display:flex;align-items:flex-end;padding:0 0 10vh}
+ html.mt1 .cena:last-child{min-height:0;padding-bottom:95vh}
+ html.mt1 .txt{position:static}
+ /* 2: o título de cada passo entra dentro da tela laranja, sai, e aí a ação acontece */
+ .tit{position:absolute;left:5%;right:5%;top:50%;transform:translate(0,-50%) translateX(-115%);opacity:0;background:#fff;color:var(--tx);border:1.5px solid var(--tx);border-radius:12px;box-shadow:4px 4px 0 var(--tx);padding:10px 12px;z-index:4;transition:transform .55s cubic-bezier(.2,1,.3,1),opacity .4s}
+ .tit small{display:block;font:800 10px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj)}
+ .tit b{display:block;font-size:19px;line-height:1.1;font-weight:900}
+ .tit.v{transform:translate(0,-50%);opacity:1}.tit.sai{transform:translate(0,-50%) translateX(115%);opacity:0}
+ html.mt2 .area.tela .ic,html.mt2 .area.tela .pastas{filter:blur(1.5px);opacity:.45}
+ /* 3: os arquivos voam um por um para as pastas, e cada pasta pula quando recebe */
+ html.mt3 .ic{transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1),opacity .35s .55s,transform .7s}
+ html.mt3 .pastas div.pula{animation:pula .45s}
+ @keyframes pula{40%{transform:scale(1.18);background:#ffffff55}}
+}
+.tit{display:none}@media(min-width:900px){.mtsel{display:none!important}}@media(max-width:899px){html.mt2 .tit{display:block}}
+</style><style id="m4">
+.quiz-s{padding:10px 0 30px}
+.quiz{max-width:560px;margin:0 auto;background:#fff;border:1.5px solid var(--tx);border-radius:22px;padding:22px;box-shadow:6px 6px 0 var(--tx)}
+.qtag{font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj)}
+.quiz h3{font-size:24px;line-height:1.15;font-weight:900;margin:8px 0 14px}
+.quiz .ops{display:grid;gap:10px}
+.quiz .ops button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:15px 16px;border:1.5px solid var(--linha);border-radius:14px;background:#fff;font:700 17px system-ui,sans-serif;color:var(--tx);text-align:left;cursor:pointer;transition:border-color .2s,transform .15s}
+.quiz .ops button:active{transform:scale(.98)}.quiz .ops button:hover{border-color:var(--tx)}
+.quiz .ops button:after{content:"›";color:var(--lj);font-size:24px;line-height:1}
+.qbar{display:flex;gap:6px;margin-top:16px}.qbar i{flex:1;height:6px;border-radius:6px;background:var(--linha)}.qbar i.f{background:var(--lj)}
+.qres{text-align:center}.qres .big{font:900 46px/1 ui-monospace,Consolas,monospace;color:var(--lj);margin:10px 0 4px}
+.qres p{color:#3b4047}.qres .cta{width:100%;margin-top:16px}.qres button.lnk{margin-top:10px;border:0;background:none;color:var(--mute);font:700 15px system-ui;text-decoration:underline;cursor:pointer}
+.res-wrap{display:flex;justify-content:center;margin-bottom:22px}
+.cel3{width:100%;max-width:400px;background:#fff;border:1.5px solid var(--tx);border-radius:24px;padding:16px;box-shadow:6px 6px 0 var(--tx);display:grid;gap:10px}
+.r-nota{display:flex;gap:14px;align-items:center}.r-nota b{display:block;font-size:18px}.r-nota span{font-size:14px;color:var(--mute)}
+.anel{flex:none;width:76px;height:76px;position:relative}.anel svg{width:76px;height:76px;transform:rotate(-90deg)}.anel b{position:absolute;inset:0;display:grid;place-items:center;font:900 24px ui-monospace,Consolas,monospace}
+.cel3 .ach{border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.cel3 .ach button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.cel3 .ach em{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ff6a0018;color:var(--lj)}.cel3 .ach em svg{width:22px;height:22px}
+.cel3 .ach .t{flex:1;min-width:0}.cel3 .ach .t b{display:block;font-size:16px;line-height:1.2}.cel3 .ach .t span{font-size:13px;color:var(--mute)}
+.cel3 .ach .n{font:900 18px ui-monospace,Consolas,monospace;white-space:nowrap}
+.cel3 .ach ul{display:none;list-style:none;padding:0 14px 12px 64px;font:600 13px/1.8 ui-monospace,Consolas,monospace;color:#3b4047}.cel3 .ach.ab ul{display:block}
+.r-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:14px;background:var(--tx);color:#fff}.r-total span{color:#c9ccd1;font-size:15px}.r-total b{font:900 24px ui-monospace,Consolas,monospace;color:var(--lj2);white-space:nowrap}
+.cmp{display:grid;gap:12px}
+.cm{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px}
+.cm small{font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--mute)}.cm>b{display:block;font-size:30px;font-weight:900;margin:2px 0 8px}
+.cm ul{list-style:none;display:grid;gap:6px;font-size:15.5px}.cm li{display:flex;gap:8px;align-items:flex-start}
+.cm li:before{flex:none;width:20px;font-weight:900;text-align:center}.cm li.s:before{content:"✓";color:var(--vd)}.cm li.n:before{content:"–";color:var(--vm)}
+.cm.eu{border:3px solid var(--lj);box-shadow:6px 6px 0 var(--lj)}.cm.eu small{color:var(--lj)}
+.obs{font-size:13px;color:var(--mute);margin-top:10px}
+.quem2{display:flex;gap:16px;align-items:center;background:#fff;border:1.5px solid var(--tx);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--tx)}
+.foto2{flex:none;width:84px;height:84px;border-radius:50%;background:#ece6dc;border:2px dashed #c9c2b6;display:grid;place-items:center;color:#9a9286;font:800 11px system-ui;text-align:center}
+.quem2 small{font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj)}.quem2 b{display:block;font-size:20px}.quem2 p{font-size:15.5px;color:#3b4047;margin-top:4px}
+.depo{display:grid;gap:12px;margin-top:14px}.depo div{border:1px dashed #c9c2b6;border-radius:16px;padding:16px;background:#fff}.depo p{font-style:italic;color:#3b4047}.depo b{display:block;margin-top:6px;font-size:14px}
+.indica{margin-top:18px;padding:16px 18px;border-radius:18px;background:#ff6a0012;border:1.5px solid var(--lj);font-size:16px}.indica b{color:var(--lj)}
+@media(min-width:900px){.cmp{grid-template-columns:1fr 1fr 1fr}.depo{grid-template-columns:1fr 1fr}}
+@media(max-width:400px){.quiz{padding:18px}.quiz h3{font-size:21px}.quem2{flex-direction:column;text-align:center}}
+</style></head><body>
+<!-- troca de modelo (só para o Arnold comparar; sai quando escolher) -->
+<style>.trocam{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:14px;background:#111214e6;border:1px solid #ffffff22;box-shadow:0 10px 24px -8px #000a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:800 13px system-ui,sans-serif}
+.trocam a{padding:8px 12px;border-radius:10px;color:#c9ccd1;text-decoration:none;white-space:nowrap}.trocam a.at{background:#ff6a00;color:#fff}
+body{padding-top:52px}.top{top:52px!important}@media(min-width:900px){.palco{top:128px!important;height:calc(100vh - 148px)!important}}:root{--topo:168px}body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));background:var(--fundo,#f7f4ee);z-index:49}</style>
+<nav class="trocam"><a class="at">Modelo 4 · proposta</a><a href="vendas-modelo-3-proposta.html">Modelo 3</a><a href="exame-gratis-proposta.html">Exame</a></nav>
+
+<header class="top" id="top"><div class="w"><img src="icone-192.png" alt=""><span class="marca2"><b>AI Node <span>Lite</span></b><a class="por" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener">por <svg class="evo" aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg> Evolution Tech</a></span><a class="mini" href="#preco">R$ 19,90</a></div></header>
+
+<div class="w hero">
+ <div class="cmd"><i></i>ai-node-lite › online</div>
+ <h1>Descubra <span class="mira">grátis</span><br><span class="h1b">quanto lixo tem no seu PC.</span></h1>
+ <div class="frase">PENSA. CONECTA. EXECUTA.</div>
+ <ul class="sub2"><li><span>Exame em <mark>1 minuto</mark>, pelo celular.</span></li><li><span><mark>Só olha</mark>. Não apaga nada.</span></li><li><span>Você <mark>só paga se quiser arrumar</mark>.</span></li></ul><p class="sub">Sem técnico. Sem cadastro de cartão para o exame.</p>
+ <a class="cta" href="exame-gratis-proposta.html">Fazer o exame grátis →</a>
+ <div class="mini-p">Ou faça o teste de 30 segundos aqui embaixo ↓</div>
+</div>
+
+
+<section class="quiz-s" id="quiz"><div class="w">
+ <div class="quiz rv">
+  <div class="qtag">TESTE DE 30 SEGUNDOS</div>
+  <div id="qz"></div>
+ </div>
+</div></section>
+
+<div class="w hist" id="hist">
+ <div class="palco"><div class="monitor"><div class="area" id="area">
+  <div class="barra-disco"><span id="dtx">Disco: 3 GB livres</span><div class="b"><i id="dbar"></i></div></div>
+  <div id="icones"></div>
+  <div class="pastas" id="pastas"></div>
+  <div class="toast" id="toast"></div>
+  <div class="tit" id="tit"><small></small><b></b></div>
+ </div>
+ <div class="cel2"><div class="t"><div class="bt" data-b="0">Limpar o PC</div><div class="bt" data-b="1">Remover duplicados</div><div class="bt" data-b="2">Organizar o Drive</div><div class="bt" data-b="3">Fotos por data</div></div></div>
+ </div></div>
+ <div class="cap">
+  <div class="cena" data-c="0"><div class="txt"><div class="n">00 · O EXAME GRÁTIS</div><h2>Primeiro, ele <mark>só olha</mark>.</h2><p>Mostra o lixo, as cópias e as fotos soltas.<br><strong>Nada é mexido. Você decide depois.</strong></p></div></div>
+  <div class="cena" data-c="1"><div class="txt"><div class="n">01 · LIMPAR O PC</div><h2>Um toque e o lixo <mark>some</mark>.</h2><p>Tira o que o Windows acumula.<br><strong>O espaço volta.</strong></p></div></div>
+  <div class="cena" data-c="2"><div class="txt"><div class="n">02 · REMOVER DUPLICADOS</div><h2>As cópias saem.<br>O <mark>original fica</mark>.</h2><p>Você <strong>vê a lista antes</strong><br>e escolhe o que sai.</p></div></div>
+  <div class="cena" data-c="3"><div class="txt"><div class="n">03 · ORGANIZAR O DRIVE</div><h2>Cada coisa na <mark>sua pasta</mark>.</h2><p>Fotos, documentos, planilhas e vídeos.<br><strong>Tudo separado sozinho.</strong></p></div></div>
+  <div class="cena" data-c="4"><div class="txt"><div class="n">04 · FOTOS POR DATA</div><h2>Suas fotos por <mark>ano e mês</mark>.</h2><p>Achar aquela foto<br><strong>vira questão de segundos.</strong></p></div></div>
+ </div>
+</div>
+
+
+<section id="res"><div class="w">
+ <h2 class="g rv">O exame mostra <span class="lj">tudo antes</span></h2>
+ <p class="lead rv">É isso que aparece no seu celular. Toque nos itens.</p>
+ <div class="res-wrap rv"><div class="cel3">
+  <div class="r-nota"><div class="anel"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#ece6dc" stroke-width="4"/><circle id="arco" cx="18" cy="18" r="15.5" fill="none" stroke="#e0a100" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" style="transition:stroke-dasharray 1.4s"/></svg><b id="nt">0</b></div><div><b>Nota de saúde do PC</b><span>Exemplo de um PC de 3 anos</span></div></div>
+  <div class="ach"><button><em data-i="limpa"></em><span class="t"><b>Lixo do Windows</b><span>Cache, restos e erros</span></span><span class="n">8,2 GB</span></button><ul><li>Temp do Windows · 3,1 GB</li><li>Cache do navegador · 2,4 GB</li><li>Relatórios de erro · 1,6 GB</li></ul></div>
+  <div class="ach"><button><em data-i="dup"></em><span class="t"><b>Arquivos repetidos</b><span>Salvos 2 ou mais vezes</span></span><span class="n">412</span></button><ul><li>IMG_2231 (1).jpg</li><li>contrato (1).pdf</li><li>+ 410 arquivos · 1,9 GB</li></ul></div>
+  <div class="ach"><button><em data-i="foto"></em><span class="t"><b>Fotos misturadas</b><span>Sem pasta de ano e mês</span></span><span class="n">1.318</span></button><ul><li>Downloads · 604</li><li>Área de Trabalho · 389</li><li>Documentos · 325</li></ul></div>
+  <div class="r-total"><span>Dá para ganhar de volta</span><b>10,1 GB</b></div>
+ </div></div>
+ <div style="text-align:center"><a class="cta" href="exame-gratis-proposta.html">Ver o resultado do meu PC →</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2 class="g rv">Quanto custa <span class="lj">deixar em dia</span></h2>
+ <div class="cmp rv">
+  <div class="cm"><small>TÉCNICO</small><b>R$ 80 a 150</b><ul><li class="n">Levar o PC ou esperar visita</li><li class="n">Uma vez só</li><li class="s">Alguém faz por você</li></ul></div>
+  <div class="cm"><small>FAZER SOZINHO</small><b>Horas</b><ul><li class="n">Risco de apagar o que não devia</li><li class="n">Difícil achar as cópias</li><li class="s">De graça</li></ul></div>
+  <div class="cm eu"><small>AI NODE LITE</small><b>R$ 19,90</b><ul><li class="s">Do sofá, pelo celular</li><li class="s">Lista antes de qualquer coisa sair</li><li class="s">Exame grátis primeiro</li></ul></div>
+ </div>
+ <p class="obs rv">Valores de técnico são uma faixa comum; confira na sua cidade.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <div class="quem2 rv"><div class="foto2">sua foto</div><div><small>QUEM ESTÁ POR TRÁS</small><b>Arnold · Studio Evolution Tech</b><p>Eu criei o AI Node Lite para resolver o que eu via todo dia: PC lento, fotos perdidas e Drive bagunçado. Se travar, quem te atende sou eu, pelo WhatsApp.</p></div></div>
+ <div class="depo rv"><div><p>"Espaço para o depoimento de um cliente real, com nome e foto."</p><b>Cliente 1 · cidade</b></div><div><p>"Espaço para o segundo depoimento real."</p><b>Cliente 2 · cidade</b></div></div>
+</div></section>
+
+<section><div class="w">
+ <h2 class="g rv">As 4 coisas que <span class="lj">mais ajudam</span></h2>
+ <p class="lead rv">E mais de 20 ferramentas para quando precisar.</p>
+ <div class="quatro">
+  <div class="q rv"><em data-i="limpa"></em><div><b>Limpar o PC</b><span>Cache e restos do Windows. Libera espaço com segurança.</span></div></div>
+  <div class="q rv"><em data-i="dup"></em><div><b>Remover duplicados</b><span>Acha os repetidos e deixa marcadas só as cópias.</span></div></div>
+  <div class="q rv"><em data-i="nuvem"></em><div><b>Organizar o Drive</b><span>As pastas do Google Drive separadas por tipo.</span></div></div>
+  <div class="q rv"><em data-i="foto"></em><div><b>Fotos por data</b><span>Pastas por ano e mês, em qualquer pasta que você escolher.</span></div></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2 class="g rv">Seguro <span class="lj">de verdade</span></h2>
+ <p class="lead rv">Nada é apagado de surpresa.</p>
+ <div class="conf rv"><div>Mostra a lista antes de mexer</div><div>O que sai vai para a Lixeira</div><div>Botão Desfazer na arrumação</div><div>Não mexe em programas nem sistemas</div><div>Instala em 2 minutos, com QR Code</div><div>Atualizações assinadas pelo Studio</div></div>
+</div></section>
+
+<section id="preco" style="padding-top:0"><div class="w">
+ <h2 class="g rv">Só paga <span class="lj">se quiser arrumar</span></h2>
+ <p class="lead rv">O exame é grátis. Gostou do que viu? Aí você escolhe.</p>
+ <div class="precos">
+  <div class="pr top1 rv"><div class="nm">LANÇAMENTO</div><div class="vl">R$ 19,90 <small>no 1º mês</small></div><ul><li><span>1 PC</span></li><li><span>Todos os botões</span></li><li><span>Depois R$ 49,90 por mês</span></li><li><span>Cancele quando quiser</span></li></ul>
+   <a class="cta" href="exame-gratis-proposta.html">Fazer o exame grátis →</a></div>
+  <div class="pr rv"><div class="nm">ANUAL</div><div class="vl">R$ 499 <small>por ano</small></div><ul><li><span>Paga 10 meses e leva 12</span></li><li><span>1 PC</span></li></ul></div>
+  <div class="pr rv"><div class="nm">EMPRESA</div><div class="vl">R$ 297 <small>a partir de</small></div><ul><li><span>Até 5 PCs da equipe</span></li><li><span>Modo empresa: não mexe em sistemas</span></li></ul></div>
+ </div>
+ <div class="indica rv"><b>Indique um amigo:</b> quando ele assinar, vocês dois ganham 1 mês grátis.</div>
+ <div class="gar rv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Garantia de 7 dias</b>Não gostou? Devolvemos todo o seu dinheiro. É só pedir pelo WhatsApp.</div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w">
+ <h2 class="g rv">Dúvidas</h2>
+ <details><summary>É seguro?</summary><p>Sim. O app só faz o que você toca e mostra a lista antes de mexer. O que sai vai para a Lixeira.</p></details>
+ <details><summary>Precisa de técnico em casa?</summary><p>Não. Você instala pelo link em 2 minutos. Se travar, a gente ajuda pelo WhatsApp.</p></details>
+ <details><summary>Funciona em qual PC e celular?</summary><p>Windows 10 e 11. Celular Android ou iPhone.</p></details>
+ <details><summary>E o Google Drive?</summary><p>Funciona com o Google Drive para computador instalado no PC.</p></details>
+ <details><summary>E se eu não gostar?</summary><p>Em até 7 dias, devolvemos todo o valor. Depois, cancele quando quiser.</p></details>
+</div></section>
+
+<div class="w"><div class="fim rv"><h2>Descubra <span class="lj">agora.</span></h2><p>Exame grátis · só olha · você decide depois</p>
+ <a class="cta" href="exame-gratis-proposta.html">Fazer o exame grátis →</a></div></div>
+<a class="feito" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><div><small>PRODUTO CRIADO POR</small><b>Studio Evolution Tech</b><br><span>Sites, apps e sistemas · studioevolutiontech.com.br</span></div></a>
+<footer>AI Node Lite · Studio Evolution Tech<br><a href="termos.html">Termos de uso</a>·<a href="privacidade.html">Privacidade</a></footer>
+<div class="fixo" id="fixo"><span><b>Exame grátis</b>só paga se arrumar</span><a href="exame-gratis-proposta.html">Fazer o exame</a></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ícones soltos na área de trabalho: cada um tem um tipo e um destino */
+const IT=[['img','foto1.jpg','f','2024'],['pdf','contrato.pdf','d','Documentos'],['pdf','contrato (1).pdf','x'],['vid','video.mp4','v','2025'],['xls','planilha.xlsx','p','Planilhas'],['tmp','temp_839.tmp','l'],['img','IMG_2231.jpg','f','2026'],['img','IMG_2231 (1).jpg','x'],['pdf','boleto.pdf','d','Documentos'],['tmp','log_erro.txt','l'],['vid','WhatsApp Video.mp4','v','2025'],['xls','gastos.xlsx','p','Planilhas']];
+
+/* Ícones: 3 estilos para o Arnold escolher (a = Windows colorido, b = linha laranja, c = 3D com brilho) */
+const EST='a';
+const QS=new URLSearchParams(location.search),MT='3';document.documentElement.classList.add('mt'+MT);
+$$('.mtsel a').forEach(a=>{const q=new URLSearchParams(location.search);q.set('mt',a.dataset.mt);a.href='?'+q;a.classList.toggle('at',a.dataset.mt===MT)});
+$$('.trocam a[href^="?ic"]').forEach(a=>{const q=new URLSearchParams(location.search);q.set('ic',a.getAttribute('href').slice(4));a.href='?'+q});
+
+const COR={img:'#2f80ed',pdf:'#e5484d',vid:'#8e4ec6',xls:'#1f9d55',tmp:'#7d838c',pasta:'#f5b301',limpa:'#ff6a00',dup:'#ff6a00',nuvem:'#ff6a00',foto:'#ff6a00'};
+const ROT={img:'JPG',pdf:'PDF',vid:'MP4',xls:'XLS',tmp:'TMP'};
+const GLI={img:'<rect x="5" y="6" width="14" height="12" rx="2"/><circle cx="10" cy="10.5" r="1.6"/><path d="M19 15l-4-4-7 7"/>',pdf:'<path d="M8 8h8M8 12h8M8 16h5"/>',vid:'<path d="M10 8.5v7l6-3.5z"/>',xls:'<rect x="6" y="7" width="12" height="10" rx="1"/><path d="M6 12h12M12 7v10"/>',tmp:'<path d="M6 8h12M10 8V6h4v2M8 8l1 10h6l1-10"/>',
+ pasta:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',limpa:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',dup:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',nuvem:'<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/>',foto:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>'};
+function icone(t){const c=COR[t]||'#ff6a00';let u=Math.random().toString(36).slice(2,7);
+ if(EST==='a'){ if(t==='pasta')return `<svg viewBox="0 0 40 40"><path d="M3 10a3 3 0 0 1 3-3h9l3 3h16a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#e8a500"/><path d="M3 15h34v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#ffc83d"/></svg>`;
+  if(ROT[t])return `<svg viewBox="0 0 40 40"><path d="M9 3h15l9 9v23a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff"/><path d="M24 3v7a2 2 0 0 0 2 2h7z" fill="#d9dde3"/><rect x="4" y="21" width="25" height="11" rx="2" fill="${c}"/><text x="16.5" y="29.3" font-size="7.5" font-weight="900" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">${ROT[t]}</text></svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLI[t]}</svg>`}
+ if(EST==='b')return `<svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="10" fill="#111214cc" stroke="#ff8a2a" stroke-width="2"/><g transform="translate(8 8)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLI[t]}</g></svg>`;
+ return `<svg viewBox="0 0 40 40"><defs><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="3" width="36" height="35" rx="11" fill="${c}"/><rect x="2" y="3" width="36" height="35" rx="11" fill="url(#g${u})"/><g transform="translate(8 8.5)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GLI[t]}</g></svg>`}
+const area=$('#area'),box=$('#icones');
+IT.forEach((t,i)=>{const d=document.createElement('div');d.className='ic';d.innerHTML=icone(t[0])+t[1];box.append(d);t.el=d});
+const pos0=IT.map((_,i)=>[3+(i%4)*17.5,27+Math.floor(i/4)*23]);   // grade certinha: 4 colunas, 3 linhas, abaixo da barra do disco e à esquerda do celular
+function cena(n){
+ if(MT==='2'&&innerWidth<900&&!cena.ok){const c=$$('.cena')[n],T=$('#tit');clearTimeout(cena.t3);clearTimeout(cena.t4);T.className='tit';T.querySelector('small').textContent=c.querySelector('.n').textContent;T.querySelector('b').innerHTML=c.querySelector('h2').innerHTML;area.classList.add('tela');void T.offsetWidth;T.classList.add('v');
+  cena.t3=setTimeout(()=>{T.classList.add('sai');area.classList.remove('tela');cena.ok=1;cena(n);cena.ok=0},1500);return}
+ cena.n=n;
+ const P=$('#pastas');let nomes=[];
+ IT.forEach((t,i)=>{const e=t.el;e.classList.remove('some');e.style.left=pos0[i][0]+'%';e.style.top=pos0[i][1]+'%'});
+ area.classList.toggle('limpa',n>=1);
+ const disco=[[8,'3 GB livres','#ff6b6b'],[38,'9 GB livres','#ffd29a'],[46,'11 GB livres','#7af0b2'],[46,'11 GB livres','#7af0b2'],[46,'11 GB livres','#7af0b2']][n];
+ $('#dbar').style.width=disco[0]+'%';$('#dbar').style.background=disco[2];$('#dtx').textContent='Disco: '+disco[1];
+ if(n>=1)IT.forEach(t=>{if(t[2]==='l')t.el.classList.add('some')});
+ if(n>=2)IT.forEach(t=>{if(t[2]==='x')t.el.classList.add('some')});
+ if(n===3)nomes=['Documentos','Planilhas','Fotos','Vídeos'];
+ if(n===4)nomes=['2024','2025','2026','Documentos','Planilhas'];
+ P.innerHTML=nomes.map(x=>`<div>${icone('pasta')}${x}</div>`).join('');area.classList.toggle('on',n>=3);
+ if(n>=3)requestAnimationFrame(()=>{const fs=[...P.children];IT.forEach(t=>{if(t.el.classList.contains('some'))return;let alvo=null;
+  if(n===3)alvo=t[2]==='d'?'Documentos':t[2]==='p'?'Planilhas':t[2]==='f'?'Fotos':t[2]==='v'?'Vídeos':null;
+  if(n===4)alvo=t[3];
+  const k=fs.findIndex(f=>f.textContent===alvo);if(k<0)return;const ra=area.getBoundingClientRect(),rf=fs[k].getBoundingClientRect();
+  const go=()=>{t.el.style.left=((rf.left-ra.left+rf.width/2)/ra.width*100-6.5)+'%';t.el.style.top=((rf.top-ra.top)/ra.height*100-2)+'%';t.el.classList.add('some');if(MT==='3'){fs[k].classList.remove('pula');setTimeout(()=>fs[k].classList.add('pula'),650)}};if(MT==='3'&&innerWidth<900){go.k=(go.k||0);setTimeout(go,250+IT.indexOf(t)*170)}else go()})});
+ $$('.cel2 .bt').forEach((b,i)=>b.classList.toggle('ac',i===n-1));
+ const ts=['','✓ 6 GB liberados','✓ 33 cópias na Lixeira','✓ Drive organizado','✓ Fotos por ano e mês'][n];const to=$('#toast');to.classList.remove('v');clearTimeout(cena.t1);clearTimeout(cena.t2);
+ if(ts){to.textContent=ts;cena.t1=setTimeout(()=>to.classList.add('v'),700);cena.t2=setTimeout(()=>to.classList.remove('v'),2600)}
+}
+$$('.q em[data-i]').forEach(e=>e.innerHTML=EST==='a'?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLI[e.dataset.i]}</svg>`:icone(e.dataset.i));
+$$('.trocam:not(.mtsel) a[href*="ic="]').forEach(a=>a.classList.toggle('at',new URLSearchParams(a.search).get('ic')===EST));
+let atual=-1;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.c;if(n!==atual){atual=n;cena(n)}}})},{rootMargin:matchMedia('(max-width:899px)').matches?'-70% 0px -29% 0px':'-45% 0px -45% 0px'});
+$$('.cena').forEach(c=>io.observe(c));cena(0);
+/* revela, topo com sombra, botão fixo */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});$$('.rv').forEach(e=>rv.observe(e));
+addEventListener('scroll',()=>{$('#top').classList.toggle('sombra',scrollY>10);$('#fixo').classList.toggle('v',scrollY>700)},{passive:true});
+/* contador de vagas sobe até 50 */
+$('#nb')&&new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let v=0;const t=setInterval(()=>{v+=2;$('#nb').textContent=Math.min(v,50);if(v>=50)clearInterval(t)},30)}},{threshold:.5}).observe($('#nb')||document.body);
+</script>
+<script>(function(){function m(){if(innerWidth>=900||document.documentElement.classList.contains('mt1'))return;var t=document.querySelector('.top'),pl=document.querySelector('.palco');if(!t||!pl)return;var b=Math.round(t.getBoundingClientRect().bottom);document.documentElement.style.setProperty('--topo',b+'px');var h=pl.offsetHeight;document.querySelectorAll('.txt').forEach(function(x){x.style.top=(b+h+8)+'px'})}addEventListener('load',m);addEventListener('resize',m);setTimeout(m,300)})();</script><script>
+/* teste de 30 segundos: 4 perguntas e uma estimativa simples */
+const EXL='exame-gratis-proposta.html';
+const QZ=[['Quando foi a última vez que alguém limpou o seu PC?',[['Este ano',1],['Faz mais de 1 ano',3],['Nunca',5]]],
+ ['Onde ficam as suas fotos?',[['Em pastas certinhas',0],['Espalhadas pelo PC',3],['Não sei',4]]],
+ ['Você salva a mesma coisa mais de uma vez?',[['Quase nunca',0],['Às vezes',2],['Sempre baixo de novo',4]]],
+ ['O PC está lento ou com pouco espaço?',[['Não',0],['Um pouco',2],['Muito',4]]]];
+let qi=0,qp=0;
+function qdraw(){const Z=$('#qz');if(!Z)return;
+ if(qi<QZ.length){const q=QZ[qi];Z.innerHTML=`<h3>${q[0]}</h3><div class="ops">${q[1].map((o,k)=>`<button data-k="${k}">${o[0]}</button>`).join('')}</div><div class="qbar">${QZ.map((_,k)=>`<i class="${k<=qi?'f':''}"></i>`).join('')}</div>`;
+  Z.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{qp+=q[1][+b.dataset.k][1];qi++;qdraw()});return}
+ const lo=Math.max(1,Math.round(qp*0.7)),hi=Math.max(3,Math.round(qp*1.3));
+ Z.innerHTML=`<div class="qres"><h3>Pelo que você contou, o seu PC deve ter</h3><div class="big">${lo} a ${hi} GB</div><p>de lixo e cópias que dá para tirar.<br><b>O exame grátis mostra o número certo.</b></p><a class="cta" href="${EXL}">Fazer o exame grátis →</a><button class="lnk" id="qre">Refazer o teste</button></div>`;
+ $('#qre').onclick=()=>{qi=0;qp=0;qdraw()}}
+qdraw();
+$$('.cel3 .ach button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('ab'));
+$$('.cel3 .ach em[data-i]').forEach(e=>e.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLI[e.dataset.i]}</svg>`);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();$('#arco').style.strokeDasharray='54 100';let v=0;const t=setInterval(()=>{v+=2;$('#nt').textContent=Math.min(v,54);if(v>=54)clearInterval(t)},25)}},{threshold:.4}).observe($('.cel3'));
+</script>
+</body></html>
