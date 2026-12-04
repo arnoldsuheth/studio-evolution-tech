@@ -142,8 +142,8 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 .fixo.v{transform:none}.fixo span{font-size:14px;color:#c9ccd1;line-height:1.2}.fixo span b{display:block;color:#fff;font-size:16px}.fixo a{margin-left:auto;padding:13px 16px;border-radius:13px;background:var(--lj);color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
 
 .fixo span small{display:block;font-size:12px;color:#c9ccd1;line-height:1.25}.fixo span small s{text-decoration-color:var(--vm)}
-.fixo span b{font-size:21px;line-height:1.1}
-.fixo button{margin-left:auto;padding:14px 16px;border:0;border-radius:13px;background:var(--lj);color:#fff;font:900 16px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fixo span b{font-size:21px;line-height:1.1}.fixo span b.vd{font-size:28px;line-height:1.05;color:#3ddc84;letter-spacing:-.01em}.fixo span small{color:#8e949c}.fixo{flex-wrap:wrap;row-gap:6px}.fixo .sf2{flex-basis:100%;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#c9ccd1;border-top:1px solid #ffffff1a;padding-top:6px}.fixo .sf2 svg{width:15px;height:15px;color:#3ddc84;flex:none}.fixo span{min-width:0}
+.fixo button{margin-left:auto;padding:14px 14px;flex:none;border:0;border-radius:13px;background:var(--lj);color:#fff;font:900 16px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .veu{position:fixed;inset:0;z-index:60;background:#1112148c;opacity:0;pointer-events:none;transition:opacity .3s}.veu.v{opacity:1;pointer-events:auto}
 .planos{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:560px;margin:0 auto;background:var(--fundo);border:1.5px solid var(--tx);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);max-height:88vh;overflow:auto}
 .planos.v{transform:none}
@@ -167,7 +167,7 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
  .passos{grid-template-columns:repeat(3,1fr)}.seguro{grid-template-columns:1fr 1fr}
  .fim h2{font-size:52px}.fixo{display:none}footer{padding-bottom:30px}
 }
-@media(max-width:380px){h1{font-size:36px}.perdas li{font-size:17.5px}.dor h2{font-size:29px}.porta b{font-size:16px}.jan .corpo{height:290px}.antes{grid-template-columns:1fr}.verdade p{font-size:22px}}
+@media(max-width:380px){.fixo{gap:8px;padding:9px 9px 9px 12px}.fixo span small{font-size:10.5px}.fixo span b.vd{font-size:23px}.fixo button{padding:12px 11px;font-size:14px}h1{font-size:36px}.perdas li{font-size:17.5px}.dor h2{font-size:29px}.porta b{font-size:16px}.jan .corpo{height:290px}.antes{grid-template-columns:1fr}.verdade p{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.perdas li{opacity:1;transform:none}}
 </style>
 </head><body>
@@ -351,11 +351,11 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
  <a class="cta" href="#preco">Quero resolver isso hoje →</a></div></div>
 <a class="feito" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><div><small>PRODUTO CRIADO POR</small><b>Studio Evolution Tech</b><br><span>Sites, apps e sistemas · studioevolutiontech.com.br</span></div></a>
 <footer>AI Node Lite · Studio Evolution Tech<br><a href="termos.html">Termos de uso</a>·<a href="privacidade.html">Privacidade</a></footer>
-<div class="fixo" id="fixo"><span><small>1º mês: de <s>R$ 49,90</s> por</small><b>R$ 19,90</b><small>depois R$ 49,90/mês · 7 dias de garantia</small></span><button id="abrePl">Quero resolver</button></div>
+<div class="fixo" id="fixo"><span><small>1º mês · depois R$ 49,90</small><b class="vd">R$ 19,90</b></span><button id="abrePl">Quero resolver</button><small class="sf2"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Sem fidelidade. Cancele quando quiser.</small></div>
 <div class="veu" id="veu"></div>
 <div class="planos" id="planos" role="dialog" aria-label="Escolha o seu plano"><div class="pega"></div>
  <div class="pl-top"><b>Escolha o seu plano</b><button id="fechaPl" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
- <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%281%C2%BA%20m%C3%AAs%20R%24%2019%2C90%29."><span class="sel">MAIS ESCOLHIDO</span><div><small>MENSAL</small><b>R$ 19,90 <em>no 1º mês</em></b><span>Depois R$ 49,90 por mês. Cancele quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%281%C2%BA%20m%C3%AAs%20R%24%2019%2C90%29."><span class="sel">MAIS ESCOLHIDO</span><div><small>MENSAL</small><b>R$ 19,90 <em>no 1º mês</em></b><span>Depois R$ 49,90 por mês. Sem fidelidade: cancele quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20anual%20%28R%24%20499%20por%20ano%29."><div><small>ANUAL</small><b>R$ 499 <em>por ano</em></b><span>Paga 10 meses e leva 12. Sai R$ 41,58 por mês.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20saber%20do%20plano%20empresa%20do%20AI%20Node%20Lite."><div><small>EMPRESA</small><b>R$ 297 <em>a partir de</em></b><span>Até 5 PCs da empresa no mesmo celular.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <div class="pl-gar"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia em todos os planos: não gostou, devolvemos tudo.</div>
