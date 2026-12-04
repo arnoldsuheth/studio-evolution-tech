@@ -237,7 +237,7 @@ const IT=[['img','foto1.jpg','f','2024'],['pdf','contrato.pdf','d','Documentos']
 
 /* Ícones: 3 estilos para o Arnold escolher (a = Windows colorido, b = linha laranja, c = 3D com brilho) */
 const EST=(new URLSearchParams(location.search).get('ic')||'a');
-const QS=new URLSearchParams(location.search),MT=QS.get('mt')||'1';document.documentElement.classList.add('mt'+MT);
+const QS=new URLSearchParams(location.search),MT=QS.get('mt')||'3';document.documentElement.classList.add('mt'+MT);
 $$('.mtsel a').forEach(a=>{const q=new URLSearchParams(location.search);q.set('mt',a.dataset.mt);a.href='?'+q;a.classList.toggle('at',a.dataset.mt===MT)});
 $$('.trocam a[href^="?ic"]').forEach(a=>{const q=new URLSearchParams(location.search);q.set('ic',a.getAttribute('href').slice(4));a.href='?'+q});
 
