@@ -128,12 +128,34 @@ footer{padding:10px 0 110px;text-align:center;color:var(--mute);font-size:13px}f
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
-</head><body>
+<style id="montagens">
+/* 3 jeitos da apresentação no celular, para o Arnold escolher (?mt=1, 2 ou 3) */
+@media(max-width:899px){
+ /* 1: monitor no meio da tela, o texto sobe e passa por cima; no fim o último texto sai antes do monitor ir embora */
+ html.mt1 .palco{top:var(--topo,168px);height:calc(100vh - var(--topo,168px) - 70px);padding:0;background:none;box-shadow:none;z-index:1;display:flex;align-items:center}
+ html.mt1 .cap{margin-top:-35vh;z-index:2}
+ html.mt1 .cena{min-height:88vh;display:flex;align-items:flex-end;padding:0 0 10vh}
+ html.mt1 .cena:last-child{min-height:0;padding-bottom:95vh}
+ html.mt1 .txt{position:static}
+ /* 2: o título de cada passo entra dentro da tela laranja, sai, e aí a ação acontece */
+ .tit{position:absolute;left:5%;right:5%;top:50%;transform:translate(0,-50%) translateX(-115%);opacity:0;background:#fff;color:var(--tx);border:1.5px solid var(--tx);border-radius:12px;box-shadow:4px 4px 0 var(--tx);padding:10px 12px;z-index:4;transition:transform .55s cubic-bezier(.2,1,.3,1),opacity .4s}
+ .tit small{display:block;font:800 10px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj)}
+ .tit b{display:block;font-size:19px;line-height:1.1;font-weight:900}
+ .tit.v{transform:translate(0,-50%);opacity:1}.tit.sai{transform:translate(0,-50%) translateX(115%);opacity:0}
+ html.mt2 .area.tela .ic,html.mt2 .area.tela .pastas{filter:blur(1.5px);opacity:.45}
+ /* 3: os arquivos voam um por um para as pastas, e cada pasta pula quando recebe */
+ html.mt3 .ic{transition:left .7s cubic-bezier(.5,0,.2,1),top .7s cubic-bezier(.5,0,.2,1),opacity .35s .55s,transform .7s}
+ html.mt3 .pastas div.pula{animation:pula .45s}
+ @keyframes pula{40%{transform:scale(1.18);background:#ffffff55}}
+}
+.tit{display:none}@media(min-width:900px){.mtsel{display:none!important}}@media(max-width:899px){html.mt2 .tit{display:block}}
+</style></head><body>
 <!-- troca de modelo (só para o Arnold comparar; sai quando escolher) -->
 <style>.trocam{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:14px;background:#111214e6;border:1px solid #ffffff22;box-shadow:0 10px 24px -8px #000a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:800 13px system-ui,sans-serif}
 .trocam a{padding:8px 12px;border-radius:10px;color:#c9ccd1;text-decoration:none;white-space:nowrap}.trocam a.at{background:#ff6a00;color:#fff}
 body{padding-top:52px}.top{top:52px!important}@media(min-width:900px){.palco{top:128px!important;height:calc(100vh - 148px)!important}}:root{--topo:168px}body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));background:var(--fundo,#f7f4ee);z-index:49}</style>
 <nav class="trocam"><a href="?ic=a">Ícones A</a><a href="?ic=b">B</a><a href="?ic=c">C</a><span style="width:1px;background:#ffffff33;margin:4px 2px"></span><a href="vendas-modelo-3.html">Atual</a></nav>
+<nav class="trocam mtsel" style="top:auto;bottom:calc(84px + env(safe-area-inset-bottom))"><a data-mt="1">Jeito 1</a><a data-mt="2">Jeito 2</a><a data-mt="3">Jeito 3</a></nav>
 
 <header class="top" id="top"><div class="w"><img src="icone-192.png" alt=""><span class="marca2"><b>AI Node <span>Lite</span></b><a class="por" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener">por <svg class="evo" aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg> Evolution Tech</a></span><a class="mini" href="#preco">R$ 19,90</a></div></header>
 
@@ -152,6 +174,7 @@ body{padding-top:52px}.top{top:52px!important}@media(min-width:900px){.palco{top
   <div id="icones"></div>
   <div class="pastas" id="pastas"></div>
   <div class="toast" id="toast"></div>
+  <div class="tit" id="tit"><small></small><b></b></div>
  </div>
  <div class="cel2"><div class="t"><div class="bt" data-b="0">Limpar o PC</div><div class="bt" data-b="1">Remover duplicados</div><div class="bt" data-b="2">Organizar o Drive</div><div class="bt" data-b="3">Fotos por data</div></div></div>
  </div></div>
@@ -214,6 +237,10 @@ const IT=[['img','foto1.jpg','f','2024'],['pdf','contrato.pdf','d','Documentos']
 
 /* Ícones: 3 estilos para o Arnold escolher (a = Windows colorido, b = linha laranja, c = 3D com brilho) */
 const EST=(new URLSearchParams(location.search).get('ic')||'a');
+const QS=new URLSearchParams(location.search),MT=QS.get('mt')||'1';document.documentElement.classList.add('mt'+MT);
+$$('.mtsel a').forEach(a=>{const q=new URLSearchParams(location.search);q.set('mt',a.dataset.mt);a.href='?'+q;a.classList.toggle('at',a.dataset.mt===MT)});
+$$('.trocam a[href^="?ic"]').forEach(a=>{const q=new URLSearchParams(location.search);q.set('ic',a.getAttribute('href').slice(4));a.href='?'+q});
+
 const COR={img:'#2f80ed',pdf:'#e5484d',vid:'#8e4ec6',xls:'#1f9d55',tmp:'#7d838c',pasta:'#f5b301',limpa:'#ff6a00',dup:'#ff6a00',nuvem:'#ff6a00',foto:'#ff6a00'};
 const ROT={img:'JPG',pdf:'PDF',vid:'MP4',xls:'XLS',tmp:'TMP'};
 const GLI={img:'<rect x="5" y="6" width="14" height="12" rx="2"/><circle cx="10" cy="10.5" r="1.6"/><path d="M19 15l-4-4-7 7"/>',pdf:'<path d="M8 8h8M8 12h8M8 16h5"/>',vid:'<path d="M10 8.5v7l6-3.5z"/>',xls:'<rect x="6" y="7" width="12" height="10" rx="1"/><path d="M6 12h12M12 7v10"/>',tmp:'<path d="M6 8h12M10 8V6h4v2M8 8l1 10h6l1-10"/>',
@@ -228,6 +255,9 @@ const area=$('#area'),box=$('#icones');
 IT.forEach((t,i)=>{const d=document.createElement('div');d.className='ic';d.innerHTML=icone(t[0])+t[1];box.append(d);t.el=d});
 const pos0=IT.map((_,i)=>[3+(i%4)*17.5,27+Math.floor(i/4)*23]);   // grade certinha: 4 colunas, 3 linhas, abaixo da barra do disco e à esquerda do celular
 function cena(n){
+ if(MT==='2'&&innerWidth<900&&!cena.ok){const c=$$('.cena')[n],T=$('#tit');clearTimeout(cena.t3);clearTimeout(cena.t4);T.className='tit';T.querySelector('small').textContent=c.querySelector('.n').textContent;T.querySelector('b').innerHTML=c.querySelector('h2').innerHTML;area.classList.add('tela');void T.offsetWidth;T.classList.add('v');
+  cena.t3=setTimeout(()=>{T.classList.add('sai');area.classList.remove('tela');cena.ok=1;cena(n);cena.ok=0},1500);return}
+ cena.n=n;
  const P=$('#pastas');let nomes=[];
  IT.forEach((t,i)=>{const e=t.el;e.classList.remove('some');e.style.left=pos0[i][0]+'%';e.style.top=pos0[i][1]+'%'});
  area.classList.toggle('limpa',n>=1);
@@ -242,13 +272,13 @@ function cena(n){
   if(n===3)alvo=t[2]==='d'?'Documentos':t[2]==='p'?'Planilhas':t[2]==='f'?'Fotos':t[2]==='v'?'Vídeos':null;
   if(n===4)alvo=t[3];
   const k=fs.findIndex(f=>f.textContent===alvo);if(k<0)return;const ra=area.getBoundingClientRect(),rf=fs[k].getBoundingClientRect();
-  t.el.style.left=((rf.left-ra.left+rf.width/2)/ra.width*100-6.5)+'%';t.el.style.top=((rf.top-ra.top)/ra.height*100-2)+'%';t.el.classList.add('some')})});
+  const go=()=>{t.el.style.left=((rf.left-ra.left+rf.width/2)/ra.width*100-6.5)+'%';t.el.style.top=((rf.top-ra.top)/ra.height*100-2)+'%';t.el.classList.add('some');if(MT==='3'){fs[k].classList.remove('pula');setTimeout(()=>fs[k].classList.add('pula'),650)}};if(MT==='3'&&innerWidth<900){go.k=(go.k||0);setTimeout(go,250+IT.indexOf(t)*170)}else go()})});
  $$('.cel2 .bt').forEach((b,i)=>b.classList.toggle('ac',i===n-1));
  const ts=['','✓ 6 GB liberados','✓ 33 cópias na Lixeira','✓ Drive organizado','✓ Fotos por ano e mês'][n];const to=$('#toast');to.classList.remove('v');clearTimeout(cena.t1);clearTimeout(cena.t2);
  if(ts){to.textContent=ts;cena.t1=setTimeout(()=>to.classList.add('v'),700);cena.t2=setTimeout(()=>to.classList.remove('v'),2600)}
 }
 $$('.q em[data-i]').forEach(e=>e.innerHTML=EST==='a'?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLI[e.dataset.i]}</svg>`:icone(e.dataset.i));
-$$('.trocam a[href^="?ic"]').forEach(a=>a.classList.toggle('at',a.getAttribute('href')==='?ic='+EST));
+$$('.trocam:not(.mtsel) a[href*="ic="]').forEach(a=>a.classList.toggle('at',new URLSearchParams(a.search).get('ic')===EST));
 let atual=-1;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.c;if(n!==atual){atual=n;cena(n)}}})},{rootMargin:matchMedia('(max-width:899px)').matches?'-70% 0px -29% 0px':'-45% 0px -45% 0px'});
 $$('.cena').forEach(c=>io.observe(c));cena(0);
@@ -258,4 +288,4 @@ addEventListener('scroll',()=>{$('#top').classList.toggle('sombra',scrollY>10);$
 /* contador de vagas sobe até 50 */
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let v=0;const t=setInterval(()=>{v+=2;$('#nb').textContent=Math.min(v,50);if(v>=50)clearInterval(t)},30)}},{threshold:.5}).observe($('#nb'));
 </script>
-<script>(function(){function m(){if(innerWidth>=900)return;var t=document.querySelector('.top'),pl=document.querySelector('.palco');if(!t||!pl)return;var b=Math.round(t.getBoundingClientRect().bottom);document.documentElement.style.setProperty('--topo',b+'px');var h=pl.offsetHeight;document.querySelectorAll('.txt').forEach(function(x){x.style.top=(b+h+8)+'px'})}addEventListener('load',m);addEventListener('resize',m);setTimeout(m,300)})();</script></body></html>
+<script>(function(){function m(){if(innerWidth>=900||document.documentElement.classList.contains('mt1'))return;var t=document.querySelector('.top'),pl=document.querySelector('.palco');if(!t||!pl)return;var b=Math.round(t.getBoundingClientRect().bottom);document.documentElement.style.setProperty('--topo',b+'px');var h=pl.offsetHeight;document.querySelectorAll('.txt').forEach(function(x){x.style.top=(b+h+8)+'px'})}addEventListener('load',m);addEventListener('resize',m);setTimeout(m,300)})();</script></body></html>
