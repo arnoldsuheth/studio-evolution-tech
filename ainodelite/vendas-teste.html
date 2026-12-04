@@ -105,7 +105,7 @@ h2.g{font-size:34px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margi
 .remedio li b{color:var(--tx)}
 .dor .cta{margin-top:20px}
 .chega{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:8px;border:1.5px dashed var(--lj);font:800 12px ui-monospace,Consolas,monospace;color:var(--lj)}
-.sep{height:1px;background:var(--linha)}
+.sep{height:1px;background:var(--linha)}.dor+.dor{border-top:1px solid var(--linha)}
 /* faixa da verdade */
 .verdade{margin:34px 0;padding:30px 22px;border-radius:22px;border:1.5px solid var(--tx);background:#fff;box-shadow:6px 6px 0 var(--lj)}
 .verdade p{font-size:26px;line-height:1.2;font-weight:900}
@@ -238,7 +238,6 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
   <a class="cta" href="#preco">Quero as fotos da minha família salvas →</a>
  </div>
 </div></article>
-<div class="w"><div class="sep"></div></div>
 
 <!-- 2. TRABALHO -->
 <article class="dor" id="trabalho"><div class="w">
@@ -264,7 +263,6 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
   <a class="cta" href="#preco">Quero meu tempo de volta →</a>
  </div>
 </div></article>
-<div class="w"><div class="sep"></div></div>
 
 <!-- 3. ESTUDANTE -->
 <article class="dor" id="estudante"><div class="w">
@@ -290,7 +288,6 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
   <a class="cta" href="#preco">Quero meus trabalhos seguros →</a>
  </div>
 </div></article>
-<div class="w"><div class="sep"></div></div>
 
 <!-- 4. MEI -->
 <article class="dor" id="mei"><div class="w">
@@ -373,6 +370,14 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* cada anúncio abre a página com a dor dele em primeiro: ?p=familia, trabalho, estudante ou empresa */
+(function(){const k=(new URLSearchParams(location.search).get('p')||'').toLowerCase();
+ const M={familia:'pais',pais:'pais',fotos:'pais',trabalho:'trabalho',estudante:'estudante',faculdade:'estudante',empresa:'mei',mei:'mei'};const id=M[k];if(!id)return;
+ const P=document.querySelector('.portas'),pa=P&&P.querySelector('a[href="#'+id+'"]');if(pa)P.prepend(pa);
+ const ds=[...document.querySelectorAll('article.dor')],d=document.getElementById(id);if(d&&ds[0]!==d)ds[0].before(d);
+ const L=document.getElementById('perdas'),ord={pais:0,estudante:1,mei:2,trabalho:3};if(L){const li=L.children[ord[id]];if(li)L.prepend(li)}
+})();
+
 /* arquivos bagunçados de cada janela (o "antes") */
 const ARQ={
  foto:[['IMG_20190612.jpg'],['IMG_20190612 (1).jpg',1],['Screenshot_2231.png'],['figurinha_88.webp'],['boleto_luz.pdf'],['WhatsApp Image 2020.jpeg'],['IMG_20190612 (2).jpg',1],['VID_aniversario.mp4'],['viagem_praia_01.jpg'],['DSC0045.JPG'],['DSC0045 (1).JPG',1],['viagem_praia_01 (1).jpg',1]],
