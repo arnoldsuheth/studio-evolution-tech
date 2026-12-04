@@ -38,7 +38,8 @@ h1 .q{color:var(--lj)}
 .perdas li.v{opacity:1;transform:none}
 .perdas li svg{flex:none;width:26px;height:26px;color:var(--vm)}
 .perdas li s{text-decoration-color:var(--vm);text-decoration-thickness:3px}
-.duro{font-size:19px;color:#3b4047;max-width:620px}.duro b{color:var(--tx)}
+.duro{font-size:19px;color:#3b4047;max-width:620px}.duro+.duro{margin-top:8px}
+.sol{display:flex;gap:12px;align-items:flex-start;margin-top:16px;max-width:620px;padding:16px;border-radius:16px;background:#fff;border:1.5px solid var(--vd);box-shadow:5px 5px 0 var(--vd)}.sol svg{flex:none;width:28px;height:28px;color:var(--vd);margin-top:1px}.sol p{font-size:19px;line-height:1.45}.sol b{font-weight:900}.duro b{color:var(--tx)}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding:19px 26px;border-radius:14px;background:var(--lj);color:#fff;font-size:19px;font-weight:900;text-decoration:none;border:0;cursor:pointer;box-shadow:0 16px 34px -14px #ff6a00;transition:transform .2s}
 .cta:active{transform:scale(.98)}
 /* 4 portas */
@@ -148,7 +149,9 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
   <li><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>As notas fiscais da sua empresa.</span></li>
   <li><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Mais uma hora procurando um arquivo.</span></li>
  </ul>
- <p class="duro rv">Computador não avisa antes de parar. <b>E a maioria das pessoas não tem cópia de nada.</b></p>
+ <p class="duro rv"><b>Computador não avisa antes de parar.</b></p>
+ <p class="duro rv">E quando não perde, é quase pior: está tudo lá, mas misturado. <b>Você procura, não acha e desiste.</b></p>
+ <div class="sol rv"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg><p><b>Aqui isso acaba.</b> Em <mark>10 minutos</mark>, pelo celular, tudo em ordem e com cópia salva. Por <mark>menos que um lanche</mark> por mês.</p></div>
  <a class="cta" href="#portas">Qual é a sua dor? ↓</a>
 </div>
 
