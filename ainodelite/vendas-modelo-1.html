@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AI Node Lite · Modelo 1</title>
+<meta name="description" content="Limpa o PC, tira arquivos repetidos, organiza o Google Drive e separa suas fotos por data. Tudo pelo celular. Primeiros 50: R$ 19,90 no 1º mês.">
+<meta property="og:title" content="AI Node Lite · Seu PC limpo e organizado pelo celular">
+<meta property="og:description" content="Limpar, tirar duplicados, organizar o Drive e separar fotos por data. Você só toca no celular.">
+<meta property="og:image" content="https://www.studioevolutiontech.com.br/ainodelite/icone-512.png">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="icone-192.png">
+<style>
+:root{--lj:#ff8a2a;--lj2:#ff6a00;--vd:#2ad07c;--vm:#ff6b6b;--txt:#f2f2f2;--mute:#9aa0a8;--card:#1b1d22;--linha:#2e3137}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0c0d0f}
+body{color:var(--txt);font:17px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(900px 500px at 50% -10%,#2b2620,#0c0d0f 70%) no-repeat,#0c0d0f}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.lj{color:var(--lj)}.vd{color:var(--vd)}
+/* topo */
+.top{display:flex;align-items:center;gap:10px;padding:16px 0}.top img{width:34px;height:34px;border-radius:9px}.top b{font-size:17px}.top b span{color:var(--lj)}.top small{margin-left:auto;color:var(--mute);font-size:13px}
+/* hero */
+.hero{display:grid;gap:28px;padding:22px 0 40px;align-items:center}
+.selo{display:inline-block;font:800 12px system-ui;letter-spacing:.08em;color:var(--lj);border:1px solid #ff8a2a88;border-radius:99px;padding:6px 12px;margin-bottom:16px}
+h1{font-size:44px;line-height:1.04;font-weight:900;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ffb15c,#ff6a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:20px;color:#d3d6db;margin:18px 0 24px;max-width:560px}.sub b{color:#fff}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:19px 22px;border-radius:16px;background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#111;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 18px 40px -14px #ff7a1acc}
+.cta:active{transform:scale(.98)}
+.preco-mini{margin-top:12px;font-size:15px;color:var(--mute)}.preco-mini b{color:#fff;font-size:18px}
+.conf{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#c9ccd1}.conf span:before{content:"✓ ";color:var(--vd);font-weight:900}
+.cel{position:relative;justify-self:center;width:min(320px,82vw);border-radius:38px;padding:10px;background:#1b1d22;border:1px solid #33363d;box-shadow:0 40px 80px -30px #ff7a1a88}
+.cel img{display:block;width:100%;border-radius:30px}
+.cel .tag{position:absolute;left:-12px;top:42%;background:var(--vd);color:#062;font-weight:900;font-size:13px;padding:8px 12px;border-radius:12px;box-shadow:0 10px 24px -8px #000}
+/* seções */
+section{padding:46px 0}
+h2{font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.01em;margin-bottom:10px}
+.lead{font-size:19px;color:#c9ccd1;margin-bottom:26px;max-width:640px}
+/* dores */
+.dores{display:grid;gap:12px}
+.dor{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:18px}
+.dor i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ff6b6b22;color:var(--vm);font-style:normal;font-weight:900}
+.dor b{display:block;font-size:19px}.dor span{color:var(--mute);font-size:15px}
+.vira{margin-top:18px;font-size:22px;font-weight:800}
+/* 4 promessas */
+.prom{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.pm{min-width:0}
+.pm{border-radius:24px;padding:22px;background:linear-gradient(160deg,#2b2218,#17181c 70%);border:1px solid #ff8a2a55;box-shadow:0 20px 40px -28px #ff7a1a}
+.pm .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#111;background:linear-gradient(145deg,#ffb15c,#ff7a1a);box-shadow:0 10px 24px -8px #ff8a2acc;margin-bottom:14px}
+.pm svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pm h3{font-size:26px;line-height:1.15;font-weight:900}.pm p{font-size:16.5px;color:#d3d6db;margin-top:6px}
+.ad{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:16px;font:13px ui-monospace,Consolas,monospace}
+.ad>div{background:#0f1013;border:1px solid var(--linha);border-radius:12px;padding:10px;min-height:118px}
+.ad .t{font:800 11px system-ui;letter-spacing:.12em;margin-bottom:6px}.ad .an .t{color:var(--vm)}.ad .de .t{color:var(--vd)}
+.ad .seta{color:var(--lj);font-size:22px;font-weight:900}
+.ad div div{overflow-wrap:anywhere;font-size:12px;line-height:1.45;color:#c9ccd1}.ad .de div{color:#fff}
+/* como funciona */
+.passos{display:grid;gap:14px}
+.ps{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:18px}
+.ps em{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:900;color:#111;background:var(--lj)}
+.ps b{display:block;font-size:20px}.ps span{color:var(--mute);font-size:15.5px}
+/* segurança */
+.seg{display:grid;gap:26px;align-items:center}
+.lista{display:grid;gap:12px;margin-top:6px}.lista div{font-size:18px}.lista div:before{content:"✓";display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:8px;background:#2ad07c22;color:var(--vd);font-weight:900;font-size:15px}
+/* preço */
+.precos{display:grid;gap:14px}
+.pr{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:22px}
+.pr.top1{border:2px solid var(--lj);background:linear-gradient(160deg,#2b2218,#17181c 70%);box-shadow:0 24px 50px -30px #ff7a1a}
+.pr .nm{font-weight:800;font-size:16px;color:var(--lj)}.pr .vl{font-size:46px;font-weight:900;line-height:1.1;margin:6px 0}.pr .vl small{font-size:17px;color:var(--mute);font-weight:700}
+.pr ul{list-style:none;margin:12px 0 18px;display:grid;gap:7px}.pr li{font-size:16px}.pr li:before{content:"✓ ";color:var(--vd);font-weight:900}
+.vagas{margin:0 0 18px;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:14px 16px}.vagas div{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.vagas i{display:block;height:8px;border-radius:8px;margin-top:10px;background:linear-gradient(90deg,#ffb15c,#ff6a00)}
+.gar{display:flex;gap:14px;align-items:center;margin-top:16px;border-radius:20px;padding:18px;background:#2ad07c12;border:1px solid #2ad07c55}.gar svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--vd);stroke-width:2}.gar b{color:var(--vd);font-size:20px;display:block}.gar span{color:#d3d6db;font-size:15.5px}
+/* dúvidas */
+details{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{font-size:18px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--lj);font-size:24px;line-height:1}details[open] summary:after{content:"–"}
+details p{color:#c9ccd1;margin-top:8px;font-size:16px}
+/* final */
+.fim{text-align:center;padding:56px 0 40px}.fim h2{font-size:38px}.fim .cta{margin:22px auto 0}
+footer{border-top:1px solid var(--linha);padding:22px 0 110px;text-align:center;color:var(--mute);font-size:13px}footer a{margin:0 6px}
+/* botão fixo no celular */
+.fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:#1b1d22ee;border:1px solid #33363d;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -10px #000;transform:translateY(140%);transition:transform .3s}
+.fixo.v{transform:none}.fixo span{font-size:14px;color:#c9ccd1;line-height:1.2}.fixo span b{display:block;color:#fff;font-size:17px}.fixo a{margin-left:auto;padding:13px 18px;border-radius:13px;background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#111;font-weight:900;text-decoration:none;white-space:nowrap}
+@media(min-width:900px){
+ body{font-size:18px}
+ h1{font-size:72px}.sub{font-size:23px}
+ .hero{grid-template-columns:1.15fr .85fr;padding:40px 0 70px}
+ h2{font-size:48px}.lead{font-size:21px}
+ .dores{grid-template-columns:1fr 1fr}
+ .prom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .passos{grid-template-columns:repeat(3,1fr)}.ps{flex-direction:column}
+ .seg{grid-template-columns:1fr .8fr}
+ .precos{grid-template-columns:1.2fr 1fr 1fr;align-items:start}
+ .fim h2{font-size:56px}
+ .fixo{display:none}footer{padding-bottom:30px}
+}
+</style>
+<style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
+</head><body>
+<svg style="display:none">
+<symbol id="i-limpa" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+<symbol id="i-dup" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/></symbol>
+<symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></symbol>
+</svg>
+<div class="w">
+<header class="top"><img src="icone-192.png" alt=""><b>AI Node <span>Lite</span></b><small>Studio Evolution Tech</small></header>
+
+<div class="hero">
+ <div>
+  <div class="selo">LANÇAMENTO · SÓ OS PRIMEIROS 50</div>
+  <h1>Seu PC limpo e organizado. <em>Pelo celular.</em></h1>
+  <p class="sub">Limpa o PC, tira os <b>arquivos repetidos</b>, organiza o <b>Google Drive</b> e separa suas <b>fotos por data</b>. Você só toca. O computador faz.</p>
+  <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero meu PC em dia</a>
+  <div class="preco-mini"><b>R$ 19,90</b> no 1º mês · instalação grátis</div>
+  <div class="conf"><span>Mostra antes de mexer</span><span>Nada some sem você ver</span><span>7 dias de garantia</span></div>
+ </div>
+ <div class="cel"><img src="app-inicio.jpg" alt="Tela do AI Node Lite no celular"><div class="tag">1 toque</div></div>
+</div>
+</div>
+
+<section><div class="w">
+ <h2>Seu PC está <span class="lj">assim?</span></h2>
+ <p class="lead">Se você se viu em pelo menos um, o AI Node Lite foi feito para você.</p>
+ <div class="dores">
+  <div class="dor"><i>!</i><div><b>Lento e com o disco cheio</b><span>Demora para abrir tudo e vive avisando que falta espaço.</span></div></div>
+  <div class="dor"><i>!</i><div><b>O mesmo arquivo 3, 4 vezes</b><span>"foto (1)", "foto (2)", "foto - cópia"... ocupando espaço à toa.</span></div></div>
+  <div class="dor"><i>!</i><div><b>Google Drive uma bagunça</b><span>Você sabe que salvou, mas não acha nada.</span></div></div>
+  <div class="dor"><i>!</i><div><b>Fotos perdidas no meio de tudo</b><span>Anos de fotos misturadas na mesma pasta.</span></div></div>
+ </div>
+ <p class="vira">Resolva os 4 <span class="lj">sem sair do sofá.</span></p>
+</div></section>
+
+<section><div class="w">
+ <h2>4 coisas que mudam <span class="lj">o seu PC</span></h2>
+ <p class="lead">Cada uma é um botão no celular. O PC faz sozinho e te mostra o resultado.</p>
+ <div class="prom">
+  <div class="pm"><div class="ic"><svg><use href="#i-limpa"/></svg></div><h3>Limpar o PC</h3><p>Tira o lixo que o Windows acumula e libera espaço com segurança.</p>
+   <div class="ad"><div class="an"><div class="t">ANTES</div><div>Disco: 3 GB livres</div><div>cache, erros, restos</div></div><span class="seta">›</span><div class="de"><div class="t">DEPOIS</div><div>Disco: 9 GB livres</div><div>PC mais leve</div></div></div></div>
+  <div class="pm"><div class="ic"><svg><use href="#i-dup"/></svg></div><h3>Remover duplicados</h3><p>Acha os arquivos repetidos e deixa marcadas só as cópias. O original sempre fica.</p>
+   <div class="ad"><div class="an"><div class="t">ANTES</div><div>contrato.pdf</div><div>contrato (1).pdf</div><div>contrato (2).pdf</div></div><span class="seta">›</span><div class="de"><div class="t">DEPOIS</div><div>contrato.pdf</div><div style="color:var(--vd)">+1,8 GB livres</div></div></div></div>
+  <div class="pm"><div class="ic"><svg><use href="#i-nuvem"/></svg></div><h3>Organizar o Drive</h3><p>Separa as pastas do Google Drive por tipo: documentos, fotos, vídeos, planilhas.</p>
+   <div class="ad"><div class="an"><div class="t">ANTES</div><div>IMG_2231.jpg</div><div>planilha final.xlsx</div><div>video.mp4 ...</div></div><span class="seta">›</span><div class="de"><div class="t">DEPOIS</div><div>📁 Fotos</div><div>📁 Planilhas</div><div>📁 Vídeos</div></div></div></div>
+  <div class="pm"><div class="ic"><svg><use href="#i-foto"/></svg></div><h3>Fotos por data</h3><p>Separa suas fotos e vídeos em pastas por ano e mês. Achar aquela foto vira segundos.</p>
+   <div class="ad"><div class="an"><div class="t">ANTES</div><div>IMG_0001.jpg</div><div>IMG_5873.jpg</div><div>WhatsApp Image...</div></div><span class="seta">›</span><div class="de"><div class="t">DEPOIS</div><div>📁 2024 › Dezembro</div><div>📁 2025 › Janeiro</div><div>📁 2026 › Março</div></div></div></div>
+ </div>
+ <p class="lead" style="margin-top:22px">E mais de 20 outras ferramentas: arquivos grandes, abrir .zip, internet, vírus, atualizações do Windows, desfazer...</p>
+</div></section>
+
+<section><div class="w seg">
+ <div>
+  <h2>Você <span class="vd">sempre vê antes.</span></h2>
+  <p class="lead">Nada é apagado de surpresa. Antes de mexer, o app mostra a lista e você escolhe.</p>
+  <div class="lista">
+   <div>Mostra o que vai fazer antes de fazer</div>
+   <div>O que sai vai para a Lixeira: dá para recuperar</div>
+   <div>Botão Desfazer na arrumação</div>
+   <div>Nunca mexe em programas, rede ou sistemas da empresa</div>
+   <div>Atualizações assinadas pelo Studio Evolution Tech</div>
+  </div>
+ </div>
+ <div class="cel"><img src="app-previa.jpg" alt="Prévia dos arquivos duplicados no celular"></div>
+</div></section>
+
+<section><div class="w">
+ <h2>Pronto em <span class="lj">2 minutos</span></h2>
+ <p class="lead">Sem técnico em casa e sem levar o PC a lugar nenhum.</p>
+ <div class="passos">
+  <div class="ps"><em>1</em><div><b>Baixe pelo link</b><span>Você recebe o link no WhatsApp, já com a sua chave. É só abrir no PC.</span></div></div>
+  <div class="ps"><em>2</em><div><b>Aponte a câmera</b><span>Aparece um QR Code no PC. Aponte a câmera do celular e pronto, estão ligados.</span></div></div>
+  <div class="ps"><em>3</em><div><b>Toque e pronto</b><span>Escolha o que quer no celular. O PC faz e te mostra o resultado.</span></div></div>
+ </div>
+</div></section>
+
+<section id="preco"><div class="w">
+ <h2>Preço de <span class="lj">lançamento</span></h2>
+ <p class="lead">Só para os primeiros 50 clientes.</p>
+ <div class="vagas"><div><span>Vagas dos primeiros 50</span><span class="lj">Restam 50</span></div><i></i></div>
+ <div class="precos">
+  <div class="pr top1"><div class="nm">PRIMEIROS 50</div><div class="vl">R$ 19,90 <small>no 1º mês</small></div>
+   <ul><li>1 PC</li><li>Todos os botões</li><li>Depois R$ 49,90 por mês</li><li>Cancele quando quiser</li></ul>
+   <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero minha vaga</a></div>
+  <div class="pr"><div class="nm">ANUAL</div><div class="vl">R$ 499 <small>por ano</small></div><ul><li>Paga 10 meses e leva 12</li><li>1 PC</li></ul></div>
+  <div class="pr"><div class="nm">EMPRESA</div><div class="vl">R$ 297 <small>a partir de</small></div><ul><li>Até 5 PCs da sua equipe</li><li>Modo empresa: não mexe em sistemas</li></ul></div>
+ </div>
+ <div class="gar"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Garantia de 7 dias</b><span>Não gostou? Em até 7 dias da compra, devolvemos todo o seu dinheiro. É só pedir pelo WhatsApp.</span></div></div>
+</div></section>
+
+<section><div class="w">
+ <h2>Dúvidas</h2>
+ <details><summary>É seguro?</summary><p>Sim. O app só faz o que você toca, e antes de mexer mostra a lista do que vai fazer. O que sai vai para a Lixeira, e a arrumação tem o botão Desfazer.</p></details>
+ <details><summary>Precisa de técnico em casa?</summary><p>Não. Você instala pelo link em 2 minutos. Se travar, a gente ajuda pelo WhatsApp.</p></details>
+ <details><summary>Funciona em qual PC e celular?</summary><p>Windows 10 e 11. Celular Android ou iPhone, direto no navegador.</p></details>
+ <details><summary>E o Google Drive?</summary><p>Funciona com o Google Drive para computador instalado no PC. O app organiza as pastas dele do mesmo jeito que as do PC.</p></details>
+ <details><summary>E se eu não gostar?</summary><p>Em até 7 dias da compra, devolvemos todo o valor. Depois disso, você pode cancelar quando quiser.</p></details>
+</div></section>
+
+<div class="w fim">
+ <h2>Seu PC em dia <span class="lj">hoje.</span></h2>
+ <p class="lead" style="margin:10px auto 0">Limpo, sem repetidos, Drive organizado e fotos no lugar.</p>
+ <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero minha vaga por R$ 19,90</a>
+ <div class="preco-mini">Só 50 vagas neste preço · 7 dias de garantia</div>
+</div>
+<footer><div class="w">AI Node Lite · Studio Evolution Tech · www.studioevolutiontech.com.br<br><a href="termos.html">Termos de uso</a>·<a href="privacidade.html">Privacidade</a></div></footer>
+
+<div class="fixo" id="fixo"><span><b>R$ 19,90</b>no 1º mês</span><a href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero minha vaga</a></div>
+<script>
+/* botão fixo aparece depois que a pessoa passa do topo */
+addEventListener('scroll',()=>document.getElementById('fixo').classList.toggle('v',scrollY>500),{passive:true});
+</script>
+</body></html>

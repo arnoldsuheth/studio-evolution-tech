@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>AI Node Lite · Modelo 2 (página viva)</title>
+<meta name="description" content="Limpa o PC, tira arquivos repetidos, organiza o Google Drive e separa suas fotos por data. Tudo pelo celular.">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="icone-192.png">
+<style>
+:root{--lj:#ff8a2a;--lj2:#ff6a00;--vd:#2ad07c;--vm:#ff6b6b;--txt:#f4f4f5;--mute:#9aa0a8;--card:#17181c;--linha:#2a2d33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0a0b0d;scroll-behavior:smooth}
+body{color:var(--txt);font:17px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+a{color:inherit}.w{max-width:1100px;margin:0 auto;padding:0 20px}.lj{color:var(--lj)}.vd{color:var(--vd)}
+/* fundo vivo: manchas de luz que se mexem devagar */
+.aura{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.55}
+.aura i{position:absolute;width:46vmax;height:46vmax;border-radius:50%}
+.aura i:nth-child(1){background:#ff6a0055;left:-10%;top:-10%;animation:anda1 22s ease-in-out infinite alternate}
+.aura i:nth-child(2){background:#ffb15c33;right:-15%;top:20%;animation:anda2 26s ease-in-out infinite alternate}
+.aura i:nth-child(3){background:#2ad07c1c;left:20%;bottom:-20%;animation:anda1 30s ease-in-out infinite alternate-reverse}
+@keyframes anda1{to{transform:translate(18vw,14vh) scale(1.2)}}@keyframes anda2{to{transform:translate(-16vw,-10vh) scale(.9)}}
+.grade{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+/* barra de progresso de leitura */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#ffb15c,#ff6a00);z-index:9}
+/* topo */
+.top{display:flex;align-items:center;gap:10px;padding:16px 0}.top img{width:34px;height:34px;border-radius:9px}.top b span{color:var(--lj)}.top .on{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;color:#c9ccd1}.top .on i{width:8px;height:8px;border-radius:50%;background:var(--vd);box-shadow:0 0 0 0 #2ad07c88;animation:pulso 1.8s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px #2ad07c00}100%{box-shadow:0 0 0 0 #2ad07c00}}
+/* hero */
+.hero{display:grid;gap:34px;padding:18px 0 50px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;font:800 12px system-ui;letter-spacing:.08em;color:var(--lj);border:1px solid #ff8a2a66;background:#ff8a2a12;border-radius:99px;padding:6px 12px;margin-bottom:18px}
+h1{font-size:46px;line-height:1.02;font-weight:900;letter-spacing:-.025em}
+.gira{display:block;height:1.08em;overflow:hidden;position:relative}
+.gira span{display:block;background:linear-gradient(90deg,#ffc27a,#ff6a00 60%,#ffb15c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 4s linear infinite;transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .4s}
+@keyframes brilho{to{background-position:-200% 0}}
+.sub{font-size:20px;color:#d3d6db;margin:20px 0 26px;max-width:560px}.sub b{color:#fff}
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#111;font-size:20px;font-weight:900;text-decoration:none;box-shadow:0 18px 44px -14px #ff7a1acc;overflow:hidden;isolation:isolate}
+.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff8 50%,transparent 70%);transform:translateX(-120%);animation:raio 3.2s ease-in-out infinite;z-index:-1}
+@keyframes raio{60%,100%{transform:translateX(120%)}}
+.cta .seta{transition:transform .25s}.cta:hover .seta{transform:translateX(5px)}.cta:active{transform:scale(.98)}
+.preco-mini{margin-top:12px;font-size:15px;color:var(--mute)}.preco-mini b{color:#fff;font-size:18px}
+.conf{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:#c9ccd1}.conf span:before{content:"✓ ";color:var(--vd);font-weight:900}
+/* celular com o app funcionando de verdade (demonstração) */
+.cel{position:relative;justify-self:center;width:min(310px,80vw);aspect-ratio:9/18.5;border-radius:42px;padding:11px;background:linear-gradient(160deg,#2a2c31,#141518);border:1px solid #3a3d44;box-shadow:0 50px 90px -30px #ff7a1a99,inset 0 1px 0 #ffffff1a;transform:perspective(1000px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
+.cel:hover{transform:perspective(1000px) rotateY(0) rotateX(0)}
+.tela{position:relative;height:100%;border-radius:32px;overflow:hidden;background:radial-gradient(300px 200px at 50% 0%,#262830,#101114);padding:16px 12px;font-size:11px}
+.tela .nt{position:absolute;left:50%;top:8px;width:80px;height:20px;border-radius:12px;background:#000;transform:translateX(-50%)}
+.d-pc{margin-top:22px;background:#1b1d22;border:1px solid #2e3137;border-radius:14px;padding:10px}
+.d-pc .l1{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12px}.d-pc .l1 i{width:7px;height:7px;border-radius:50%;background:var(--vd)}.d-pc .l1 em{margin-left:auto;font-style:normal;color:var(--vd);font-size:9px;font-weight:900}
+.d-bar{height:6px;border-radius:6px;background:#2e3137;margin:8px 0 5px;overflow:hidden}.d-bar i{display:block;height:100%;width:12%;border-radius:6px;background:linear-gradient(90deg,#ffb15c,#ff6a00);transition:width 1.6s cubic-bezier(.3,.8,.3,1)}
+.d-pc small{color:#8a9099;font-size:9.5px}
+.d-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.d-b{position:relative;border-radius:13px;padding:10px 9px;min-height:72px;background:linear-gradient(160deg,#2b2218,#17181c 70%);border:1px solid #ff8a2a55;transition:transform .2s,box-shadow .2s}
+.d-b .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#ffb15c,#ff7a1a);color:#111;margin-bottom:6px}.d-b svg{width:14px;height:14px}
+.d-b b{display:block;font-size:10.5px;line-height:1.15}.d-b.toque{transform:scale(.93);box-shadow:0 0 0 3px #ff8a2a88}
+.d-ped{margin-top:10px;background:#1b1d22;border:1px solid #2e3137;border-radius:12px;padding:9px;min-height:62px}
+.d-ped .t{display:flex;justify-content:space-between;font-weight:800;font-size:10.5px}.d-ped .st{font-size:9px;font-weight:900;padding:2px 7px;border-radius:99px;background:#ff8a2a22;color:var(--lj)}.d-ped .st.ok{background:#2ad07c22;color:var(--vd)}
+.d-ped .pb{height:4px;border-radius:4px;background:#2e3137;margin:7px 0 5px;overflow:hidden}.d-ped .pb i{display:block;height:100%;width:0;background:var(--lj)}
+.d-ped p{color:#c9ccd1;font-size:9.5px}
+.dedo{position:absolute;width:34px;height:34px;border-radius:50%;background:#ffffff40;border:2px solid #fff;box-shadow:0 6px 16px #0008;left:60%;top:85%;transition:left .7s cubic-bezier(.6,0,.3,1),top .7s cubic-bezier(.6,0,.3,1),transform .15s;pointer-events:none;z-index:3}
+.dedo.aperta{transform:scale(.75)}
+.toast{position:absolute;left:12px;right:12px;top:30px;padding:9px 11px;border-radius:12px;background:#2ad07c;color:#062;font-weight:900;font-size:11px;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,1.4,.4,1);z-index:4}.toast.v{transform:none}
+.cel .selo-demo{position:absolute;right:-10px;top:14%;background:#111;border:1px solid #ff8a2a88;color:var(--lj);font:800 11px system-ui;padding:6px 10px;border-radius:10px;transform:rotate(6deg)}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+section{padding:56px 0}
+h2{font-size:36px;line-height:1.08;font-weight:900;letter-spacing:-.015em;margin-bottom:12px}
+.lead{font-size:19px;color:#c9ccd1;margin-bottom:28px;max-width:660px}
+/* faixa que corre */
+.faixa{overflow:hidden;border-block:1px solid var(--linha);background:#0f1013;padding:14px 0;white-space:nowrap}
+.faixa div{display:inline-flex;gap:38px;animation:corre 28s linear infinite;font:800 15px ui-monospace,Consolas,monospace;color:#c9ccd1}.faixa span:before{content:"› ";color:var(--lj)}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* dores que viram soluções */
+.dv{display:grid;gap:12px}
+.dv .it{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:8px;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:14px}
+.dv .an{color:#ffb4b4;font-size:15.5px}.dv .an b{display:block;color:#fff;font-size:17px}.dv .de{color:#b9f3d3;font-size:15.5px}.dv .de b{display:block;color:var(--vd);font-size:17px}
+.dv .sx{color:var(--lj);font-size:22px;text-align:center}
+/* 4 promessas com mini animação viva */
+.prom{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.pm{position:relative;min-width:0;border-radius:24px;padding:22px;background:linear-gradient(160deg,#2b2218,#141518 70%);border:1px solid #ff8a2a44;overflow:hidden;transform-style:preserve-3d;transition:transform .2s,border-color .3s}
+.pm:before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),#ff8a2a2e,transparent 60%);pointer-events:none}
+.pm:hover{border-color:#ff8a2aaa}
+.pm h3{font-size:27px;line-height:1.1;font-weight:900}.pm p{font-size:16.5px;color:#d3d6db;margin-top:6px}
+.num{font-size:13px;font-weight:900;color:var(--lj);letter-spacing:.12em}
+.palco{position:relative;height:150px;margin-top:16px;border-radius:16px;background:#0d0e10;border:1px solid var(--linha);overflow:hidden}
+/* limpar: lixo sumindo e disco enchendo de espaço */
+.lx{position:absolute;width:22px;height:22px;border-radius:6px;background:#3a3d44;display:grid;place-items:center;font-size:12px}
+.pm.in .lx{animation:somelixo 3.6s infinite}
+@keyframes somelixo{0%,20%{opacity:1;transform:none}45%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2) rotate(90deg)}100%{opacity:0}}
+.disco{position:absolute;left:14px;right:14px;bottom:14px}.disco small{color:#9aa0a8;font-size:12px}.disco .b{height:10px;border-radius:10px;background:#2e3137;margin-top:5px;overflow:hidden}.disco .b i{display:block;height:100%;width:14%;background:linear-gradient(90deg,#2ad07c,#7af0b2);border-radius:10px}
+.pm.in .disco .b i{animation:enche 3.6s infinite}@keyframes enche{0%,35%{width:14%}60%,100%{width:62%}}
+/* duplicados: 3 cartões viram 1 */
+.cp{position:absolute;left:50%;top:38px;width:120px;margin-left:-60px;padding:10px;border-radius:10px;background:#1f2126;border:1px solid #3a3d44;font:12px ui-monospace,Consolas,monospace}
+.cp:nth-child(2){transform:translate(-38px,22px) rotate(-6deg)}.cp:nth-child(3){transform:translate(38px,22px) rotate(6deg)}
+.pm.in .cp:nth-child(2){animation:junta1 3.6s infinite}.pm.in .cp:nth-child(3){animation:junta2 3.6s infinite}
+@keyframes junta1{0%,25%{transform:translate(-38px,22px) rotate(-6deg);opacity:1}55%,100%{transform:translate(0,0) rotate(0);opacity:0}}
+@keyframes junta2{0%,25%{transform:translate(38px,22px) rotate(6deg);opacity:1}55%,100%{transform:translate(0,0) rotate(0);opacity:0}}
+.ganho{position:absolute;right:12px;bottom:10px;font-weight:900;color:var(--vd);opacity:0}.pm.in .ganho{animation:aparece 3.6s infinite}
+@keyframes aparece{0%,55%{opacity:0;transform:translateY(8px)}70%,100%{opacity:1;transform:none}}
+/* drive e fotos: itens voando para as pastas */
+.ps2{position:absolute;bottom:12px;display:flex;gap:10px;left:12px;right:12px;justify-content:space-between}
+.ps2 div{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:#1f2126;border:1px solid #3a3d44;font-size:11.5px;font-weight:800}.ps2 div:before{content:"📁";display:block;font-size:20px}
+.voa{position:absolute;top:14px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:#26282e;border:1px solid #3a3d44}
+.pm.in .voa{animation:voa 3.6s infinite}
+@keyframes voa{0%,15%{transform:none;opacity:1}55%{transform:translate(var(--tx),var(--ty)) scale(.5);opacity:1}62%,100%{transform:translate(var(--tx),var(--ty)) scale(.2);opacity:0}}
+/* antes e depois que arrasta */
+.comp{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--linha);height:330px;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#0d0e10}
+.comp .lado{position:absolute;inset:0;padding:18px;font:13.5px/1.9 ui-monospace,Consolas,monospace}
+.comp .depois{background:linear-gradient(160deg,#10231a,#0d0e10)}.comp .antes{background:linear-gradient(160deg,#2a1414,#0d0e10);clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.comp .t{font:900 12px system-ui;letter-spacing:.14em;margin-bottom:6px}.comp .antes .t{color:var(--vm)}.comp .depois .t{color:var(--vd);text-align:right}
+.comp .depois .lst{text-align:right}
+.comp .pega{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 18px #ff8a2a}
+.comp .pega i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:linear-gradient(135deg,#ff9a3c,#ff6a00);display:grid;place-items:center;color:#111;font-weight:900;font-style:normal;box-shadow:0 8px 22px -4px #000}
+.dica{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+/* terminal digitando */
+.term{border-radius:18px;background:#0b0c0e;border:1px solid var(--linha);overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.term .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--linha)}.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a3d44}.term .bar i:first-child{background:#ff6b6b}.term .bar i:nth-child(2){background:#ffb15c}.term .bar i:nth-child(3){background:#2ad07c}
+.term pre{padding:16px;min-height:230px;font:14px/1.7 ui-monospace,Consolas,monospace;color:#d3d6db;white-space:pre-wrap}
+.term .c{color:var(--lj)}.term .ok{color:var(--vd)}.cursor{display:inline-block;width:9px;height:17px;background:var(--lj);vertical-align:-3px;animation:pisca 1s steps(1) infinite}@keyframes pisca{50%{opacity:0}}
+.seg{display:grid;gap:26px;align-items:center}
+.lista{display:grid;gap:12px}.lista div{font-size:18px}.lista div:before{content:"✓";display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:8px;background:#2ad07c22;color:var(--vd);font-weight:900;font-size:15px}
+/* passos */
+.passos{display:grid;gap:14px;counter-reset:p}
+.pz{position:relative;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:20px 20px 20px 74px}
+.pz:before{counter-increment:p;content:counter(p);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#111;background:linear-gradient(135deg,#ffb15c,#ff6a00)}
+.pz b{display:block;font-size:20px}.pz span{color:var(--mute);font-size:15.5px}
+/* preço com borda girando */
+.precos{display:grid;gap:16px}
+.pr{position:relative;background:var(--card);border:1px solid var(--linha);border-radius:24px;padding:24px}
+.pr.top1{border:0;background:#141518;isolation:isolate}
+.pr.top1:before{content:"";position:absolute;inset:-2px;border-radius:26px;z-index:-2;background:conic-gradient(from var(--ang,0deg),#ff6a00,#ffd29a,#ff6a00 30%,#2a2d33 50%,#ff6a00);animation:gira 4s linear infinite}
+.pr.top1:after{content:"";position:absolute;inset:0;border-radius:24px;z-index:-1;background:linear-gradient(160deg,#2b2218,#141518 70%)}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes gira{to{--ang:360deg}}
+.pr .nm{font-weight:900;font-size:14px;letter-spacing:.1em;color:var(--lj)}.pr .vl{font-size:44px;font-weight:900;line-height:1.05;margin:8px 0}.pr .vl small{font-size:16px;color:var(--mute);font-weight:700;white-space:nowrap}
+.pr ul{list-style:none;margin:12px 0 18px;display:grid;gap:7px}.pr li{font-size:16px}.pr li:before{content:"✓ ";color:var(--vd);font-weight:900}
+.vagas{margin:0 0 18px;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:14px 16px}.vagas div{display:flex;justify-content:space-between;font-weight:800;font-size:15px}.vagas .b{height:10px;border-radius:10px;margin-top:10px;background:#2a2d33;overflow:hidden}.vagas .b i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#ffb15c,#ff6a00);transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.gar{display:flex;gap:14px;align-items:center;margin-top:18px;border-radius:20px;padding:18px;background:#2ad07c12;border:1px solid #2ad07c55}.gar svg{flex:none;width:46px;height:46px;fill:none;stroke:var(--vd);stroke-width:2}.gar b{color:var(--vd);font-size:20px;display:block}.gar span{color:#d3d6db;font-size:15.5px}
+.gar .escudo{animation:bate 2.4s ease-in-out infinite}@keyframes bate{50%{transform:scale(1.08)}}
+details{background:var(--card);border:1px solid var(--linha);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{padding:16px 18px;font-size:18px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--lj);font-size:24px;line-height:1;transition:transform .3s}details[open] summary:after{transform:rotate(45deg)}
+details .r{padding:0 18px 16px;color:#c9ccd1;font-size:16px}
+.fim{text-align:center;padding:70px 0 40px}.fim h2{font-size:40px}.fim .cta{margin:24px auto 0}
+footer{border-top:1px solid var(--linha);padding:22px 0 110px;text-align:center;color:var(--mute);font-size:13px}footer a{margin:0 6px}
+.fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:#1b1d22ee;border:1px solid #33363d;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -10px #000;transform:translateY(150%);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.fixo.v{transform:none}.fixo span{font-size:14px;color:#c9ccd1;line-height:1.2}.fixo span b{display:block;color:#fff;font-size:17px}.fixo a{margin-left:auto;padding:13px 18px;border-radius:13px;background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#111;font-weight:900;text-decoration:none;white-space:nowrap}
+@media(min-width:900px){
+ body{font-size:18px}h1{font-size:76px}.sub{font-size:23px}
+ .hero{grid-template-columns:1.15fr .85fr;padding:40px 0 80px}
+ h2{font-size:52px}.lead{font-size:21px}
+ .prom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .passos{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .seg{grid-template-columns:1fr 1fr}
+ .dv{grid-template-columns:1fr 1fr}
+ .precos{grid-template-columns:1.2fr 1fr 1fr;align-items:start}
+ .comp{height:360px}.fim h2{font-size:60px}
+ .fixo{display:none}footer{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
+</head><body>
+<div class="aura"><i></i><i></i><i></i></div><div class="grade"></div><div class="prog" id="prog"></div>
+<svg style="display:none">
+<symbol id="i-limpa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+<symbol id="i-dup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+<symbol id="i-nuvem" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/></symbol>
+<symbol id="i-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></g></symbol>
+</svg>
+<div class="w">
+<header class="top"><img src="icone-192.png" alt=""><b>AI Node <span>Lite</span></b><span class="on"><i></i>Studio Evolution Tech</span></header>
+
+<div class="hero">
+ <div>
+  <div class="selo">⚡ LANÇAMENTO · SÓ OS PRIMEIROS 50</div>
+  <h1>Seu PC<span class="gira" id="gira"><span>limpo.</span></span>Pelo celular.</h1>
+  <p class="sub">Limpa o PC, tira os <b>arquivos repetidos</b>, organiza o <b>Google Drive</b> e separa suas <b>fotos por data</b>. Você só toca. O computador faz.</p>
+  <a class="cta" href="#preco">Quero meu PC em dia <span class="seta">→</span></a>
+  <div class="preco-mini"><b>R$ 19,90</b> no 1º mês · instalação grátis</div>
+  <div class="conf"><span>Mostra antes de mexer</span><span>Nada some sem você ver</span><span>7 dias de garantia</span></div>
+ </div>
+ <div class="cel" id="cel"><div class="tela">
+  <div class="nt"></div>
+  <div class="toast" id="toast">✓ Pronto! 6,2 GB liberados</div>
+  <div class="d-pc"><div class="l1"><i></i>Meu PC<em>LIGADO</em></div><div class="d-bar"><i id="dbar"></i></div><small id="dtxt">Disco: 3 GB livres de 233 GB</small></div>
+  <div class="d-g">
+   <div class="d-b" id="b0"><div class="ic"><svg><use href="#i-limpa"/></svg></div><b>Limpar o PC</b></div>
+   <div class="d-b" id="b1"><div class="ic"><svg><use href="#i-dup"/></svg></div><b>Remover duplicados</b></div>
+   <div class="d-b" id="b2"><div class="ic"><svg><use href="#i-nuvem"/></svg></div><b>Organizar o Drive</b></div>
+   <div class="d-b" id="b3"><div class="ic"><svg><use href="#i-foto"/></svg></div><b>Fotos por data</b></div>
+  </div>
+  <div class="d-ped"><div class="t"><span id="pnome">Pedidos</span><span class="st" id="pst">esperando</span></div><div class="pb"><i id="pbar"></i></div><p id="ptxt">Toque num botão.</p></div>
+  <div class="dedo" id="dedo"></div>
+ </div><div class="selo-demo">DEMONSTRAÇÃO</div></div>
+</div>
+</div>
+
+<div class="faixa"><div id="faixa"><span>limpar o PC</span><span>remover duplicados</span><span>organizar o Drive</span><span>fotos por ano e mês</span><span>abrir .zip</span><span>arquivos grandes</span><span>teste de internet</span><span>verificar vírus</span><span>desfazer</span></div></div>
+
+<section><div class="w">
+ <h2 class="rv">Do jeito que está <span class="lj">→</span> do jeito que deveria</h2>
+ <p class="lead rv d1">Cada dor vira um toque no celular.</p>
+ <div class="dv">
+  <div class="it rv"><div class="an"><b>PC lento e cheio</b>Avisa que falta espaço</div><div class="sx">→</div><div class="de"><b>Limpo e leve</b>Espaço de volta</div></div>
+  <div class="it rv d1"><div class="an"><b>contrato (2).pdf</b>O mesmo arquivo 3 vezes</div><div class="sx">→</div><div class="de"><b>Só o original</b>Cópias na Lixeira</div></div>
+  <div class="it rv d2"><div class="an"><b>Drive bagunçado</b>Você não acha nada</div><div class="sx">→</div><div class="de"><b>Pastas por tipo</b>Tudo no lugar</div></div>
+  <div class="it rv d3"><div class="an"><b>Fotos misturadas</b>Anos na mesma pasta</div><div class="sx">→</div><div class="de"><b>Por ano e mês</b>Acha em segundos</div></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2 class="rv">4 toques que <span class="lj">mudam o seu PC</span></h2>
+ <p class="lead rv d1">Olhe cada um funcionando:</p>
+ <div class="prom">
+  <div class="pm rv"><div class="num">01</div><h3>Limpar o PC</h3><p>Tira o lixo que o Windows acumula e devolve o espaço.</p>
+   <div class="palco"><div class="lx" style="left:20px;top:18px;--tx:120px;--ty:60px">🗑</div><div class="lx" style="left:70px;top:30px;--tx:80px;--ty:50px">📄</div><div class="lx" style="left:130px;top:14px;--tx:30px;--ty:60px">🧾</div><div class="lx" style="left:190px;top:34px;--tx:-20px;--ty:50px">📦</div><div class="lx" style="left:240px;top:16px;--tx:-70px;--ty:60px">🗂</div>
+   <div class="disco"><small>Espaço livre</small><div class="b"><i></i></div></div></div></div>
+  <div class="pm rv d1"><div class="num">02</div><h3>Remover duplicados</h3><p>Acha os repetidos e deixa marcadas só as cópias. O original sempre fica.</p>
+   <div class="palco"><div class="cp">contrato.pdf</div><div class="cp">contrato (1).pdf</div><div class="cp">contrato (2).pdf</div><div class="ganho">+ espaço livre</div></div></div>
+  <div class="pm rv"><div class="num">03</div><h3>Organizar o Drive</h3><p>Separa as pastas do Google Drive por tipo: fotos, documentos, planilhas.</p>
+   <div class="palco"><div class="voa" style="left:20px;--tx:10px;--ty:80px">🖼</div><div class="voa" style="left:80px;--tx:60px;--ty:80px">📄</div><div class="voa" style="left:140px;--tx:30px;--ty:80px">📊</div><div class="voa" style="left:200px;--tx:-120px;--ty:80px">🖼</div><div class="voa" style="left:250px;--tx:-60px;--ty:80px">📊</div>
+   <div class="ps2"><div>Fotos</div><div>Documentos</div><div>Planilhas</div></div></div></div>
+  <div class="pm rv d1"><div class="num">04</div><h3>Fotos por data</h3><p>Coloca suas fotos e vídeos em pastas por ano e mês.</p>
+   <div class="palco"><div class="voa" style="left:24px;--tx:10px;--ty:80px">📷</div><div class="voa" style="left:84px;--tx:40px;--ty:80px">🎞</div><div class="voa" style="left:144px;--tx:-40px;--ty:80px">📷</div><div class="voa" style="left:204px;--tx:-10px;--ty:80px">📷</div><div class="voa" style="left:254px;--tx:-60px;--ty:80px">🎞</div>
+   <div class="ps2"><div>2024</div><div>2025</div><div>2026</div></div></div></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2 class="rv">Arraste e veja <span class="lj">a diferença</span></h2>
+ <p class="lead rv d1">A pasta Downloads antes e depois de um toque.</p>
+ <div class="comp rv" id="comp">
+  <div class="lado depois"><div class="t">DEPOIS</div><div class="lst">📁 Documentos PDF<br>📁 Fotos<br>📁 Compactados<br>📁 Instaladores<br>📁 Planilhas<br>📁 Vídeos</div></div>
+  <div class="lado antes"><div class="t">ANTES</div>IMG_2231.jpg<br>contrato (2).pdf<br>setup_v3.exe<br>planilha final FINAL.xlsx<br>video.mp4<br>fotos-praia.zip<br>IMG_2231 - Copia.jpg<br>boleto.pdf</div>
+  <div class="pega"><i>⇆</i></div>
+ </div>
+ <p class="dica">Arraste para os lados</p>
+</div></section>
+
+<section><div class="w seg">
+ <div>
+  <h2 class="rv">Você <span class="vd">sempre vê antes.</span></h2>
+  <p class="lead rv d1">Nada é apagado de surpresa. O app mostra a lista e você escolhe.</p>
+  <div class="lista rv d2"><div>Mostra o que vai fazer antes de fazer</div><div>O que sai vai para a Lixeira</div><div>Botão Desfazer na arrumação</div><div>Nunca mexe em programas ou sistemas</div><div>Atualizações assinadas pelo Studio</div></div>
+ </div>
+ <div class="term rv"><div class="bar"><i></i><i></i><i></i></div><pre id="term"></pre></div>
+</div></section>
+
+<section><div class="w">
+ <h2 class="rv">Pronto em <span class="lj">2 minutos</span></h2>
+ <p class="lead rv d1">Sem técnico em casa e sem levar o PC a lugar nenhum.</p>
+ <div class="passos">
+  <div class="pz rv"><b>Baixe pelo link</b><span>Você recebe no WhatsApp, já com a sua chave.</span></div>
+  <div class="pz rv d1"><b>Aponte a câmera</b><span>Aparece um QR Code no PC. O celular liga sozinho.</span></div>
+  <div class="pz rv d2"><b>Toque e pronto</b><span>Escolha no celular. O PC faz e te mostra.</span></div>
+ </div>
+</div></section>
+
+<section id="preco"><div class="w">
+ <h2 class="rv">Preço de <span class="lj">lançamento</span></h2>
+ <p class="lead rv d1">Só para os primeiros 50 clientes.</p>
+ <div class="vagas rv"><div><span>Vagas dos primeiros 50</span><span class="lj">Restam 50</span></div><div class="b"><i id="vagas"></i></div></div>
+ <div class="precos">
+  <div class="pr top1 rv"><div class="nm">PRIMEIROS 50</div><div class="vl">R$ 19,90 <small>no 1º mês</small></div>
+   <ul><li>1 PC</li><li>Todos os botões</li><li>Depois R$ 49,90 por mês</li><li>Cancele quando quiser</li></ul>
+   <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero minha vaga <span class="seta">→</span></a></div>
+  <div class="pr rv d1"><div class="nm">ANUAL</div><div class="vl">R$ 499 <small>por ano</small></div><ul><li>Paga 10 meses e leva 12</li><li>1 PC</li></ul></div>
+  <div class="pr rv d2"><div class="nm">EMPRESA</div><div class="vl">R$ 297 <small>a partir de</small></div><ul><li>Até 5 PCs da sua equipe</li><li>Modo empresa: não mexe em sistemas</li></ul></div>
+ </div>
+ <div class="gar rv"><svg class="escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Garantia de 7 dias</b><span>Não gostou? Em até 7 dias da compra, devolvemos todo o seu dinheiro. É só pedir pelo WhatsApp.</span></div></div>
+</div></section>
+
+<section><div class="w">
+ <h2 class="rv">Dúvidas</h2>
+ <details class="rv"><summary>É seguro?</summary><div class="r">Sim. O app só faz o que você toca, e antes de mexer mostra a lista. O que sai vai para a Lixeira, e a arrumação tem o botão Desfazer.</div></details>
+ <details class="rv"><summary>Precisa de técnico em casa?</summary><div class="r">Não. Você instala pelo link em 2 minutos. Se travar, a gente ajuda pelo WhatsApp.</div></details>
+ <details class="rv"><summary>Funciona em qual PC e celular?</summary><div class="r">Windows 10 e 11. Celular Android ou iPhone, direto no navegador.</div></details>
+ <details class="rv"><summary>E o Google Drive?</summary><div class="r">Funciona com o Google Drive para computador instalado no PC. O app organiza as pastas dele do mesmo jeito.</div></details>
+ <details class="rv"><summary>E se eu não gostar?</summary><div class="r">Em até 7 dias da compra, devolvemos todo o valor. Depois, você pode cancelar quando quiser.</div></details>
+</div></section>
+
+<div class="w fim">
+ <h2 class="rv">Seu PC em dia <span class="lj">hoje.</span></h2>
+ <p class="lead rv d1" style="margin:12px auto 0">Limpo, sem repetidos, Drive organizado e fotos no lugar.</p>
+ <a class="cta rv d2" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero minha vaga por R$ 19,90 <span class="seta">→</span></a>
+ <div class="preco-mini">Só 50 vagas neste preço · 7 dias de garantia</div>
+</div>
+<footer><div class="w">AI Node Lite · Studio Evolution Tech · www.studioevolutiontech.com.br<br><a href="termos.html">Termos de uso</a>·<a href="privacidade.html">Privacidade</a></div></footer>
+<div class="fixo" id="fixo"><span><b>R$ 19,90</b>no 1º mês</span><a href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20uma%20das%2050%20primeiras%20vagas%20do%20AI%20Node%20Lite%20%28R%24%2019%2C90%20no%201%C2%BA%20m%C3%AAs%29.">Quero minha vaga</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* palavra que troca no título */
+(()=>{const ps=['limpo.','sem cópias.','organizado.','em dia.'],g=$('#gira');let i=0;
+ if(calmo)return;setInterval(()=>{const s=g.firstElementChild;s.style.transform='translateY(-110%)';s.style.opacity=0;
+  setTimeout(()=>{i=(i+1)%ps.length;const n=document.createElement('span');n.textContent=ps[i];n.style.transform='translateY(110%)';n.style.opacity=0;g.replaceChildren(n);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{n.style.transform='none';n.style.opacity=1}))},450)},2600)})();
+/* barra de leitura, botão fixo */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-innerHeight)})`;$('#fixo').classList.toggle('v',scrollY>600)},{passive:true});
+/* revela ao rolar e liga as animações só quando aparece (economiza bateria) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='vagaswrap')null}}),{threshold:.18});
+$$('.rv,.pm').forEach(e=>io.observe(e));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#vagas').style.width='4%'}),{threshold:.5}).observe($('.vagas'));
+/* brilho que segue o dedo/mouse nos cartões */
+$$('.pm').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+/* antes e depois que arrasta */
+(()=>{const c=$('#comp');let ar=false;const mv=x=>{const r=c.getBoundingClientRect();c.style.setProperty('--p',Math.max(4,Math.min(96,(x-r.left)/r.width*100))+'%')};
+ c.addEventListener('pointerdown',e=>{ar=true;c.setPointerCapture(e.pointerId);mv(e.clientX)});c.addEventListener('pointermove',e=>{if(ar)mv(e.clientX)});c.addEventListener('pointerup',()=>ar=false);
+ /* sozinho vai e volta uma vez para mostrar que dá para arrastar */
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!calmo){o.disconnect();let t=0;const f=()=>{t+=.02;c.style.setProperty('--p',(50+38*Math.sin(t*Math.PI))+'%');if(t<2&&!ar)requestAnimationFrame(f);else if(!ar)c.style.setProperty('--p','50%')};f()}},{threshold:.6}).observe(c)})();
+/* terminal digitando */
+(()=>{const linhas=[['c','> duplicados'],['','  olhando Downloads, Documentos, Imagens...'],['','  33 arquivos com cópia (1,8 GB)'],['','  prévia enviada para o celular'],['ok','✓ você marcou 33 · foram para a Lixeira'],['c','> fotos --pasta Imagens'],['','  2.140 fotos encontradas'],['ok','✓ separadas em 2019 ... 2026']];
+ const el=$('#term');let iniciou=false;
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!iniciou){iniciou=true;roda()}},{threshold:.4}).observe(el);
+ async function roda(){for(;;){el.innerHTML='';for(const[c,t]of linhas){const s=document.createElement('span');if(c)s.className=c;el.append(s);
+  for(const ch of t){s.textContent+=ch;await new Promise(r=>setTimeout(r,calmo?0:22))}el.append('\n');await new Promise(r=>setTimeout(r,calmo?0:380))}
+  el.insertAdjacentHTML('beforeend','<span class="cursor"></span>');await new Promise(r=>setTimeout(r,4200))}}})();
+/* celular de demonstração: o dedo toca e o PC responde */
+(()=>{const dedo=$('#dedo'),tela=$('#cel .tela');const passos=[
+  {b:'b0',n:'Limpar o PC',txt:'6,2 GB liberados. Nada pessoal foi tocado.',disco:[12,38],dt:['Disco: 3 GB livres de 233 GB','Disco: 9 GB livres de 233 GB'],toast:'✓ Pronto! 6,2 GB liberados'},
+  {b:'b1',n:'Remover duplicados',txt:'33 cópias foram para a Lixeira. Os originais ficaram.',disco:[38,46],dt:[null,'Disco: 11 GB livres de 233 GB'],toast:'✓ 33 cópias removidas'},
+  {b:'b2',n:'Organizar o Drive',txt:'412 arquivos separados em 6 pastas.',toast:'✓ Drive organizado'},
+  {b:'b3',n:'Fotos por data',txt:'2.140 fotos em pastas de 2019 a 2026.',toast:'✓ Fotos por ano e mês'}];
+ const esp=ms=>new Promise(r=>setTimeout(r,ms));
+ async function ciclo(){for(;;){$('#dbar').style.width='12%';$('#dtxt').textContent='Disco: 3 GB livres de 233 GB';
+  for(const p of passos){const b=$('#'+p.b),rt=tela.getBoundingClientRect(),rb=b.getBoundingClientRect();
+   dedo.style.left=(rb.left-rt.left+rb.width/2-17)+'px';dedo.style.top=(rb.top-rt.top+rb.height/2-17)+'px';await esp(800);
+   dedo.classList.add('aperta');b.classList.add('toque');await esp(180);dedo.classList.remove('aperta');b.classList.remove('toque');
+   $('#pnome').textContent=p.n;$('#pst').textContent='fazendo';$('#pst').className='st';$('#ptxt').textContent='O PC está fazendo...';
+   const pb=$('#pbar');pb.style.transition='none';pb.style.width='0';await esp(30);pb.style.transition='width 1.4s linear';pb.style.width='100%';await esp(1450);
+   $('#pst').textContent='pronto';$('#pst').className='st ok';$('#ptxt').textContent=p.txt;
+   if(p.disco){$('#dbar').style.width=p.disco[1]+'%';if(p.dt[1])$('#dtxt').textContent=p.dt[1]}
+   $('#toast').textContent=p.toast;$('#toast').classList.add('v');await esp(1500);$('#toast').classList.remove('v');await esp(500)}
+  await esp(1200)}}
+ if(!calmo)new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();ciclo()}},{threshold:.3}).observe($('#cel'))})();
+/* inclinação 3D leve do celular acompanhando o mouse */
+(()=>{const c=$('#cel');if(calmo||matchMedia('(hover:none)').matches)return;addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform=`perspective(1000px) rotateY(${x*14}deg) rotateX(${-y*10}deg)`})})();
+</script>
+</body></html>
