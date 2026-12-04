@@ -96,6 +96,12 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 .cps{font-size:11.5px;color:var(--lj);letter-spacing:.12em;font-weight:800}.cok{background:#2ad07c14;border:1px solid #2ad07c55;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:0 0 12px;white-space:pre-line;max-height:140px;overflow:auto}.cok b{color:var(--vd)}
 .cpx{border-radius:14px;padding:12px;background:#111215;border:1px solid #ff8a2a55;margin-bottom:10px}.cpx b{font-size:15px}.cpx small{display:block;font-size:12px;color:#c9cdd3;margin-top:4px;line-height:1.35}.cpx small i{font-style:normal;font-weight:800;color:var(--vd)}.cpx small.nf i{color:#ff6b6b}
 .clst{font-size:12.5px;line-height:1.9;margin-top:6px}.clst .fe{color:var(--vd)}.clst .a{color:var(--lj);font-weight:800}.clst .nx{color:#6b7078}
+.desth{font:700 11px system-ui;letter-spacing:.16em;color:var(--lj);margin:16px 20px 8px}
+.dest{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.dc{position:relative;overflow:hidden;text-align:left;padding:16px 14px;min-height:138px;border-radius:20px;background:linear-gradient(160deg,#2b2218,#17181c 70%);border:1px solid #ff8a2a66;box-shadow:0 16px 34px -20px #ff7a1a,inset 0 1px 0 #ffffff12}
+.dc:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(#ff8a2a44,transparent 70%)}
+.dc .ic{width:48px;height:48px;border-radius:14px;color:#111;background:linear-gradient(145deg,#ffb15c,#ff7a1a);box-shadow:0 8px 22px -6px #ff8a2acc;margin-bottom:12px}.dc .ic svg{width:24px;height:24px}
+.dc b{display:block;font-size:15.5px;line-height:1.2}.dc small{display:block;font-size:11.5px;color:#c9a98a;margin-top:3px}.dc.fila .ic{animation:pulsa 1s infinite alternate}
 /* Barra de baixo: opção B (flutuante, a aba aberta fica laranja) */
 nav{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:space-between;padding:8px;border-radius:22px;background:#1b1d22ee;border:1px solid #33363d;box-shadow:0 14px 30px -10px #000;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 nav button{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:16px;color:#8a9099;font-size:13px;font-weight:800;transition:background .2s,color .2s}nav button svg{width:22px;height:22px}nav button span{display:none}
@@ -131,7 +137,7 @@ html{background-color:#0c0d0f!important}
  <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
  <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
- <div id="atuBox"></div><div id="heroBox"></div><div id="novidBox"></div><div id="camBox"></div>
+ <div id="atuBox"></div><div id="heroBox"></div><div id="novidBox"></div><div id="destBox"></div><div id="camBox"></div>
  <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
  <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b><div id="ultC"></div></div>
  <h4>Celulares ligados a este PC</h4><div class="card cels" id="cels"><div class="cel-v">Carregando...</div></div>
@@ -184,7 +190,7 @@ const BOT=[
  {k:'drive',min:'0.5',g5:'Google Drive',t:'Espaço do Google Drive',d:'o que mais ocupa',link:'https://drive.google.com/drive/quota',f:'abre a página do Google com seus arquivos do maior para o menor',n:'não apaga nada. Lembre: a lixeira do Drive também ocupa espaço'},
 ];
 const INICIO=['limpar','downloads','mesa','backup','checkup','desfazer'];
-const INICIO5=['arrumar','duplicados','internet','desfazer'];
+const INICIO5=['arrumar','checkup','internet','desfazer'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let eu=null,est=null,timer=null;
 try{eu=JSON.parse(localStorage.getItem(GUARDA)||'null')}catch(e){}
@@ -200,6 +206,13 @@ $$('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 /* Botões */
 /* Versão 0.5 do PC: mostra os botões novos e as descrições "Faz / Não faz". PC antigo continua igual. */
 
+
+/* As 4 principais (foco de venda): limpar, duplicados, Drive e fotos */
+const DEST=[{k:'limpar',t:'Limpar o PC',d:'libera espaço com segurança'},{k:'duplicados',t:'Remover duplicados',d:'você escolhe o que sai'},{k:'arrumar',raiz:'Google Drive',ic:'copiardrive',t:'Organizar o Drive',d:'pastas do Google Drive'},{k:'fotos',t:'Fotos por data',d:'separa por ano e mês'}];
+function desenhaDestaques(){const box=$('#destBox');if(!box)return;if(!v5()){box.innerHTML='';return}
+ box.innerHTML='<div class="desth">O QUE MAIS AJUDA O SEU PC</div><div class="dest">'+DEST.map((d,i)=>{const fila=est&&est.pedidos.some(p=>p.botao===d.k&&(p.status==='fila'||p.status==='fazendo'));
+  return `<button class="dc ${fila?'fila':''}" data-dest="${i}"><span class="ic">${svg(d.ic||d.k)}</span><b>${d.t}</b><small>${fila?'fazendo...':d.d}</small></button>`}).join('')+'</div>';
+ $$('[data-dest]').forEach(e=>e.onclick=()=>{const d=DEST[+e.dataset.dest];if(d.raiz){const b=BOT.find(x=>x.k===d.k);if(est&&!online())return aviso('O PC parece desligado. Ligue o PC para ver a prévia.');return escolherPasta(b,d.raiz)}pedir(d.k)})}
 /* Caminhos guiados: um passo leva ao outro. O cliente confirma cada passo (e as prévias continuam aparecendo) */
 const CAM=[{id:'pastas',t:'Organizar minhas pastas',d:'você confirma cada passo',ic:'arrumar',p:['arrumar','zip','fotos','antigos','mesa']},
  {id:'espaco',t:'Liberar espaço',d:'nada some sem você ver',ic:'duplicados',p:['espaco','grandes','duplicados','instaladores','lixeira']},
@@ -275,7 +288,7 @@ function flFecha(){$('#fl').classList.remove('v');fluxo=null}
 const escH=t=>String(t==null?'':t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 /* Escolher a pasta em 2 passos: primeiro as principais, depois "Usar esta pasta" ou entrar numa de dentro */
 const ICP='<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
-function escolherPasta(b){const ps=((est.pc.info||{}).pastas||[]).filter(x=>b.pf==='local'?x.g!=='drive':true);
+function escolherPasta(b,raizIni){const ps=((est.pc.info||{}).pastas||[]).filter(x=>b.pf==='local'?x.g!=='drive':true);
  if(!ps.length)return aviso('O PC ainda não mandou a lista de pastas. Tente de novo em 1 minuto.');
  const NOMES={Desktop:'Área de Trabalho',Documents:'Documentos',Pictures:'Imagens',Videos:'Vídeos',Music:'Músicas',Downloads:'Downloads'};
  const raizes=ps.filter(x=>!x.n.includes(' › ')).map(r=>({r,nome:NOMES[r.n]||r.n,filhas:ps.filter(x=>x.n.startsWith(r.n+' › '))}));
@@ -289,7 +302,9 @@ function escolherPasta(b){const ps=((est.pc.info||{}).pastas||[]).filter(x=>b.pf
   $('#fVol').onclick=inicio;$('#fUsar').onclick=()=>usar(R.r,R.nome)}
  function inicio(){flAbre(b.t,'<p class="fq">Qual pasta? Toque para abrir. Só aparecem as suas pastas (nada do Windows, de programas ou da rede).</p><div class="fgr">'+raizes.map((R,k)=>`<button class="fpc" data-fr="${k}">${ic}<b>${escH(R.nome)}</b><small>${R.filhas.length===1?'1 pasta':R.filhas.length+' pastas'}</small></button>`).join('')+'</div>','<button class="nao" id="flN">Cancelar</button>');
   $$('[data-fr]').forEach(e=>e.onclick=()=>abre(+e.dataset.fr))}
- inicio()}
+ const ki=raizIni?raizes.findIndex(R=>R.r.n===raizIni):-1;
+ if(raizIni&&ki<0)return aviso('Não achei a pasta do Google Drive neste PC. Instale o Google Drive para computador e tente de novo.');
+ ki>=0?abre(ki):inicio()}
 async function pedirPrevia(b,args){flAbre(b.t,'<div class="fesp"><i></i>Olhando no PC... leva alguns segundos.</div>','<button class="nao" id="flN">Cancelar</button>');
  try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:b.k,p_args:Object.assign({},args,{modo:'previa'})});
   if(!r.ok){flFecha();return aviso(r.erro)}fluxo={b,args,id:r.id};atualiza()}catch(e){flFecha();aviso('Sem conexão. Tente de novo.')}}
@@ -327,7 +342,7 @@ function desenha(){
  $$('.lp').forEach(e=>e.innerHTML=html);
  $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));$$('[data-denovo]').forEach(b=>b.onclick=()=>pedir(b.dataset.denovo));
  ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id)&&!(x.resultado||'').startsWith('PREVIA '))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
- desenhaBotoes();confereFluxo();confereVersao();desenhaCaminhos();confereCaminho();
+ desenhaBotoes();confereFluxo();confereVersao();desenhaDestaques();desenhaCaminhos();confereCaminho();
 }
 async function atualiza(){if(!eu)return;try{const r=await rpc('lite_cel_estado',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok){sair(true);return}est=r;desenha()}catch(e){$('#pcEst').textContent='sem internet'}}
 function rodar(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)atualiza()},4000)}
