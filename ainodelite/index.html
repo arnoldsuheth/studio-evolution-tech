@@ -87,6 +87,7 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 .denovo{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid var(--linha);font-size:12.5px;font-weight:700;color:var(--txt)}
 .emp{margin:4px 0 0;padding:0;list-style:none}.emp li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #ffffff0d;font-size:13.5px}.emp li:first-child{border-top:0}.emp em{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:#ff8a2a22;color:var(--lj)}.emp small{display:block;color:#9aa0a8;font-size:11.5px}
 .fnao{font-size:12.5px;color:#9aa0a8;margin-top:10px;line-height:1.4}.fnao b{color:#ff6b6b}
+.atu{display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:14px;border-radius:16px;background:linear-gradient(90deg,#2ad07c1c,var(--card) 60%);border:1px solid #2ad07c66;text-align:left}.atu b{display:block;font-size:15px;color:var(--vd)}.atu small{display:block;font-size:12px;color:#c9cdd3;margin-top:3px;line-height:1.35}.atu small i{font-style:normal;font-weight:800;color:var(--vd)}.atu small.nf i{color:#ff6b6b}.atu span.bt{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--vd);color:#062;font-weight:800;font-size:13px}
 /* computador */
 @media(min-width:900px){
  body{padding:0;display:grid;grid-template-columns:230px minmax(0,1fr) 340px;min-height:100vh}
@@ -117,7 +118,7 @@ html{background-color:#0c0d0f!important}
  <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
  <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
- <div id="heroBox"></div><div id="novidBox"></div>
+ <div id="atuBox"></div><div id="heroBox"></div><div id="novidBox"></div>
  <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
  <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b><div id="ultC"></div></div>
  <h4>Celulares ligados a este PC</h4><div class="card cels" id="cels"><div class="cel-v">Carregando...</div></div>
@@ -179,12 +180,24 @@ function svg(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),3200)}
 function tam(b){return b>=1e9?(b/1073741824).toFixed(0)+' GB':Math.round(b/1048576)+' MB'}
 function quando(iso){if(!iso)return'';const d=new Date(iso),h=new Date();const hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
-const NOME=Object.fromEntries(BOT.map(b=>[b.k,b.t]));
+const NOME=Object.fromEntries(BOT.map(b=>[b.k,b.t]));NOME.atualizar='Atualizar o AI Node Lite';
 /* Troca de aba */
 function ir(id){$$('.aba').forEach(a=>a.classList.toggle('a',a.id===id));$$('[data-ir]').forEach(b=>b.classList.toggle('a',b.dataset.ir===id));scrollTo(0,0)}
 $$('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 /* Botões */
 /* Versão 0.5 do PC: mostra os botões novos e as descrições "Faz / Não faz". PC antigo continua igual. */
+/* Aviso de versão nova: compara a versão do PC com a publicada no canal dele */
+const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)-(y[i]||0)}return 0};
+let ultimaVersao={},buscandoV={};
+async function versaoDoCanal(c){if(ultimaVersao[c]&&Date.now()-ultimaVersao[c].em<600000)return ultimaVersao[c].v;if(buscandoV[c])return null;buscandoV[c]=1;
+ try{const v=(await fetch(c+'versao.txt?t='+Date.now()).then(r=>r.ok?r.text():'')).trim();ultimaVersao[c]={v,em:Date.now()};return v}catch(e){return null}finally{buscandoV[c]=0}}
+async function confereVersao(){const i=((est&&est.pc&&est.pc.info)||{}),box=$('#atuBox');if(!box)return;const canal=i.canal||(i.versao&&cmpV(i.versao,'0.5.0')>=0?'pc5/':null);   // a 0.5.0 ainda não manda o canal
+ if(!i.versao||!canal){box.innerHTML='';return}
+ const nova=await versaoDoCanal(canal);if(!nova||!/^\d+\.\d+\.\d+$/.test(nova)||cmpV(nova,i.versao)<=0){box.innerHTML='';return}
+ const fazendo=est.pedidos.some(p=>p.botao==='atualizar'&&(p.status==='fila'||p.status==='fazendo'));
+ const temBotao=cmpV(i.versao,'0.5.1')>=0;
+ box.innerHTML=`<button class="atu" id="bAtu" ${fazendo?'disabled':''}><b>Versão nova disponível: ${escH(nova)}</b><small>Seu PC está na ${escH(i.versao)}.</small><small><i>Faz:</i> baixa a versão nova, confere a assinatura do Studio Evolution Tech e reinicia só o AI Node Lite</small><small class="nf"><i>Não faz:</i> não mexe nos seus arquivos e não precisa instalar de novo</small><span class="bt">${fazendo?'Atualizando...':(temBotao?'Atualizar agora':'Reinicie o PC para atualizar')}</span></button>`;
+ if(temBotao&&!fazendo)$('#bAtu').onclick=()=>enviar('atualizar')}
 function v5(){const v=((est&&est.pc&&est.pc.info)||{}).versao||'0';const[a,b]=v.split('.').map(Number);return a>0||b>=5}
 function botoesVisiveis(){return BOT.filter(b=>v5()?!b.sai5:!b.min)}
 function botao(b,cls){const fila=est&&est.pedidos.some(p=>p.botao===b.k&&(p.status==='fila'||p.status==='fazendo'));
@@ -275,7 +288,7 @@ function desenha(){
  $$('.lp').forEach(e=>e.innerHTML=html);
  $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));$$('[data-denovo]').forEach(b=>b.onclick=()=>pedir(b.dataset.denovo));
  ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id)&&!(x.resultado||'').startsWith('PREVIA '))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
- desenhaBotoes();confereFluxo();
+ desenhaBotoes();confereFluxo();confereVersao();
 }
 async function atualiza(){if(!eu)return;try{const r=await rpc('lite_cel_estado',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok){sair(true);return}est=r;desenha()}catch(e){$('#pcEst').textContent='sem internet'}}
 function rodar(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)atualiza()},4000)}
