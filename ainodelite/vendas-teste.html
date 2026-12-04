@@ -160,11 +160,11 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 @media(min-width:900px){.planos{bottom:50%;transform:translateY(60%) scale(.96);opacity:0;pointer-events:none;border-bottom:1.5px solid var(--tx);border-radius:24px;transition:all .3s}.planos.v{transform:translateY(50%);opacity:1;pointer-events:auto}}
 
 .top .fab{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--tx)}.top .fab svg{width:30px;height:30px;flex:none}
-.top .fab span{display:flex;flex-direction:column;line-height:1}.top .fab b{font-size:13px;font-weight:900;letter-spacing:-.01em}.top .fab b+b{color:#3B82F6}
+.top .fab .nm{font-size:14px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}.top .fab .nm em{font-style:normal;color:#3B82F6}.top .fab svg{width:28px;height:28px}
 .top .div{width:1.5px;height:30px;background:var(--linha);flex:none;margin:0 4px}
 .top .prod{display:flex;align-items:center;gap:8px}.top .prod img{width:30px;height:30px;border-radius:8px}.top .prod b{font-size:17px;white-space:nowrap}.top .prod b span{color:var(--lj)}
-@media(max-width:899px){.top .mini{display:none}.top .w{display:grid;grid-template-columns:1fr auto 1fr;gap:14px}.top .fab{justify-self:end}.top .prod{justify-self:start}.top .div{margin:0}}
-@media(max-width:340px){.top .fab b{font-size:11.5px}.top .prod b{font-size:15px}.top .fab svg,.top .prod img{width:26px;height:26px}}
+@media(max-width:899px){.top .mini{display:none}.top .w{display:grid;grid-template-columns:1fr auto 1fr;gap:14px}.top .fab,.top .prod{justify-self:center}.top .w{padding:0 10px;gap:8px}.top .div{margin:0}}
+@media(max-width:400px){.top .fab .nm{font-size:12.5px}.top .prod b{font-size:15.5px}.top .prod img{width:26px;height:26px}}@media(max-width:340px){.top .fab .nm{font-size:10.5px}.top .fab svg{width:23px!important;height:23px!important}.top .fab{gap:4px}.top .prod{gap:5px}.top .prod img{width:22px!important;height:22px!important}.top .prod b{font-size:13px!important}.top .prod b{font-size:15px}.top .fab svg,.top .prod img{width:26px;height:26px}}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 @media(min-width:900px){
  body{font-size:18px}h1{font-size:72px}.perdas li{font-size:24px}
@@ -179,7 +179,7 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 </style>
 </head><body>
 
-<header class="top"><div class="w"><a class="fab" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener" aria-label="Studio Evolution Tech"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><span><b>Evolution</b><b>Tech</b></span></a><i class="div"></i><span class="prod"><img src="icone-192.png" alt=""><b>AI Node <span>Lite</span></b></span><a class="mini" href="#preco">Ver planos</a></div></header>
+<header class="top"><div class="w"><a class="fab" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener" aria-label="Studio Evolution Tech"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><span class="nm">Studio Evolution <em>Tech</em></span></a><i class="div"></i><span class="prod"><img src="icone-192.png" alt=""><b>AI Node <span>Lite</span></b></span><a class="mini" href="#preco">Ver planos</a></div></header>
 
 <div class="w hero">
  <div class="cmd"><i></i>pc › sem cópia de segurança</div>
