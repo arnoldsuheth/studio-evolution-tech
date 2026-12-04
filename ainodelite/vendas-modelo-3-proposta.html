@@ -39,15 +39,15 @@ h1 .mira:before{left:-.06em;top:.02em;border-right:0;border-bottom:0}h1 .mira:af
 .area{position:relative;height:100%;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#3a7bd5,#1f4e8c)}
 .area.limpa{background:linear-gradient(160deg,#ff9a3c,#ff6a00)}
 .area{transition:background .6s}
-.ic{position:absolute;width:13%;text-align:center;font-size:10px;color:#fff;text-shadow:0 1px 2px #000a;transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),opacity .5s,transform .9s}
+.ic{position:absolute;width:16%;text-align:center;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 2px #000a;transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),opacity .5s,transform .9s}
 .ic span{display:block;font-size:24px;line-height:1.2;text-shadow:none}
 .ic.some{opacity:0;transform:scale(.3)}
-.pastas{position:absolute;left:4%;bottom:6%;right:4%;display:flex;gap:3%;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
-.pastas div{flex:1;text-align:center;background:#ffffff26;border:1px solid #ffffff55;border-radius:10px;padding:6px 2px;font-size:10.5px;font-weight:800;color:#fff}.pastas div svg{display:block;width:26px;height:26px;margin:0 auto 2px}
+.pastas{position:absolute;left:3%;bottom:6%;right:25%;display:flex;gap:3%;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.pastas div{flex:1;text-align:center;background:#ffffff26;border:1px solid #ffffff55;border-radius:10px;padding:6px 2px;font-size:10.5px;font-weight:800;color:#fff}.pastas div svg{display:block;width:clamp(18px,5vw,26px);height:clamp(18px,5vw,26px);margin:0 auto 2px}.pastas div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .on .pastas{opacity:1;transform:none}
 .barra-disco{position:absolute;left:4%;right:4%;top:5%;padding:8px 10px;border-radius:10px;background:#0009;color:#fff;font:700 11px ui-monospace,Consolas,monospace}
 .barra-disco .b{height:7px;border-radius:7px;background:#ffffff33;margin-top:5px;overflow:hidden}.barra-disco .b i{display:block;height:100%;width:8%;background:#ff6b6b;transition:width 1s,background .6s}
-.cel2{position:absolute;right:-5%;bottom:-8%;width:24%;aspect-ratio:9/18;border-radius:18px;background:#111;padding:5px;box-shadow:0 20px 40px -10px #0008;transform:rotate(4deg)}
+.cel2{position:absolute;right:-4%;bottom:-9%;width:22%;aspect-ratio:9/18;border-radius:18px;background:#111;padding:5px;box-shadow:0 20px 40px -10px #0008;transform:rotate(4deg)}
 .cel2 .t{height:100%;border-radius:14px;background:#17181c;padding:8px 6px;display:grid;align-content:start;gap:5px}
 .cel2 .bt{border-radius:7px;padding:6px 5px;font-size:7.5px;font-weight:800;color:#fff;background:#2a2c31;border:1px solid #3a3d44;transition:background .3s,transform .2s}
 .cel2 .bt.ac{background:var(--lj2);color:#111;transform:scale(1.06);border-color:var(--lj2)}
@@ -70,8 +70,22 @@ mark{background:linear-gradient(transparent 58%,#ff6a0040 58%);color:inherit;bor
 .feito{display:flex;align-items:center;gap:14px;margin:0 auto 22px;max-width:520px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--tx);box-shadow:5px 5px 0 var(--tx);text-decoration:none;text-align:left}
 .feito svg{width:46px;height:46px;flex:none}.feito small{display:block;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}.feito b{font-size:20px}.feito span{color:#3b4047;font-size:14px}
 /* ícones novos */
-.ic svg{display:block;width:34px;height:34px;margin:0 auto 2px;filter:drop-shadow(0 2px 3px #0005)}
+.ic svg{display:block;width:clamp(22px,6.5vw,34px);height:clamp(22px,6.5vw,34px);margin:0 auto 2px;filter:drop-shadow(0 2px 3px #0005)}
 .q em svg{width:28px;height:28px}
+/* celular: a tela do PC fica fixa no alto, com fundo, e os textos aparecem embaixo dela (nunca por cima) */
+@media(max-width:899px){
+ .palco{top:var(--topo,116px);height:auto;max-height:none;padding:6px 0 14px;background:var(--fundo);z-index:3;box-shadow:0 14px 14px -14px #0003}
+ .cap{margin-top:0;z-index:1}
+ .cena{min-height:78vh;display:block;padding:16px 0 0}
+ .cena:last-child{min-height:62vh}
+ /* o cartão fica parado logo abaixo da tela do PC enquanto a pessoa desce; o próximo empurra */
+ .txt{position:sticky;top:calc(var(--topo,116px) + 60vw + 34px)}
+}
+@media(max-width:899px) and (max-height:720px){
+ .txt{padding:14px 16px}.txt h2{font-size:22px;margin:4px 0 6px}.txt p{font-size:14.5px;line-height:1.5}
+ .ic{font-size:8.5px}.pastas div{font-size:8.5px;padding:5px 1px}.cel2{bottom:-3%;width:20%}.palco{padding-bottom:22px}
+ .barra-disco{font-size:10px;padding:6px 8px}
+}
 /* seções normais */
 section{padding:60px 0}
 h2.g{font-size:38px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
@@ -118,7 +132,7 @@ footer{padding:10px 0 110px;text-align:center;color:var(--mute);font-size:13px}f
 <!-- troca de modelo (só para o Arnold comparar; sai quando escolher) -->
 <style>.trocam{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;border-radius:14px;background:#111214e6;border:1px solid #ffffff22;box-shadow:0 10px 24px -8px #000a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:800 13px system-ui,sans-serif}
 .trocam a{padding:8px 12px;border-radius:10px;color:#c9ccd1;text-decoration:none;white-space:nowrap}.trocam a.at{background:#ff6a00;color:#fff}
-body{padding-top:52px}.top{top:52px!important}.palco{top:128px!important;height:calc(100vh - 148px)!important}</style>
+body{padding-top:52px}.top{top:52px!important}@media(min-width:900px){.palco{top:128px!important;height:calc(100vh - 148px)!important}}:root{--topo:168px}body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(52px + env(safe-area-inset-top));background:var(--fundo,#f7f4ee);z-index:49}</style>
 <nav class="trocam"><a href="?ic=a">Ícones A</a><a href="?ic=b">B</a><a href="?ic=c">C</a><span style="width:1px;background:#ffffff33;margin:4px 2px"></span><a href="vendas-modelo-3.html">Atual</a></nav>
 
 <header class="top" id="top"><div class="w"><img src="icone-192.png" alt=""><span class="marca2"><b>AI Node <span>Lite</span></b><a class="por" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener">por <svg class="evo" aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg> Evolution Tech</a></span><a class="mini" href="#preco">R$ 19,90</a></div></header>
@@ -212,7 +226,7 @@ function icone(t){const c=COR[t]||'#ff6a00';let u=Math.random().toString(36).sli
  return `<svg viewBox="0 0 40 40"><defs><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="3" width="36" height="35" rx="11" fill="${c}"/><rect x="2" y="3" width="36" height="35" rx="11" fill="url(#g${u})"/><g transform="translate(8 8.5)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GLI[t]}</g></svg>`}
 const area=$('#area'),box=$('#icones');
 IT.forEach((t,i)=>{const d=document.createElement('div');d.className='ic';d.innerHTML=icone(t[0])+t[1];box.append(d);t.el=d});
-const pos0=IT.map((_,i)=>[6+(i%4)*23+((i*37)%7),20+Math.floor(i/4)*24+((i*13)%8)]);
+const pos0=IT.map((_,i)=>[3+(i%4)*17.5,27+Math.floor(i/4)*23]);   // grade certinha: 4 colunas, 3 linhas, abaixo da barra do disco e à esquerda do celular
 function cena(n){
  const P=$('#pastas');let nomes=[];
  IT.forEach((t,i)=>{const e=t.el;e.classList.remove('some');e.style.left=pos0[i][0]+'%';e.style.top=pos0[i][1]+'%'});
@@ -236,7 +250,7 @@ function cena(n){
 $$('.q em[data-i]').forEach(e=>e.innerHTML=EST==='a'?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${GLI[e.dataset.i]}</svg>`:icone(e.dataset.i));
 $$('.trocam a[href^="?ic"]').forEach(a=>a.classList.toggle('at',a.getAttribute('href')==='?ic='+EST));
 let atual=-1;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.c;if(n!==atual){atual=n;cena(n)}}})},{rootMargin:'-45% 0px -45% 0px'});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.c;if(n!==atual){atual=n;cena(n)}}})},{rootMargin:matchMedia('(max-width:899px)').matches?'-70% 0px -29% 0px':'-45% 0px -45% 0px'});
 $$('.cena').forEach(c=>io.observe(c));cena(0);
 /* revela, topo com sombra, botão fixo */
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});$$('.rv').forEach(e=>rv.observe(e));
@@ -244,4 +258,4 @@ addEventListener('scroll',()=>{$('#top').classList.toggle('sombra',scrollY>10);$
 /* contador de vagas sobe até 50 */
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let v=0;const t=setInterval(()=>{v+=2;$('#nb').textContent=Math.min(v,50);if(v>=50)clearInterval(t)},30)}},{threshold:.5}).observe($('#nb'));
 </script>
-</body></html>
+<script>(function(){function m(){if(innerWidth>=900)return;var t=document.querySelector('.top'),pl=document.querySelector('.palco');if(!t||!pl)return;var b=Math.round(t.getBoundingClientRect().bottom);document.documentElement.style.setProperty('--topo',b+'px');var h=pl.offsetHeight;document.querySelectorAll('.txt').forEach(function(x){x.style.top=(b+h+8)+'px'})}addEventListener('load',m);addEventListener('resize',m);setTimeout(m,300)})();</script></body></html>
