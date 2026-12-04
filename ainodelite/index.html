@@ -69,6 +69,24 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 .cel-mais{display:block;width:100%;padding:12px 14px;border:0;border-top:1px solid #ffffff0d;background:none;color:var(--lj);font:700 14px inherit;text-align:left;cursor:pointer}
 .qrc{width:200px;height:200px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:10px}.qrc svg{width:100%;height:100%;display:block}.qrn{text-align:center;font:700 26px ui-monospace,Consolas,monospace;letter-spacing:.18em;margin-bottom:6px}
 .mais{margin:30px 16px;text-align:center}.mais button{color:var(--mute);font-size:12px;text-decoration:underline}
+/* Visual aprovado em 03/12 (A + C + botão principal) */
+.hero{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:12px 16px 4px;padding:18px;border-radius:22px;text-align:left;color:#111;background:linear-gradient(135deg,#ff9a3c,#ff6a00);box-shadow:0 18px 40px -14px #ff7a1aaa}.hero:active{transform:scale(.98)}
+.hero .hi{flex:none;width:56px;height:56px;border-radius:16px;background:#111;color:var(--lj);display:grid;place-items:center}.hero .hi svg{width:30px;height:30px}.hero b{display:block;font-size:18px}.hero small{display:block;font-size:12px;font-weight:700;color:#3a1a00}
+.hero.fila .hi{animation:pulsa 1s infinite alternate}
+.novid{display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:11px 14px;border-radius:14px;text-align:left;font-size:13px;background:#ff8a2a14;border:1px dashed #ff8a2a77;color:var(--txt)}.novid b{color:var(--lj)}
+#gInicio .b{flex-direction:column;align-items:flex-start;gap:0;min-height:124px;padding:16px 14px;border-radius:20px;background:linear-gradient(155deg,#25272d,#17181c);border:1px solid #33363d;box-shadow:0 14px 30px -18px #000,inset 0 1px 0 #ffffff10}
+#gInicio .b .ic{width:46px;height:46px;border-radius:14px;color:#111;background:linear-gradient(145deg,#ffb15c,#ff7a1a);box-shadow:0 8px 20px -6px #ff8a2a99;margin-bottom:12px}#gInicio .b .ic svg{width:23px;height:23px}#gInicio .b b{font-size:15px}#gInicio .b small{font-size:11.5px;color:#9aa0a8}
+.li{position:relative;overflow:hidden;padding:13px 12px 13px 16px;border-radius:16px;background:linear-gradient(90deg,#ff8a2a14,var(--card) 55%);border-color:#ff8a2a40}.li:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--lj);box-shadow:0 0 12px var(--lj)}
+.li .ic{width:42px;height:42px;border-radius:13px;color:var(--lj);background:#0f1013;border:1px solid #ff8a2a66;box-shadow:0 0 16px -4px #ff8a2a88}.li b{font-size:15px}
+.li small.fz i{color:var(--vd);font-weight:800}.li small.nf i{color:#ff6b6b;font-weight:800}
+.fgr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fpc{text-align:left;padding:13px 12px;border-radius:14px;background:#111215;border:1px solid var(--linha)}.fpc .ic{width:34px;height:34px;border-radius:10px;margin-bottom:8px;color:var(--lj);background:#ff8a2a1c;border:1px solid #ff8a2a55}.fpc .ic svg{width:18px;height:18px}.fpc b{display:block;font-size:14px}.fpc small{font-size:11px;color:#8a9099}
+.fvol{color:var(--lj);font-size:13px;font-weight:700;margin-bottom:6px}.fusar{display:block;width:100%;padding:13px;border-radius:12px;background:var(--lj);color:#111;font-weight:800;margin:8px 0 10px}.fbus{display:block;width:100%;padding:10px 12px;border-radius:10px;background:#111215;border:1px solid var(--linha);color:var(--txt);font:inherit;margin-bottom:8px;outline:none}
+.fpas .go{float:right;color:var(--lj)}
+.dia{font:700 11px system-ui;letter-spacing:.18em;color:var(--lj);margin:14px 20px 8px}
+.pd .pt2{display:flex;align-items:center;gap:10px}.pd .pt2 .ic{width:32px;height:32px;border-radius:10px;color:var(--lj);background:#0f1013;border:1px solid #ff8a2a55}.pd .pt2 .ic svg{width:17px;height:17px}.pd .pt2 .tag{margin-left:auto;float:none}
+.denovo{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid var(--linha);font-size:12.5px;font-weight:700;color:var(--txt)}
+.emp{margin:4px 0 0;padding:0;list-style:none}.emp li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #ffffff0d;font-size:13.5px}.emp li:first-child{border-top:0}.emp em{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:#ff8a2a22;color:var(--lj)}.emp small{display:block;color:#9aa0a8;font-size:11.5px}
+.fnao{font-size:12.5px;color:#9aa0a8;margin-top:10px;line-height:1.4}.fnao b{color:#ff6b6b}
 /* computador */
 @media(min-width:900px){
  body{padding:0;display:grid;grid-template-columns:230px minmax(0,1fr) 340px;min-height:100vh}
@@ -83,7 +101,7 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 html{background-color:#0c0d0f!important}
 </style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <aside id="lado"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div>
-<button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aAgenda">Agenda</button></aside>
+<button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button></aside>
 <main>
 <section id="ligar" class="aba">
  <header style="padding:18px 0 0"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Ligar ao seu PC</div></header>
@@ -99,6 +117,7 @@ html{background-color:#0c0d0f!important}
  <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
  <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
+ <div id="heroBox"></div><div id="novidBox"></div>
  <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
  <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b><div id="ultC"></div></div>
  <h4>Celulares ligados a este PC</h4><div class="card cels" id="cels"><div class="cel-v">Carregando...</div></div>
@@ -107,22 +126,18 @@ html{background-color:#0c0d0f!important}
  <header><div class="lg">Botões</div><div class="sl">Tudo que o seu PC sabe fazer</div></header>
  <input class="srch" id="busca" placeholder="Buscar um botão..." autocomplete="off"><div id="lista"></div>
 </section>
-<section id="aAgenda" class="aba">
- <header><div class="lg">Agenda</div><div class="sl">O PC faz sozinho</div></header>
- <div class="card pd">Em breve<small>Você vai poder marcar dias e horas, e o PC faz sozinho: check-up toda manhã, limpeza toda semana.</small></div>
-</section>
 <section id="aPedidos" class="aba"><header><div class="lg">Pedidos</div><div class="sl">O que o seu PC fez</div></header><div class="lp"></div></section>
 <div class="mais" id="mais" hidden><button id="bSair">Desligar este celular do PC</button></div>
 </main>
 <aside id="direita"><h4 style="margin-top:4px">Pedidos</h4><div class="lp"></div></aside>
-<nav id="nav"><button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aAgenda">Agenda</button><button data-ir="aPedidos">Pedidos</button></nav>
+<nav id="nav"><button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button><button data-ir="aPedidos">Pedidos</button></nav>
 <div id="toast"></div>
 <div id="fl"><div class="card"><h3 id="flT"></h3><div id="flC"></div><div class="dois" id="flB"></div></div></div>
 <div id="conf"><div class="card"><h3 id="cT"></h3><p id="cP"></p><div class="dois"><button class="nao" id="cN">Cancelar</button><button class="sim" id="cS">Pode fazer</button></div></div></div>
 <script>
 /* Endereço da caixa de recados (chave pública: sozinha não abre nada, tudo depende do segredo deste celular) */
 const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',GUARDA='ainodelite_cel_v1';
-const IC={arrumar:'<path d="M3 7h6l2 2h10v10H3z"/><path d="M8 14h8"/>',zip:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="14" width="4" height="4" rx="1"/>',fotos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',antigos:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',instaladores:'<path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v4h16v-4"/><path d="M3 3l18 18"/>',inicio:'<path d="M12 2v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',reiniciar:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',bloquear:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',copiardrive:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',drivegrandes:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M12 9v6M9 12h6"/>',driveduplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',espaco:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>',grandes:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',pesado:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',internet:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M2 9.5a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/>',atualizacoes:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',virus:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',drive:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M8 4l6 10H2M16 4l-6 10"/>',limpar:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',downloads:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',mesa:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',checkup:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',duplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',lento:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',lixeira:'<path d="M3 6h18M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
+const IC={emdia:'<path d="M4 20h16"/><path d="M7 20l2-9h6l2 9"/><path d="M12 11V3"/>',arrumar:'<path d="M3 7h6l2 2h10v10H3z"/><path d="M8 14h8"/>',zip:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="14" width="4" height="4" rx="1"/>',fotos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',antigos:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',instaladores:'<path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v4h16v-4"/><path d="M3 3l18 18"/>',inicio:'<path d="M12 2v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',reiniciar:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',bloquear:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',copiardrive:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',drivegrandes:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M12 9v6M9 12h6"/>',driveduplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',espaco:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>',grandes:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',pesado:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',internet:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M2 9.5a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/>',atualizacoes:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',virus:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',drive:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M8 4l6 10H2M16 4l-6 10"/>',limpar:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',downloads:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',mesa:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',checkup:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',duplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',lento:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',lixeira:'<path d="M3 6h18M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
 /* Lista de botões: grupo, nome, descrição e o aviso antes de fazer (quando mexe em algo) */
 const BOT=[
  {k:'limpar',g:'Arrumar',g5:'Liberar espaço',t:'Limpar o PC',d:'temporários e lixeira',d5:'limpeza do Windows',c:'Os arquivos temporários com mais de 2 dias vão para a Lixeira. Dá para restaurar por lá.',f:'usa a limpeza do próprio Windows (miniaturas, relatórios de erro, atualizações velhas)',n:'não mexe em documentos, fotos, programas, rede nem sistema da empresa',pv:1},
@@ -131,6 +146,7 @@ const BOT=[
  {k:'backup',g:'Proteger',g5:'Proteger',t:'Backup no Drive',d:'em breve',off:1},
  {k:'checkup',g:'Saúde do PC',g5:'Ver sem mexer',t:'Check-up',d:'saúde do PC',f:'mostra disco, memória e há quanto tempo o PC está ligado',n:'não muda nada'},
  {k:'desfazer',g:'Arrumar',g5:'Organizar',t:'Desfazer',d:'volta como era',c:'A última arrumação volta exatamente como estava.',f:'volta a última arrumação exatamente como era',n:'não desfaz o Limpar nem a Lixeira'},
+ {k:'emdia',min:'0.5',g5:'Deixar o PC rápido',t:'Deixar o PC em dia',d:'1 toque · uns 5 minutos',f:'faz check-up, limpeza segura, confere as atualizações e verifica vírus',n:'não mexe em documentos, fotos ou pastas, não instala nada e não reinicia'},
  {k:'duplicados',g:'Saúde do PC',g5:'Liberar espaço',t:'Arquivos duplicados',d:'só a lista, nada é apagado',d5:'você escolhe o que sai',pv:1,f:'acha arquivos iguais e já deixa marcadas só as cópias para irem para a Lixeira',n:'não mexe no original. Mostra antes e dá para recuperar da Lixeira'},
  {k:'lento',g:'Saúde do PC',g5:'Ver sem mexer',t:'O que deixa o PC lento',d:'programas que abrem com o Windows',f:'lista os programas que abrem junto com o Windows',n:'não desliga nada sozinho'},
  {k:'lixeira',g:'Arrumar',g5:'Liberar espaço',t:'Esvaziar a Lixeira',d:'libera espaço de vez',c:'Tudo que está na Lixeira será apagado de vez. Isso não tem volta.',f:'apaga de vez o que está na Lixeira',n:'não tem volta. O app pergunta antes'},
@@ -154,7 +170,7 @@ const BOT=[
  {k:'drive',min:'0.5',g5:'Google Drive',t:'Espaço do Google Drive',d:'o que mais ocupa',link:'https://drive.google.com/drive/quota',f:'abre a página do Google com seus arquivos do maior para o menor',n:'não apaga nada. Lembre: a lixeira do Drive também ocupa espaço'},
 ];
 const INICIO=['limpar','downloads','mesa','backup','checkup','desfazer'];
-const INICIO5=['arrumar','limpar','espaco','checkup','internet','desfazer'];
+const INICIO5=['arrumar','duplicados','internet','desfazer'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let eu=null,est=null,timer=null;
 try{eu=JSON.parse(localStorage.getItem(GUARDA)||'null')}catch(e){}
@@ -176,6 +192,12 @@ function botao(b,cls){const fila=est&&est.pedidos.some(p=>p.botao===b.k&&(p.stat
  return `<button class="card ${cls} ${b.off?'off':''} ${fila?'fila':''}" data-k="${b.k}"><span class="ic">${svg(b.k)}</span><span><b>${b.t}</b>${desc}</span>${cls==='li'?'<span class="go">›</span>':''}</button>`}
 function desenhaBotoes(){
  $('#gInicio').innerHTML=(v5()?INICIO5:INICIO).map(k=>botao(BOT.find(b=>b.k===k),'b')).join('');
+ const fEm=est&&est.pedidos.some(p=>p.botao==='emdia'&&(p.status==='fila'||p.status==='fazendo'));
+ $('#heroBox').innerHTML=v5()?`<button class="hero ${fEm?'fila':''}" data-k="emdia"><span class="hi">${svg('emdia')}</span><span><b>Deixar o PC em dia</b><small>${fEm?'fazendo...':'1 toque · uns 5 minutos'}</small></span></button>`:'';
+ let viu=false;try{viu=localStorage.getItem('ainl_novid_05')==='1'}catch(e){}
+ const nNovos=BOT.filter(b=>b.min==='0.5').length;
+ $('#novidBox').innerHTML=v5()&&!viu?`<button class="novid" id="novid"><b>Novo no seu PC:</b> ${nNovos} botões novos. Arrumar qualquer pasta, tirar duplicados, Google Drive e mais. <b>Ver os botões novos ›</b></button>`:'';
+ if($('#novid'))$('#novid').onclick=()=>{try{localStorage.setItem('ainl_novid_05','1')}catch(e){};ir('aBotoes');desenhaBotoes()};
  const q=$('#busca').value.trim().toLowerCase(),grupos={};
  const G=v5()?'g5':'g';botoesVisiveis().filter(b=>!q||(b.t+' '+b.d+' '+(b.f||'')).toLowerCase().includes(q)).forEach(b=>(grupos[b[G]]=grupos[b[G]]||[]).push(b));
  $('#lista').innerHTML=Object.keys(grupos).map(g=>`<div class="cat">${g}</div>`+grupos[g].map(b=>botao(b,'li')).join('')).join('')||'<div class="vazio">Nenhum botão com esse nome.</div>';
@@ -185,6 +207,9 @@ $('#busca').oninput=desenhaBotoes;
 /* Pedir: confirma antes quando o botão mexe em algo */
 let pendente=null;
 function pedir(k){const b=BOT.find(x=>x.k===k);if(b.off)return aviso('Este botão chega na próxima versão.');
+ if(k==='emdia'){if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
+  flAbre('Deixar o PC em dia','<ol class="emp"><li><em>1</em><div>Check-up<small>disco, memória e há quanto tempo está ligado</small></div></li><li><em>2</em><div>Limpeza segura<small>cache e restos que o Windows cria de novo sozinho</small></div></li><li><em>3</em><div>Atualizações do Windows<small>só confere se tem alguma pendente</small></div></li><li><em>4</em><div>Verificação rápida de vírus<small>antivírus do próprio Windows</small></div></li></ol><p class="fnao"><b>Não faz:</b> não mexe em documentos, fotos ou pastas, não instala nada e não reinicia. No fim mostra um resumo em Pedidos.</p>','<button class="nao" id="flN">Cancelar</button><button class="sim" id="flS">Pode fazer</button>');
+  $('#flS').onclick=()=>{flFecha();enviar('emdia')};return}
  if(b.link){window.open(b.link,'_blank');return}
  if(v5()&&(b.p||b.pv)){if(est&&!online())return aviso('O PC parece desligado. Ligue o PC para ver a prévia.');return b.p?escolherPasta(b):pedirPrevia(b,{})}
  if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
@@ -196,10 +221,23 @@ let fluxo=null;
 function flAbre(t,html,bts){$('#flT').textContent=t;$('#flC').innerHTML=html;$('#flB').innerHTML=bts;$('#fl').classList.add('v');const n=$('#flN');if(n)n.onclick=flFecha}
 function flFecha(){$('#fl').classList.remove('v');fluxo=null}
 const escH=t=>String(t==null?'':t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+/* Escolher a pasta em 2 passos: primeiro as principais, depois "Usar esta pasta" ou entrar numa de dentro */
+const ICP='<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
 function escolherPasta(b){const ps=((est.pc.info||{}).pastas||[]).filter(x=>b.pf==='local'?x.g!=='drive':true);
  if(!ps.length)return aviso('O PC ainda não mandou a lista de pastas. Tente de novo em 1 minuto.');
- flAbre(b.t,'<p class="fq">Em qual pasta? Só aparecem as suas pastas (nada do Windows, de programas ou da rede).</p>'+ps.map((x,i)=>`<button class="fpas ${x.n.includes('›')?'sub':''}" data-fp="${i}">${escH(x.n)}</button>`).join(''),'<button class="nao" id="flN">Cancelar</button>');
- $$('[data-fp]').forEach(e=>e.onclick=()=>{const x=ps[+e.dataset.fp];pedirPrevia(b,{pasta:x.c,nome:x.n})})}
+ const NOMES={Desktop:'Área de Trabalho',Documents:'Documentos',Pictures:'Imagens',Videos:'Vídeos',Music:'Músicas',Downloads:'Downloads'};
+ const raizes=ps.filter(x=>!x.n.includes(' › ')).map(r=>({r,nome:NOMES[r.n]||r.n,filhas:ps.filter(x=>x.n.startsWith(r.n+' › '))}));
+ const ic=`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP}</svg></span>`;
+ const usar=(x,nome)=>pedirPrevia(b,{pasta:x.c,nome});
+ function abre(k){const R=raizes[k];
+  flAbre(b.t,`<button class="fvol" id="fVol">‹ Voltar</button><p class="fq">Usar <b>${escH(R.nome)}</b> inteira ou escolher uma pasta de dentro.</p><button class="fusar" id="fUsar">Usar ${escH(R.nome)}</button>${R.filhas.length>6?'<input class="fbus" id="fBus" placeholder="Buscar pasta..." autocomplete="off">':''}<div id="fLis"></div>`,'<button class="nao" id="flN">Cancelar</button>');
+  const lis=q=>{$('#fLis').innerHTML=R.filhas.map((x,i)=>({x,i,n:x.n.split(' › ').pop()})).filter(o=>!q||o.n.toLowerCase().includes(q)).map(o=>`<button class="fpas" data-fp="${o.i}">${escH(o.n)}<span class="go">usar</span></button>`).join('')||(R.filhas.length?'<p class="fq">Nenhuma pasta com esse nome.</p>':'<p class="fq">Não tem pastas dentro dela.</p>');
+   $$('[data-fp]').forEach(e=>e.onclick=()=>{const x=R.filhas[+e.dataset.fp];usar(x,R.nome+' › '+x.n.split(' › ').pop())})};
+  lis('');if($('#fBus'))$('#fBus').oninput=e=>lis(e.target.value.trim().toLowerCase());
+  $('#fVol').onclick=inicio;$('#fUsar').onclick=()=>usar(R.r,R.nome)}
+ function inicio(){flAbre(b.t,'<p class="fq">Qual pasta? Toque para abrir. Só aparecem as suas pastas (nada do Windows, de programas ou da rede).</p><div class="fgr">'+raizes.map((R,k)=>`<button class="fpc" data-fr="${k}">${ic}<b>${escH(R.nome)}</b><small>${R.filhas.length===1?'1 pasta':R.filhas.length+' pastas'}</small></button>`).join('')+'</div>','<button class="nao" id="flN">Cancelar</button>');
+  $$('[data-fr]').forEach(e=>e.onclick=()=>abre(+e.dataset.fr))}
+ inicio()}
 async function pedirPrevia(b,args){flAbre(b.t,'<div class="fesp"><i></i>Olhando no PC... leva alguns segundos.</div>','<button class="nao" id="flN">Cancelar</button>');
  try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:b.k,p_args:Object.assign({},args,{modo:'previa'})});
   if(!r.ok){flFecha();return aviso(r.erro)}fluxo={b,args,id:r.id};atualiza()}catch(e){flFecha();aviso('Sem conexão. Tente de novo.')}}
@@ -231,9 +269,11 @@ function desenha(){
  if(i.total){$('#pcBar').style.width=Math.round((1-i.livre/i.total)*100)+'%';$('#pcDisco').textContent=`Disco: ${tam(i.livre)} livres de ${tam(i.total)}`}
  const L=est.licenca||{};$('#pcVisto').textContent=!on?(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou'):(L.vence_em?'Plano '+L.plano+' até '+L.vence_em.split('-').reverse().join('/'):'');
  const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u){$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro',cancelado:'cancelado'})[u.status]}`;$('#ultC').innerHTML=btCanc(u)}
- const html=ps.length?ps.map(x=>`<div class="card pd"><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro',cancelado:'cancelado'})[x.status]}</span>${NOME[x.botao]||x.botao}<small>${quando(x.criado_em)}</small>${x.resultado&&!x.resultado.startsWith('PREVIA ')?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:(x.resultado?'<p>Prévia mostrada no celular.</p>':'')}${btCanc(x)}</div>`).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
+ const diaDe=iso=>{const d=new Date(iso),h=new Date(),o=new Date(h);o.setDate(h.getDate()-1);return d.toDateString()===h.toDateString()?'HOJE':d.toDateString()===o.toDateString()?'ONTEM':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+ let ultDia='';const html=ps.length?ps.map(x=>{const dd=diaDe(x.criado_em),cab=dd!==ultDia?`<div class="dia">${dd}</div>`:'';ultDia=dd;const prev=(x.resultado||'').startsWith('PREVIA ');const b=BOT.find(q=>q.k===x.botao);
+  return cab+`<div class="card pd"><div class="pt2"><span class="ic">${svg(x.botao)}</span><b>${NOME[x.botao]||x.botao}</b><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro',cancelado:'cancelado'})[x.status]}</span></div><small>${quando(x.criado_em)}</small>${x.resultado&&!prev?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:(prev?'<p>Mostrou a prévia no celular.</p>':'')}${btCanc(x)}${(x.status!=='fila'&&x.status!=='fazendo'&&b&&!b.off)?`<button class="denovo" data-denovo="${x.botao}">Fazer de novo</button>`:''}</div>`}).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
  $$('.lp').forEach(e=>e.innerHTML=html);
- $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));
+ $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));$$('[data-denovo]').forEach(b=>b.onclick=()=>pedir(b.dataset.denovo));
  ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id)&&!(x.resultado||'').startsWith('PREVIA '))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
  desenhaBotoes();confereFluxo();
 }
