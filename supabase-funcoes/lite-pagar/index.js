@@ -39,21 +39,22 @@ async function criar(req) {
   if (nome.length < 2) return resp({ ok: false, erro: 'Escreva o seu nome.' }, 400);
   if (whats.length < 10) return resp({ ok: false, erro: 'Escreva o WhatsApp com DDD.' }, 400);
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return resp({ ok: false, erro: 'Confira o e-mail.' }, 400);
-
-  // trava de abuso: no máximo 6 pedidos de pagamento por IP a cada 15 minutos
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
   const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
   if (lim.estourou) return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429);
-
   const tk = token();
   if (!tk) return resp({ ok: false, erro: 'O pagamento automático ainda está sendo ligado. Fale com a gente no WhatsApp.' }, 503);
-  const teste = tk.startsWith('TEST-');
   const p = PLANOS[plano];
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, teste)
-    values (${plano}, ${p.valor}, ${p.dias}, ${origem}, ${nome}, ${whats}, ${email || null}, ${teste}) returning ref`;
+    values (${plano}, ${p.valor}, ${p.dias}, ${origem}, ${nome}, ${whats}, ${email || null}, ${tk.startsWith('TEST-')}) returning ref, plano`;
+  const url = await preferencia(tk, v, p, nome, email);
+  if (!url) { await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`; return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502); }
+  return resp({ ok: true, ref: v.ref, url });
+}
 
+async function preferencia(tk, v, p, nome, email) {
   const pref = {
-    items: [{ id: 'ainodelite-' + plano, title: p.titulo, quantity: 1, unit_price: p.valor, currency_id: 'BRL' }],
+    items: [{ id: 'ainodelite-' + v.plano, title: p.titulo, quantity: 1, unit_price: p.valor, currency_id: 'BRL' }],
     payer: { name: nome, ...(email ? { email } : {}) },
     external_reference: v.ref,
     notification_url: FUNC + '/aviso',
@@ -72,13 +73,67 @@ async function criar(req) {
     body: JSON.stringify(pref),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.id) {
-    console.error('preferencia falhou', r.status, j?.message || '');
-    await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`;
-    return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502);
-  }
+  if (!r.ok || !j.id) { console.error('preferencia falhou', r.status, j?.message || ''); return null; }
   await sql`update public.lite_vendas set mp_preferencia=${j.id}, status='aguardando' where ref=${v.ref}`;
-  return resp({ ok: true, ref: v.ref, url: teste ? (j.sandbox_init_point || j.init_point) : j.init_point });
+  return j.init_point;
+}
+
+// Assinatura no cartão: o Mercado Pago cobra sozinho todo mês (precisa do e-mail do cliente)
+async function assinar(req) {
+  const b = await req.json().catch(() => ({}));
+  const nome = limpa(b.nome, 80);
+  const whats = String(b.whats || '').replace(/\D/g, '').slice(0, 13);
+  const email = limpa(b.email, 120).toLowerCase();
+  const origem = limpa(b.origem, 40);
+  if (nome.length < 2) return resp({ ok: false, erro: 'Escreva o seu nome.' }, 400);
+  if (whats.length < 10) return resp({ ok: false, erro: 'Escreva o WhatsApp com DDD.' }, 400);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return resp({ ok: false, erro: 'Para pagar todo mês no cartão, escreva o seu e-mail.' }, 400);
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
+  const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
+  if (lim.estourou) return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429);
+  const tk = token();
+  if (!tk) return resp({ ok: false, erro: 'O pagamento automático ainda está sendo ligado. Fale com a gente no WhatsApp.' }, 503);
+  const p = PLANOS.mensal;
+  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, teste)
+    values ('mensal', ${p.valor}, ${p.dias}, ${origem + ' (assinatura)'}, ${nome}, ${whats}, ${email}, ${tk.startsWith('TEST-')}) returning ref`;
+  const r = await fetch('https://api.mercadopago.com/preapproval', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      reason: 'AI Node Lite · todo mês', external_reference: v.ref, payer_email: email,
+      auto_recurring: { frequency: 1, frequency_type: 'months', transaction_amount: p.valor, currency_id: 'BRL' },
+      back_url: SITE + '/ainodelite/pago.html?ref=' + v.ref, status: 'pending',
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id || !j.init_point) {
+    console.error('assinatura falhou', r.status, j?.message || '');
+    await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`;
+    return resp({ ok: false, erro: 'Não consegui abrir a assinatura. Tente pagar com Pix ou fale com a gente.' }, 502);
+  }
+  await sql`update public.lite_vendas set mp_assinatura=${j.id}, status='aguardando' where ref=${v.ref}`;
+  return resp({ ok: true, ref: v.ref, url: j.init_point });
+}
+
+// Renovar pelo app do cliente (Pix ou cartão, uma vez): soma os dias na mesma chave
+async function renovar(req) {
+  const b = await req.json().catch(() => ({}));
+  const plano = PLANOS[b.plano] ? b.plano : 'mensal';
+  if (!uuidOk(b.cel) || typeof b.segredo !== 'string' || b.segredo.length < 16) return resp({ ok: false, erro: 'Abra pelo app.' }, 400);
+  const [pc] = await sql`select public.lite_cel_pc(${b.cel}::uuid, ${b.segredo}) as id`;
+  if (!pc?.id) return resp({ ok: false, erro: 'Este celular não está ligado a um PC.' }, 403);
+  const [k] = await sql`select c.id, c.cliente from public.lite_pcs p join public.lite_chaves c on c.id=p.chave_id where p.id=${pc.id}`;
+  if (!k) return resp({ ok: false, erro: 'Este PC não tem chave.' }, 400);
+  const [ant] = await sql`select cliente_nome, cliente_whats, cliente_email from public.lite_vendas where (chave_id=${k.id} or renova_chave=${k.id}) and status='aprovada' order by criado_em desc limit 1`;
+  if (!ant) return resp({ ok: false, erro: 'Para renovar esta chave, fale com a gente no WhatsApp.' }, 400);
+  const tk = token();
+  if (!tk) return resp({ ok: false, erro: 'O pagamento automático ainda está sendo ligado. Fale com a gente no WhatsApp.' }, 503);
+  const p = PLANOS[plano];
+  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, renova_chave, teste)
+    values (${plano}, ${p.valor}, ${p.dias}, 'app (renovar)', ${ant.cliente_nome}, ${ant.cliente_whats}, ${ant.cliente_email}, ${k.id}, ${tk.startsWith('TEST-')}) returning ref, plano`;
+  const url = await preferencia(tk, v, p, ant.cliente_nome || k.cliente, ant.cliente_email);
+  if (!url) return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502);
+  return resp({ ok: true, ref: v.ref, url });
 }
 
 async function aviso(req) {
@@ -91,6 +146,7 @@ async function aviso(req) {
     id = id || b?.data?.id;
     tipo = tipo || b?.type || b?.topic;
   }
+  if (id && tipo === 'subscription_authorized_payment') return await mensalidade(String(id));
   if (!id || (tipo && tipo !== 'payment')) return resp({ ok: true });
   if (!/^\d{1,20}$/.test(String(id))) return resp({ ok: true });
   const tk = token();
@@ -115,6 +171,21 @@ async function aviso(req) {
   return resp({ ok: true });
 }
 
+// cada mensalidade da assinatura: confere na API e soma 30 dias na chave
+async function mensalidade(id) {
+  if (!/^\d{1,20}$/.test(id)) return resp({ ok: true });
+  const tk = token();
+  if (!tk) return resp({ ok: true });
+  const r = await fetch('https://api.mercadopago.com/authorized_payments/' + id, { headers: { Authorization: 'Bearer ' + tk } });
+  if (!r.ok) { console.error('consulta mensalidade falhou', r.status); return resp({ ok: false }, 500); }
+  const ap = await r.json();
+  const pag = ap.payment || {};
+  if (pag.status !== 'approved' || !ap.preapproval_id) return resp({ ok: true });
+  const [res] = await sql`select public.lite_assinatura_pagou(${String(ap.preapproval_id)}, ${String(pag.id)}, ${Number(ap.transaction_amount) || 0}) as r`;
+  if (!res.r?.ok) console.error('mensalidade falhou', res.r?.erro || '');
+  return resp({ ok: true });
+}
+
 async function status(req) {
   const ref = new URL(req.url).searchParams.get('ref');
   if (!uuidOk(ref)) return resp({ status: 'desconhecida' }, 400);
@@ -130,6 +201,8 @@ Deno.serve(async (req) => {
     if (rota === 'aviso') return await aviso(req);
     if (rota === 'status' && req.method === 'GET') return await status(req);
     if (rota === 'criar' && req.method === 'POST') return await criar(req);
+    if (rota === 'assinar' && req.method === 'POST') return await assinar(req);
+    if (rota === 'renovar' && req.method === 'POST') return await renovar(req);
     return resp({ erro: 'Não encontrado' }, 404);
   } catch (e) {
     console.error('lite-pagar erro', e?.message || e);

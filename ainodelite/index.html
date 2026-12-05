@@ -26,6 +26,7 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--lj);color:#1a1208}.ic svg{width:19px;height:19px}
 .off{opacity:.45}.b.fila .ic{animation:pulsa 1s infinite alternate}@keyframes pulsa{to{opacity:.4}}
 .ativa{margin:10px 16px 0;padding:14px;border-color:#ff8a2a66;font-size:13px}.ativa b{color:var(--lj);font-size:15px}.ativa small{display:block;color:#c9cdd3;margin-top:2px}.ativa-l{display:flex;gap:8px;margin-top:10px}.ativa-l input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--linha);background:#141518;color:var(--txt);font:700 15px ui-monospace,Consolas,monospace;letter-spacing:.06em;outline:none;text-transform:uppercase}.ativa-l input:focus{border-color:var(--lj)}.ativa-l button{padding:0 16px;border-radius:10px;background:var(--lj);color:#1a1208;font-weight:800}.ativa .msg{margin-top:8px;text-align:left}
+.renova{margin:10px 16px 0;padding:12px 14px;border-color:#ff8a2a88;font-size:13px}.renova b{color:var(--lj)}.renova small{display:block;color:#c9cdd3;margin-top:2px}.renova button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;font-weight:900;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;cursor:pointer}.renova button:disabled{opacity:.6}
 .pausa{margin:10px 16px 0;padding:12px 14px;border-color:#ff5c5c66;font-size:13px}.pausa b{color:var(--vm)}.pausa small{display:block;color:#c9cdd3;margin-top:2px}
 .ult{margin:14px 16px;padding:11px 14px;font-size:12px}.ult span{display:block;color:#8a9099;font-size:10px;text-transform:uppercase}
 .srch{display:block;width:calc(100% - 32px);margin:6px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--txt);font:inherit;outline:none}
@@ -134,6 +135,7 @@ html{background-color:#0c0d0f!important}
  <header><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div></header>
  <div class="card pc" id="pcBox"><div class="pt"><span class="dot"></span><b id="pcNome">Meu PC</b><span class="est" id="pcEst">...</span></div>
  <div class="bar"><i id="pcBar"></i></div><div class="pm"><span id="pcDisco">Disco: ...</span><span id="pcVisto"></span></div></div>
+ <div class="card renova" id="renova" hidden><b id="renT">Sua assinatura vence em breve</b><small id="renM">Renove para os botões continuarem funcionando.</small><button id="renB">Renovar agora · R$ 19,90</button></div>
  <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
  <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
@@ -343,7 +345,12 @@ function desenha(){
  if(lic==='vencida'){$('#pausaT').textContent='Sua chave venceu';$('#pausaM').textContent='Os botões voltam quando a assinatura for renovada. Fale com o Studio Evolution Tech.'}
  else{$('#pausaT').textContent='AI Node Lite pausado';$('#pausaM').textContent='Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.'}$('#pcBox').classList.toggle('on',on);$('#pcEst').textContent=on?'ligado':'desligado';
  if(i.total){$('#pcBar').style.width=Math.round((1-i.livre/i.total)*100)+'%';$('#pcDisco').textContent=`Disco: ${tam(i.livre)} livres de ${tam(i.total)}`}
- const L=est.licenca||{};$('#pcVisto').textContent=!on?(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou'):(L.vence_em?'Plano '+L.plano+' até '+L.vence_em.split('-').reverse().join('/'):'');
+ const L=est.licenca||{};
+ /* 05/12/2026: renovar sozinho pelo app (só chaves vendidas pelo Mercado Pago). Aparece 3 dias antes de vencer, ou quando venceu/pausou. */
+ {const hoje=new Date();hoje.setHours(0,0,0,0);const dias=L.vence_em?Math.round((new Date(L.vence_em+'T00:00:00')-hoje)/864e5):99;
+  const mostra=!!L.renovavel&&(lic==='vencida'||lic==='pausada'||dias<=3);$('#renova').hidden=!mostra;
+  if(mostra){$('#renT').textContent=lic==='ok'?(dias<=0?'Sua assinatura vence hoje':'Sua assinatura vence em '+dias+(dias===1?' dia':' dias')):'Sua assinatura venceu';
+   $('#renM').textContent=lic==='ok'?'Vence dia '+L.vence_em.split('-').reverse().join('/')+'. Renove com Pix ou cartão e nada para.':'Renove com Pix ou cartão e os botões voltam na hora.';if(lic!=='ok')$('#pausa').hidden=true}}$('#pcVisto').textContent=!on?(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou'):(L.vence_em?'Plano '+L.plano+' até '+L.vence_em.split('-').reverse().join('/'):'');
  const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u){$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro',cancelado:'cancelado'})[u.status]}`;$('#ultC').innerHTML=btCanc(u)}
  const diaDe=iso=>{const d=new Date(iso),h=new Date(),o=new Date(h);o.setDate(h.getDate()-1);return d.toDateString()===h.toDateString()?'HOJE':d.toDateString()===o.toDateString()?'ONTEM':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
  let ultDia='';const html=ps.length?ps.map(x=>{const dd=diaDe(x.criado_em),cab=dd!==ultDia?`<div class="dia">${dd}</div>`:'';ultDia=dd;const prev=(x.resultado||'').startsWith('PREVIA ');const b=BOT.find(q=>q.k===x.botao);
@@ -394,4 +401,10 @@ function codigoDoQR(){const c=(new URLSearchParams(location.search).get('codigo'
 function inicio(){const qr=codigoDoQR();if(eu){if(qr)setTimeout(()=>aviso('Este celular já está ligado a um PC.'),600);return entrar()}
  if(qr){document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins.forEach((x,i)=>x.value=qr[i]);ligar();return}document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins[0].focus()}
 inicio();
+
+/* botão Renovar: abre o pagamento do Mercado Pago para a mesma chave */
+$('#renB').onclick=async()=>{const b=$('#renB');b.disabled=true;b.textContent='Abrindo o pagamento…';
+ try{const r=await fetch('https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar/renovar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cel:eu.cel,segredo:eu.seg})});const j=await r.json();
+  if(j.ok&&j.url){location.href=j.url;return}aviso(j.erro||'Não deu certo. Tente de novo.')}catch(e){aviso('Sem conexão.')}
+ b.disabled=false;b.textContent='Renovar agora · R$ 19,90'};
 </script></body></html>

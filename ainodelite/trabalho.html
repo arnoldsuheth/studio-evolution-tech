@@ -190,6 +190,7 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 </style>
 <style id="pgcss">
 .planos.pg .pl,.planos.pg .pl-gar{display:none}.pgf{display:none}.planos.pg .pgf{display:block}
+.pgmodo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.pgmodo button{text-align:left;padding:11px 12px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;cursor:pointer;font:inherit;color:var(--tx)}.pgmodo button b{display:block;font-size:15px}.pgmodo button small{display:block;font-size:12.5px;color:var(--mute)}.pgmodo button.a{border-color:var(--lj);box-shadow:3px 3px 0 var(--lj)}
 .pgf p{margin:0 0 12px;font-size:15px;color:#3b4047}.pgf label{display:block;font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--mute);margin:10px 0 5px}
 .pgf input{width:100%;box-sizing:border-box;padding:15px 14px;font-size:17px;border:1.5px solid var(--tx);border-radius:12px;background:#fff;color:var(--tx)}
 .pgf input:focus{outline:3px solid #ff6a0055}.pgf .cta{width:100%;margin-top:16px}.pgf .cta[disabled]{opacity:.6}
@@ -296,9 +297,10 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
  <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20saber%20do%20plano%20empresa%20do%20AI%20Node%20Lite."><div><small>EMPRESA</small><b>R$ 297 <em>a partir de</em></b><span>Até 5 PCs da empresa no mesmo celular.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <div class="pl-gar"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia em todos os planos: não gostou, devolvemos tudo.</div>
  <form class="pgf" id="pgf" novalidate><p id="pgres">Plano mensal · R$ 19,90 por mês</p>
+  <div class="pgmodo" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="auto" class="a"><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></button><button type="button" data-m="pix"><b>Pix ou cartão</b><small>Paga 1 mês por vez.</small></button></div>
   <label for="pgn">SEU NOME</label><input id="pgn" autocomplete="name" maxlength="80" required>
   <label for="pgw">SEU WHATSAPP (COM DDD)</label><input id="pgw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" required>
-  <label for="pge">SEU E-MAIL (OPCIONAL)</label><input id="pge" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120">
+  <label for="pge" id="pgel">SEU E-MAIL</label><input id="pge" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120">
   <button class="cta" id="pgb" type="submit">Ir para o pagamento →</button><div class="pgerr" id="pgerr" role="status"></div>
   <div class="pgok"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Pagamento seguro pelo Mercado Pago. Pix ou cartão.</div>
   <button type="button" class="pgv" id="pgv">Voltar aos planos</button></form>
@@ -338,7 +340,8 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
 (function(){const PG_LIGADO=false;const ON=PG_LIGADO||new URLSearchParams(location.search).get('mp')==='1';if(!ON)return;
  const F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar';let plano='mensal';
  const P=$('#planos'),T=P.querySelector('.pl-top b'),tit=T.textContent;
- const abrePg=p=>{plano=p;$('#pgres').textContent=p==='anual'?'Plano anual · R$ 199 por ano':'Plano mensal · R$ 19,90 por mês';T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
+ let modo='auto';const pm=$('#pgmodo');pm.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;modo=x.dataset.m;pm.querySelectorAll('button').forEach(y=>y.classList.toggle('a',y===x));$('#pgel').textContent=modo==='auto'?'SEU E-MAIL':'SEU E-MAIL (OPCIONAL)'});
+ const abrePg=p=>{plano=p;pm.hidden=p==='anual';if(p==='anual'&&modo==='auto')pm.querySelectorAll('button')[1].click();$('#pgres').textContent=p==='anual'?'Plano anual · R$ 199 por ano':'Plano mensal · R$ 19,90 por mês';T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
  const volta=()=>{P.classList.remove('pg');T.textContent=tit;$('#pgerr').textContent=''};
  $('#pgv').onclick=volta;$('#fechaPl').addEventListener('click',()=>setTimeout(volta,400));
  $$('a[href*="wa.me"]').forEach(a=>{const h=decodeURIComponent(a.href);const p=/anual/.test(h)?'anual':/empresa/.test(h)?null:/19,90/.test(h)?'mensal':null;if(!p)return;a.addEventListener('click',e=>{e.preventDefault();abrePg(p)})});
@@ -346,8 +349,9 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
  $('#pgf').onsubmit=async e=>{e.preventDefault();const b=$('#pgb'),er=$('#pgerr');er.textContent='';
   const nome=$('#pgn').value.trim(),whats=$('#pgw').value.replace(/\D/g,''),email=$('#pge').value.trim();
   if(nome.length<2){er.textContent='Escreva o seu nome.';return}if(whats.length<10){er.textContent='Escreva o WhatsApp com DDD.';return}
+  if(modo==='auto'&&plano!=='anual'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){er.textContent='Para pagar todo mês no cartão, escreva o seu e-mail.';return}
   b.disabled=true;b.textContent='Abrindo o pagamento…';
-  try{const r=await fetch(F+'/criar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano,nome,whats:'55'+whats,email,origem:location.pathname.split('/').pop()})});const j=await r.json();
+  try{const r=await fetch(F+(modo==='auto'&&plano!=='anual'?'/assinar':'/criar'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano,nome,whats:'55'+whats,email,origem:location.pathname.split('/').pop()})});const j=await r.json();
    if(j.ok&&j.url){try{localStorage.setItem('ainl_ref',j.ref)}catch(_){}location.href=j.url;return}er.textContent=j.erro||'Não deu certo. Tente de novo.'}
   catch(_){er.textContent='Sem internet? Tente de novo.'}
   b.disabled=false;b.textContent='Ir para o pagamento →'};
