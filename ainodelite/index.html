@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#141518">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-32.png">
 <title>AI Node Lite</title>
@@ -50,6 +50,8 @@ nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav but
 /* aviso e confirmacao */
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-120px);transition:transform .25s;z-index:20;padding:10px 16px;border-radius:99px;background:var(--lj);color:#1a1208;font-weight:700;font-size:13px;max-width:90vw}
 #toast.v{transform:translate(-50%,0)}
+.cr{display:inline-block;margin-left:6px;font-weight:800;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#toast .cr{color:#1a1208}#toast:has(.cr){border-radius:16px;text-align:center;padding:12px 16px}.pausa .cr,.msg .cr,.pd .cr{color:var(--lj)}
+
 #fl{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:31}#fl.v{display:flex}
 #fl .card{width:100%;max-width:460px;margin:12px;padding:18px;max-height:86vh;display:flex;flex-direction:column}#fl h3{font-size:18px}#flC{overflow:auto;margin-top:8px}
 .fq{color:#c9cdd3;font-size:13.5px;margin:2px 0 10px}.fn{color:var(--vd);font-size:12.5px;margin-top:10px;line-height:1.4}
@@ -136,7 +138,7 @@ html{background-color:#0c0d0f!important}
  <div class="card pc" id="pcBox"><div class="pt"><span class="dot"></span><b id="pcNome">Meu PC</b><span class="est" id="pcEst">...</span></div>
  <div class="bar"><i id="pcBar"></i></div><div class="pm"><span id="pcDisco">Disco: ...</span><span id="pcVisto"></span></div></div>
  <div class="card renova" id="renova" hidden><b id="renT">Sua assinatura vence em breve</b><small id="renM">Renove para os botões continuarem funcionando.</small><button id="renB">Renovar agora · R$ 19,90</button></div>
- <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</small></div>
+ <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small><span id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</span> <a class="cr" href="duvidas.html#pausado">Como resolver</a></small></div>
  <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
   <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
  <div id="atuBox"></div><div id="heroBox"></div><div id="novidBox"></div><div id="destBox"></div><div id="camBox"></div>
@@ -199,7 +201,12 @@ let eu=null,est=null,timer=null;
 try{eu=JSON.parse(localStorage.getItem(GUARDA)||'null')}catch(e){}
 async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
 function svg(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.checkup}</svg>`}
-function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),3200)}
+/* "Como resolver": cada erro conhecido ganha um link para a dúvida certa */
+const AJUDA=[[/código errado|código.*vencido/i,'codigo-errado'],[/muitas tentativas agora/i,'codigo-venceu'],[/chave não encontrada|chave inválida/i,'chave-invalida'],[/número máximo de PCs/i,'outro-pc'],[/ative sua chave/i,'perdi-chave'],[/venceu|pausad/i,'pausado']];
+function ajudaDe(t){const a=AJUDA.find(x=>x[0].test(String(t||'')));return a?a[1]:''}
+function comResolver(t){const id=ajudaDe(t),e=String(t??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));return id?e+' <a class="cr" href="duvidas.html#'+id+'">Como resolver</a>':e}
+function msgErro(sel,t){$(sel).innerHTML=comResolver(t)}
+function aviso(t){const e=$('#toast'),id=ajudaDe(t);e.innerHTML=comResolver(t);e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),id?7000:3200)}
 function tam(b){return b>=1e9?(b/1073741824).toFixed(0)+' GB':Math.round(b/1048576)+' MB'}
 function quando(iso){if(!iso)return'';const d=new Date(iso),h=new Date();const hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
 const NOME=Object.fromEntries(BOT.map(b=>[b.k,b.t]));NOME.atualizar='Atualizar o AI Node Lite';
@@ -354,7 +361,7 @@ function desenha(){
  const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u){$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro',cancelado:'cancelado'})[u.status]}`;$('#ultC').innerHTML=btCanc(u)}
  const diaDe=iso=>{const d=new Date(iso),h=new Date(),o=new Date(h);o.setDate(h.getDate()-1);return d.toDateString()===h.toDateString()?'HOJE':d.toDateString()===o.toDateString()?'ONTEM':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
  let ultDia='';const html=ps.length?ps.map(x=>{const dd=diaDe(x.criado_em),cab=dd!==ultDia?`<div class="dia">${dd}</div>`:'';ultDia=dd;const prev=(x.resultado||'').startsWith('PREVIA ');const b=BOT.find(q=>q.k===x.botao);
-  return cab+`<div class="card pd"><div class="pt2"><span class="ic">${svg(x.botao)}</span><b>${NOME[x.botao]||x.botao}</b><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro',cancelado:'cancelado'})[x.status]}</span></div><small>${quando(x.criado_em)}</small>${x.resultado&&!prev?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:(prev?'<p>Mostrou a prévia no celular.</p>':'')}${btCanc(x)}${(x.status!=='fila'&&x.status!=='fazendo'&&b&&!b.off)?`<button class="denovo" data-denovo="${x.botao}">Fazer de novo</button>`:''}</div>`}).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
+  return cab+`<div class="card pd"><div class="pt2"><span class="ic">${svg(x.botao)}</span><b>${NOME[x.botao]||x.botao}</b><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro',cancelado:'cancelado'})[x.status]}</span></div><small>${quando(x.criado_em)}</small>${x.resultado&&!prev?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:(prev?'<p>Mostrou a prévia no celular.</p>':'')}${x.status==='erro'?'<a class="cr" href="duvidas.html" style="display:block;margin:6px 0 0">Como resolver</a>':x.status==='fila'&&Date.now()-new Date(x.criado_em)>90000?'<a class="cr" href="duvidas.html#esperando" style="display:block;margin:6px 0 0">Está demorando? Como resolver</a>':''}${btCanc(x)}${(x.status!=='fila'&&x.status!=='fazendo'&&b&&!b.off)?`<button class="denovo" data-denovo="${x.botao}">Fazer de novo</button>`:''}</div>`}).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
  $$('.lp').forEach(e=>e.innerHTML=html);
  $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));$$('[data-denovo]').forEach(b=>b.onclick=()=>pedir(b.dataset.denovo));
  ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id)&&!(x.resultado||'').startsWith('PREVIA '))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
@@ -369,12 +376,12 @@ const ins=[...cx.querySelectorAll('input')];
 ins.forEach((e,i)=>{e.oninput=()=>{const v=e.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>ins[i+j].value=c);ins[Math.min(5,i+v.length-1)].focus();return}e.value=v;if(v&&i<5)ins[i+1].focus();if(ins.every(x=>x.value))ligar()};e.onkeydown=ev=>{if(ev.key==='Backspace'&&!e.value&&i>0)ins[i-1].focus()}});
 async function ligar(){const c=ins.map(x=>x.value).join('');if(c.length<6){$('#msgL').textContent='Digite os 6 números.';return}
  $('#bLigar').disabled=true;$('#msgL').textContent='';const a=new Uint8Array(32);crypto.getRandomValues(a);const seg=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
- try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg,p_aparelho:aparelho()});if(!r.ok){$('#msgL').textContent=r.erro;ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
+ try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg,p_aparelho:aparelho()});if(!r.ok){msgErro('#msgL',r.erro);ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
  catch(e){$('#msgL').textContent='Sem conexão. Tente de novo.'}$('#bLigar').disabled=false}
 $('#bLigar').onclick=ligar;
 /* Ativar a chave de licença pelo celular */
 async function ativar(){const c=$('#chaveIn').value.trim();if(c.replace(/[^A-Za-z0-9]/g,'').length<8){$('#msgA').textContent='Digite a chave completa.';return}
- $('#bAtivar').disabled=true;$('#msgA').textContent='';try{const r=await rpc('lite_cel_ativar',{p_cel:eu.cel,p_segredo:eu.seg,p_codigo:c});if(r.ok){aviso('Chave ativada! Plano '+r.plano+'.');$('#chaveIn').value='';atualiza()}else $('#msgA').textContent=r.erro}catch(e){$('#msgA').textContent='Sem conexão. Tente de novo.'}$('#bAtivar').disabled=false}
+ $('#bAtivar').disabled=true;$('#msgA').textContent='';try{const r=await rpc('lite_cel_ativar',{p_cel:eu.cel,p_segredo:eu.seg,p_codigo:c});if(r.ok){aviso('Chave ativada! Plano '+r.plano+'.');$('#chaveIn').value='';atualiza()}else msgErro('#msgA',r.erro)}catch(e){$('#msgA').textContent='Sem conexão. Tente de novo.'}$('#bAtivar').disabled=false}
 $('#bAtivar').onclick=ativar;$('#chaveIn').onkeydown=e=>{if(e.key==='Enter')ativar()};
 function sair(sozinho){localStorage.removeItem(GUARDA);eu=null;est=null;clearInterval(timer);clearInterval(timerCels);inicio();if(sozinho)aviso('Este celular foi desligado do PC.')}
 $('#bSair').onclick=()=>{if(confirm('Desligar este celular do PC? Para usar de novo, gere outro código no PC.')){if(eu)rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:eu.cel}).catch(()=>{});sair()}};
