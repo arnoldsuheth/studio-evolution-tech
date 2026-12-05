@@ -1,0 +1,97 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
+<link rel="icon" href="icone-32.png"><title>Dúvidas frequentes · AI Node Lite</title>
+<style>
+/* Dúvidas frequentes do AI Node Lite (05/12/2026): mesmo visual escuro com laranja da instalação. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--card:#1d1f24;--linha:#2c2f36;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c}
+html,body{background:radial-gradient(ellipse at 50% -10%,#34373e,#141518 55%,#0c0d0f) fixed #0c0d0f;color:#f2f2f2;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;touch-action:manipulation;overflow-x:hidden}
+.w{max-width:620px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px}.top img{width:32px;height:32px;border-radius:9px}.top a{margin-left:auto;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
+.mono{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--lj);text-transform:uppercase;margin-top:22px}
+h1{font-size:30px;line-height:1.15;margin:6px 0 4px}
+.busca{position:relative;margin-top:16px}.busca input{width:100%;padding:15px 14px 15px 44px;font-size:16px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:#f2f2f2}
+.busca input:focus{outline:2px solid #ff8a2a88}.busca svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mute)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cats button{padding:8px 13px;border-radius:999px;border:1px solid var(--linha);background:none;color:#c9cdd3;font:600 14px system-ui;cursor:pointer;min-height:38px}
+.cats button.a{background:var(--lj);border-color:var(--lj);color:#1a1208;font-weight:800}
+.grp{margin-top:22px;font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
+details{margin-top:8px;border-radius:14px;background:var(--card);border:1px solid var(--linha);overflow:hidden}
+details[open]{border-color:#ff8a2a66}
+summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:14px 15px;cursor:pointer;font-weight:700;font-size:15.5px}
+summary::-webkit-details-marker{display:none}summary::after{content:'›';color:var(--lj);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+.r{padding:0 15px 15px;color:#c9cdd3;font-size:15px}.r p+p,.r ol{margin-top:8px}.r ol{padding-left:20px}.r li{margin:4px 0}.r b{color:#fff}
+.vazio{margin-top:22px;color:var(--mute)}
+.zap{display:block;text-align:center;margin-top:26px;padding:16px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;text-decoration:none}
+.nota{margin-top:10px;text-align:center;font-size:13.5px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<div class="top"><img src="icone-192.png" alt="">AI Node Lite<a href="#" id="volta">Voltar</a></div>
+<div class="mono">Ajuda</div>
+<h1>Dúvidas frequentes</h1>
+<div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" type="search" placeholder="Escreva sua dúvida..." autocomplete="off" aria-label="Buscar dúvida"></div>
+<div class="cats" id="cats"></div>
+<div id="lista"></div>
+<p class="vazio" id="vazio" hidden>Não achei nada com essas palavras. Tente outra palavra ou fale com a gente.</p>
+<a class="zap" id="zap" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20AI%20Node%20Lite." target="_blank" rel="noopener">Não resolveu? Fale no WhatsApp</a>
+<p class="nota">A gente pode até instalar junto com você, pela Assistência Rápida do Windows.</p>
+</div>
+<script>
+{
+/* Cada dúvida: [categoria, id, pergunta, resposta em HTML]. O id permite abrir uma dúvida direto: duvidas.html#codigo-venceu */
+const D=[
+['pagamento','paguei-sem-chave','Paguei e a chave não apareceu','<p>No Pix, a confirmação costuma levar menos de 1 minuto. Deixe a página "Pagamento aprovado" aberta: a chave aparece sozinha.</p><p>Se você fechou a página, abra de novo o link que o Mercado Pago mostrou no fim do pagamento. Se passar de 10 minutos, fale com a gente no WhatsApp e mande o comprovante.</p>'],
+['pagamento','formas','Quais formas de pagamento aceitam?','<p>Pix e cartão de crédito, pelo Mercado Pago. O pagamento é seguro: os dados do cartão ficam só com o Mercado Pago.</p>'],
+['pagamento','preco','Quanto custa?','<p><b>R$ 19,90 por mês.</b> Também tem o plano anual, de R$ 199 por ano, e o plano para empresa.</p>'],
+['pagamento','garantia','Posso pedir o dinheiro de volta?','<p>Sim. Em até 7 dias da compra, devolvemos todo o valor, sem precisar explicar. É só pedir no WhatsApp.</p>'],
+['chave','perdi-chave','Perdi a minha chave','<p>A chave fica no WhatsApp ou no e-mail que você mandou para você mesmo na página "Pagamento aprovado". Procure por <b>AINL-</b>.</p><p>Não achou? Fale com a gente no WhatsApp com o seu nome que a gente reenvia.</p>'],
+['chave','chave-invalida','O app diz "chave inválida"','<ol><li>Confira se digitou igual: <b>AINL-XXXX-XXXX</b>, com os tracinhos.</li><li>A chave não usa as letras O, I e L, nem os números 0 e 1. Se viu algo parecido, é outra letra ou número.</li><li>Se continuar, fale com a gente no WhatsApp.</li></ol>'],
+['chave','outro-pc','Posso usar em outro computador?','<p>Cada chave vale para o número de PCs do seu plano. No plano mensal, é 1 PC. Para trocar de PC, desligue o antigo no app e ative no novo.</p>'],
+['instalar','precisa','O que eu preciso para instalar?','<ol><li>Um computador com <b>Windows 10 ou 11</b>.</li><li>O celular (Android ou iPhone).</li><li>A sua chave AINL-.</li><li>Uns 5 minutos.</li></ol>'],
+['instalar','abrir-no-pc','Recebi o link no celular. E agora?','<p>A instalação é feita <b>no computador</b>. Abra o WhatsApp Web ou o seu e-mail no computador e clique no link por lá.</p>'],
+['instalar','tela-azul','Apareceu a tela azul do Windows','<p>É normal: o Windows mostra esse aviso em todo programa novo.</p><ol><li>Clique no texto pequeno <b>Mais informações</b>.</li><li>Embaixo, à direita, aparece <b>Executar assim mesmo</b>. Clique nele.</li></ol>'],
+['instalar','antivirus','O antivírus apagou ou bloqueou o arquivo','<p>Alguns antivírus desconfiam de todo programa novo. O AI Node Lite é assinado pelo Studio Evolution Tech e só faz o que você toca no app.</p><p>Abra o antivírus, procure "Quarentena" ou "Ameaças bloqueadas" e escolha <b>Restaurar</b> ou <b>Permitir</b>. Se preferir, a gente faz isso junto com você pelo WhatsApp.</p>'],
+['instalar','nao-abriu','Cliquei e não abriu nada','<ol><li>Espere uns 20 segundos: na primeira vez pode demorar.</li><li>Confira se não ficou uma janela atrás das outras (olhe na barra de baixo).</li><li>Dê dois cliques de novo em <b>Instalar AI Node Lite</b>.</li></ol>'],
+['instalar','nome-pc','Que nome eu dou para o PC?','<p>Qualquer nome que ajude você a reconhecer: "PC de Casa", "PC da Loja", "Notebook". É só como ele aparece no app.</p>'],
+['celular','codigo-venceu','O código de 6 números venceu','<p>O código vale 10 minutos, por segurança.</p><ol><li>No computador, abra o atalho <b>Ligar celular - AI Node Lite</b> (fica na Área de Trabalho).</li><li>Vai aparecer um código novo. Digite no app.</li></ol>'],
+['celular','codigo-errado','O app diz "código errado"','<ol><li>Confira os 6 números na janela do PC.</li><li>Se a janela já fechou, peça um código novo pelo atalho <b>Ligar celular - AI Node Lite</b>.</li></ol>'],
+['celular','tela-inicial','Como deixo o app na tela do celular?','<p><b>iPhone (Safari):</b> toque em Compartilhar e depois em "Adicionar à Tela de Início".</p><p><b>Android (Chrome):</b> toque nos 3 pontinhos e depois em "Instalar app".</p>'],
+['celular','dois-celulares','Posso usar em mais de um celular?','<p>Sim. Repita o "Ligar celular" com o outro aparelho. No app tem a lista dos celulares ligados ao PC.</p>'],
+['botoes','esperando','O botão fica "esperando o PC"','<p>O PC precisa estar <b>ligado e com internet</b>. Se ele estiver desligado ou dormindo, o pedido fica na fila e roda sozinho quando o PC ligar.</p>'],
+['botoes','apagar','Pode apagar alguma coisa importante?','<p>Não sem você ver. O app mostra a lista antes, e o que sai vai para a Lixeira. A arrumação tem o botão <b>Desfazer</b>.</p>'],
+['botoes','desfazer','Arrumei e não gostei. Como volto?','<p>Toque em <b>Desfazer</b> no app. As pastas voltam como estavam.</p>'],
+['botoes','fotos','Como organizo as fotos por data?','<p>Toque em <b>Fotos por data</b>. O PC junta as fotos e vídeos em pastas por ano e mês, tira as repetidas e, se você quiser, guarda uma cópia no seu Google Drive.</p>'],
+['botoes','pausado','Os botões estão pausados','<p>Isso acontece quando a assinatura vence. Seus arquivos continuam no PC. Renove o pagamento e os botões voltam na hora.</p>'],
+['cancelar','cancelar','Como cancelo?','<p>Quando quiser, pelo WhatsApp. Não tem fidelidade. O acesso vale até o fim do período já pago.</p>'],
+['cancelar','voltar','Cancelei. Posso voltar depois?','<p>Pode. É só pagar de novo: a sua chave volta a funcionar.</p>'],
+['cancelar','tirar-pc','Como tiro o programa do PC?','<p>No app, toque em <b>Desligar este celular do PC</b>. No computador: Menu Iniciar > <b>AI Node Lite</b> > <b>Desinstalar AI Node Lite</b>.</p>']
+];
+const CATS=[['tudo','Tudo'],['pagamento','Pagamento'],['chave','Chave'],['instalar','Instalar'],['celular','Celular'],['botoes','Botões'],['cancelar','Cancelar']];
+const NOMES={pagamento:'PAGAMENTO',chave:'SUA CHAVE',instalar:'INSTALAR NO PC',celular:'LIGAR O CELULAR',botoes:'USAR OS BOTÕES',cancelar:'CANCELAR OU VOLTAR'};
+const sem=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const $=id=>document.getElementById(id);let cat='tudo';
+const q0=new URLSearchParams(location.search);if(CATS.some(c=>c[0]===q0.get('c')))cat=q0.get('c');
+function desenha(){
+ const t=sem($('q').value.trim());let html='',n=0,ult='';
+ for(const [c,id,p,r] of D){
+  if(cat!=='tudo'&&c!==cat)continue;
+  if(t&&!t.split(/\s+/).every(w=>sem(p+' '+r.replace(/<[^>]+>/g,' ')).includes(w)))continue;
+  if(c!==ult){html+='<div class="grp">'+NOMES[c]+'</div>';ult=c}
+  html+='<details id="'+id+'"><summary>'+p+'</summary><div class="r">'+r+'</div></details>';n++
+ }
+ $('lista').innerHTML=html;$('vazio').hidden=n>0;
+ $('cats').innerHTML=CATS.map(([k,l])=>'<button type="button" data-c="'+k+'"'+(k===cat?' class="a"':'')+'>'+l+'</button>').join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;desenha()});
+$('q').addEventListener('input',desenha);
+$('volta').addEventListener('click',e=>{e.preventDefault();if(history.length>1)history.back();else location.href='vendas-teste.html'});
+desenha();
+/* abrir uma dúvida direto pelo endereço (#id) */
+function abreHash(){const id=location.hash.slice(1);if(!id)return;const d=document.getElementById(id);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),50)}}
+addEventListener('hashchange',abreHash);abreHash();
+}
+</script>
+</body></html>
