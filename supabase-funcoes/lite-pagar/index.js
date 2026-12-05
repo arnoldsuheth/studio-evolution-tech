@@ -48,7 +48,7 @@ async function criar(req) {
   const p = PLANOS[plano];
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, teste)
     values (${plano}, ${p.valor}, ${p.dias}, ${origem}, ${nome}, ${whats}, ${email || null}, ${tk.startsWith('TEST-')}) returning ref, plano`;
-  const url = await preferencia(tk, v, p, nome, email);
+  const url = ipHandle() ? await linkInfinite(v, p, nome, email, whats) : await preferencia(tk, v, p, nome, email);
   if (!url) { await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`; return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502); }
   return resp({ ok: true, ref: v.ref, url });
 }
@@ -132,7 +132,7 @@ async function renovar(req) {
   const p = PLANOS[plano];
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, renova_chave, teste)
     values (${plano}, ${p.valor}, ${p.dias}, 'app (renovar)', ${ant.cliente_nome}, ${ant.cliente_whats}, ${ant.cliente_email}, ${k.id}, ${tk.startsWith('TEST-')}) returning ref, plano`;
-  const url = await preferencia(tk, v, p, ant.cliente_nome || k.cliente, ant.cliente_email);
+  const url = ipHandle() ? await linkInfinite(v, p, ant.cliente_nome || k.cliente, ant.cliente_email, ant.cliente_whats) : await preferencia(tk, v, p, ant.cliente_nome || k.cliente, ant.cliente_email);
   if (!url) return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502);
   return resp({ ok: true, ref: v.ref, url });
 }
@@ -153,9 +153,52 @@ async function renovarAdmin(req) {
   const p = PLANOS[plano];
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, renova_chave, teste)
     values (${plano}, ${p.valor}, ${p.dias}, 'painel (link)', ${ant?.cliente_nome || k.cliente}, ${ant?.cliente_whats || null}, ${ant?.cliente_email || null}, ${k.id}, ${tk.startsWith('TEST-')}) returning ref, plano`;
-  const url = await preferencia(tk, v, p, ant?.cliente_nome || k.cliente || 'Cliente', ant?.cliente_email);
+  const url = ipHandle() ? await linkInfinite(v, p, ant?.cliente_nome || k.cliente || 'Cliente', ant?.cliente_email, ant?.cliente_whats) : await preferencia(tk, v, p, ant?.cliente_nome || k.cliente || 'Cliente', ant?.cliente_email);
   if (!url) return resp({ ok: false, erro: 'Não consegui criar o link. Tente de novo.' }, 502);
   return resp({ ok: true, url, whats: ant?.cliente_whats || '' });
+}
+
+// Diagnóstico: quais formas de pagamento a conta tem liberadas (só nomes, nada secreto)
+async function metodos() {
+  const tk = token();
+  if (!tk) return resp({ ok: false });
+  const r = await fetch('https://api.mercadopago.com/v1/payment_methods', { headers: { Authorization: 'Bearer ' + tk } });
+  const j = await r.json().catch(() => []);
+  return resp({ ok: r.ok, metodos: Array.isArray(j) ? j.map((m) => m.id + ':' + m.status) : [] });
+}
+
+// ---------- InfinitePay (Pix taxa zero e cartão): liga quando o segredo INFINITEPAY_HANDLE existe ----------
+function ipHandle() { return (Deno.env.get('INFINITEPAY_HANDLE') || '').replace(/^\$/, '').trim(); }
+async function linkInfinite(v, p, nome, email, whats) {
+  const corpo = {
+    handle: ipHandle(),
+    items: [{ description: p.titulo, quantity: 1, price: Math.round(p.valor * 100) }],
+    order_nsu: v.ref,
+    redirect_url: SITE + '/ainodelite/pago.html?ref=' + v.ref,
+    webhook_url: FUNC + '/aviso_ip',
+    customer: { name: nome, ...(email ? { email } : {}), ...(whats ? { phone_number: '+55' + String(whats).replace(/^55/, '') } : {}) },
+  };
+  const r = await fetch('https://api.checkout.infinitepay.io/links', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({}));
+  const url = j.url || j.link || j.checkout_url || j.payment_url || '';
+  if (!r.ok || !url) { console.error('infinitepay link falhou', r.status, JSON.stringify(j).slice(0, 200)); return null; }
+  await sql`update public.lite_vendas set mp_preferencia=${'ip:' + (j.slug || j.invoice_slug || '')}, status='aguardando' where ref=${v.ref}`;
+  return url;
+}
+// O aviso da InfinitePay não tem assinatura: sempre conferimos no payment_check antes de liberar a chave
+async function avisoInfinite(req) {
+  const b = await req.json().catch(() => ({}));
+  const ref = b.order_nsu, tnsu = String(b.transaction_nsu || ''), slug = String(b.invoice_slug || b.slug || '');
+  if (!uuidOk(ref) || !ipHandle()) return resp({ ok: true });
+  const r = await fetch('https://api.checkout.infinitepay.io/payment_check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ handle: ipHandle(), order_nsu: ref, transaction_nsu: tnsu, slug }) });
+  const c = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error('infinitepay check falhou', r.status); return resp({ ok: false }, 500); }
+  if (!c.success || !c.paid) return resp({ ok: true });
+  const [v] = await sql`select cliente_nome, cliente_email from public.lite_vendas where ref=${ref}`;
+  const valor = (Number(c.paid_amount || c.amount) || 0) / 100;
+  const [res] = await sql`select public.lite_venda_aprovar(${ref}::uuid, ${'ip:' + tnsu}, ${v?.cliente_nome || ''}, ${v?.cliente_email || ''}, ${valor}) as r`;
+  if (!res.r?.ok) console.error('aprovar ip falhou', res.r?.erro || '');
+  return resp({ ok: true });
 }
 
 async function aviso(req) {
@@ -223,10 +266,12 @@ Deno.serve(async (req) => {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const rota = new URL(req.url).pathname.split('/').pop();
     if (rota === 'aviso') return await aviso(req);
+    if (rota === 'aviso_ip' && req.method === 'POST') return await avisoInfinite(req);
     if (rota === 'status' && req.method === 'GET') return await status(req);
     if (rota === 'criar' && req.method === 'POST') return await criar(req);
     if (rota === 'assinar' && req.method === 'POST') return await assinar(req);
     if (rota === 'renovar' && req.method === 'POST') return await renovar(req);
+    if (rota === 'metodos' && req.method === 'GET') return await metodos();
     if (rota === 'renovar_admin' && req.method === 'POST') return await renovarAdmin(req);
     return resp({ erro: 'Não encontrado' }, 404);
   } catch (e) {
