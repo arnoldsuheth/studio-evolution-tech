@@ -152,6 +152,7 @@ async function aviso(req) {
   const tk = token();
   if (!tk) return resp({ ok: true });
   const r = await fetch('https://api.mercadopago.com/v1/payments/' + id, { headers: { Authorization: 'Bearer ' + tk } });
+  if (r.status === 404) return resp({ ok: true, ignorado: 'nao existe' });
   if (!r.ok) { console.error('consulta pagamento falhou', r.status); return resp({ ok: false }, 500); }
   const pg = await r.json();
   const ref = pg.external_reference;
@@ -177,6 +178,7 @@ async function mensalidade(id) {
   const tk = token();
   if (!tk) return resp({ ok: true });
   const r = await fetch('https://api.mercadopago.com/authorized_payments/' + id, { headers: { Authorization: 'Bearer ' + tk } });
+  if (r.status === 404) return resp({ ok: true, ignorado: 'nao existe' });
   if (!r.ok) { console.error('consulta mensalidade falhou', r.status); return resp({ ok: false }, 500); }
   const ap = await r.json();
   const pag = ap.payment || {};
