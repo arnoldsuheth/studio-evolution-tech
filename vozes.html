@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste de vozes</title>
+<style>
+/* VOICE: direto, de oficina. IDEA: mesa de som com canais de voz. PICTURE: a lista de vozes é a própria peça.
+   COLOUR: branco, preto e laranja do AI Node. TYPE: Space Grotesk + Inter. LAYOUT: uma coluna calma. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;800&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141414);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#a5a5a5);--lj:#ff7a12;--card:light-dark(#fff,#1f1f1f);--ln:light-dark(#e6e2da,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+h1{font:700 clamp(30px,6vw,44px)/1.05 'Space Grotesk',sans-serif;margin:0 0 8px}p{margin:0 0 14px;color:var(--mute)}
+textarea{width:100%;min-height:96px;font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--ink)}
+.v{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--card);margin-top:10px}
+.v b{display:block}.v small{color:var(--mute)}.v .t{flex:1}
+.tag{font-size:12px;font-weight:800;color:var(--lj)}
+button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--lj);color:#1a1208;font:800 15px Inter,sans-serif;cursor:pointer}
+button.par{background:none;border:1px solid var(--ln);color:var(--ink)}
+.aviso{padding:12px 14px;border-radius:12px;border:1px solid var(--lj);margin:14px 0;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Qual voz fala com você?</h1>
+<p>Abra esta página no <b>Microsoft Edge</b> do seu PC. Ele traz de graça as vozes naturais da Microsoft. Toque em Ouvir em cada uma.</p>
+<textarea id="txt">Boa noite, Arnold. Bem-vindo de volta. Hoje você tem faculdade às sete e estudos no INSIGHT às oito e meia. Amanhã começa com academia às cinco e meia. Quer que eu abra o SUPER VISÃO?</textarea>
+<div class="aviso" id="msg" hidden></div>
+<div id="lista"><p>Procurando as vozes...</p></div>
+<script>
+{
+const lista=document.getElementById('lista'),msg=document.getElementById('msg');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let vozes=[];
+function monta(){vozes=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang));
+ vozes.sort((a,b)=>(/natural|online/i.test(b.name)-/natural|online/i.test(a.name))||a.lang.localeCompare(b.lang));
+ if(!vozes.length){lista.innerHTML='<p>Nenhuma voz em português apareceu. Confira se abriu no Microsoft Edge.</p>';return}
+ const temNatural=vozes.some(v=>/natural|online/i.test(v.name));
+ msg.hidden=temNatural;msg.textContent='Só apareceram as vozes comuns do Windows. Para ouvir as naturais (Francisca, Antonio, Thalita), abra esta página no Microsoft Edge.';
+ lista.innerHTML=vozes.map((v,i)=>`<div class="v"><div class="t"><b>${esc(v.name.replace(/^Microsoft /,'').replace(/ - .*$/,''))}</b><small>${esc(v.lang)}</small> ${/natural|online/i.test(v.name)?'<span class="tag">natural</span>':''}</div><button data-i="${i}">Ouvir</button></div>`).join('')+'<div class="v"><div class="t"><small>Parar a fala</small></div><button class="par" id="parar">Parar</button></div>';
+ lista.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById('txt').value);u.voice=vozes[+b.dataset.i];u.lang=u.voice.lang;speechSynthesis.speak(u)}catch(e){msg.hidden=false;msg.textContent='O navegador não deixou tocar a voz aqui.'}});
+ document.getElementById('parar').onclick=()=>speechSynthesis.cancel();
+}
+if('speechSynthesis' in window){monta();speechSynthesis.onvoiceschanged=monta;setTimeout(monta,1500)}else lista.innerHTML='<p>Este navegador não fala. Use o Microsoft Edge.</p>';
+}
+</script></main></body></html>
