@@ -1,0 +1,133 @@
+// lite-pagar: pagamento automático do AI Node Lite pelo Mercado Pago.
+// /criar  -> cria a venda e o link de pagamento (Pix ou cartão)
+// /aviso  -> o Mercado Pago avisa aqui quando alguém paga; conferimos na API e criamos a chave
+// /status -> a página "Pagamento aprovado" pergunta se a chave já saiu
+import postgres from 'npm:postgres@3.4.5';
+
+const sql = postgres(Deno.env.get('SUPABASE_DB_URL'), { prepare: false, max: 1, idle_timeout: 20, connect_timeout: 15 });
+const SITE = 'https://www.studioevolutiontech.com.br';
+const FUNC = 'https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar';
+const PLANOS = {
+  mensal: { valor: 19.90, dias: 30, titulo: 'AI Node Lite · 1 mês' },
+  anual: { valor: 199.00, dias: 365, titulo: 'AI Node Lite · 1 ano' },
+};
+const cors = {
+  'Access-Control-Allow-Origin': SITE,
+  'Access-Control-Allow-Headers': 'content-type',
+  'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+  'Content-Type': 'application/json',
+  'Cache-Control': 'no-store',
+  'Vary': 'Origin',
+};
+const resp = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: cors });
+const uuidOk = (s) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s || ''));
+const limpa = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
+const hash = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))).map((x) => x.toString(16).padStart(2, '0')).join('');
+
+function token() {
+  const t = Deno.env.get('MP_ACCESS_TOKEN') || '';
+  return t.length > 20 ? t : '';
+}
+
+async function criar(req) {
+  const b = await req.json().catch(() => ({}));
+  const plano = PLANOS[b.plano] ? b.plano : 'mensal';
+  const nome = limpa(b.nome, 80);
+  const whats = String(b.whats || '').replace(/\D/g, '').slice(0, 13);
+  const email = limpa(b.email, 120).toLowerCase();
+  const origem = limpa(b.origem, 40);
+  if (nome.length < 2) return resp({ ok: false, erro: 'Escreva o seu nome.' }, 400);
+  if (whats.length < 10) return resp({ ok: false, erro: 'Escreva o WhatsApp com DDD.' }, 400);
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return resp({ ok: false, erro: 'Confira o e-mail.' }, 400);
+
+  // trava de abuso: no máximo 6 pedidos de pagamento por IP a cada 15 minutos
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
+  const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
+  if (lim.estourou) return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429);
+
+  const tk = token();
+  if (!tk) return resp({ ok: false, erro: 'O pagamento automático ainda está sendo ligado. Fale com a gente no WhatsApp.' }, 503);
+  const teste = tk.startsWith('TEST-');
+  const p = PLANOS[plano];
+  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, teste)
+    values (${plano}, ${p.valor}, ${p.dias}, ${origem}, ${nome}, ${whats}, ${email || null}, ${teste}) returning ref`;
+
+  const pref = {
+    items: [{ id: 'ainodelite-' + plano, title: p.titulo, quantity: 1, unit_price: p.valor, currency_id: 'BRL' }],
+    payer: { name: nome, ...(email ? { email } : {}) },
+    external_reference: v.ref,
+    notification_url: FUNC + '/aviso',
+    back_urls: {
+      success: SITE + '/ainodelite/pago.html?ref=' + v.ref,
+      pending: SITE + '/ainodelite/pago.html?ref=' + v.ref,
+      failure: SITE + '/ainodelite/pago.html?ref=' + v.ref + '&f=1',
+    },
+    auto_return: 'approved',
+    statement_descriptor: 'AINODELITE',
+    payment_methods: { installments: 1 },
+  };
+  const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json', 'X-Idempotency-Key': v.ref },
+    body: JSON.stringify(pref),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.id) {
+    console.error('preferencia falhou', r.status, j?.message || '');
+    await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`;
+    return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502);
+  }
+  await sql`update public.lite_vendas set mp_preferencia=${j.id}, status='aguardando' where ref=${v.ref}`;
+  return resp({ ok: true, ref: v.ref, url: teste ? (j.sandbox_init_point || j.init_point) : j.init_point });
+}
+
+async function aviso(req) {
+  // o Mercado Pago manda o número do pagamento; nunca confiamos no aviso: buscamos o pagamento na API
+  const u = new URL(req.url);
+  let id = u.searchParams.get('data.id') || u.searchParams.get('id');
+  let tipo = u.searchParams.get('type') || u.searchParams.get('topic');
+  if (req.method === 'POST') {
+    const b = await req.json().catch(() => ({}));
+    id = id || b?.data?.id;
+    tipo = tipo || b?.type || b?.topic;
+  }
+  if (!id || (tipo && tipo !== 'payment')) return resp({ ok: true });
+  if (!/^\d{1,20}$/.test(String(id))) return resp({ ok: true });
+  const tk = token();
+  if (!tk) return resp({ ok: true });
+  const r = await fetch('https://api.mercadopago.com/v1/payments/' + id, { headers: { Authorization: 'Bearer ' + tk } });
+  if (!r.ok) { console.error('consulta pagamento falhou', r.status); return resp({ ok: false }, 500); }
+  const pg = await r.json();
+  const ref = pg.external_reference;
+  if (!uuidOk(ref)) return resp({ ok: true });
+  if (pg.status !== 'approved' || pg.currency_id !== 'BRL') {
+    await sql`update public.lite_vendas set mp_status=${String(pg.status || '').slice(0, 30)}, mp_pagamento=${String(pg.id)} where ref=${ref} and chave_id is null`;
+    return resp({ ok: true });
+  }
+  const nome = [pg.payer?.first_name, pg.payer?.last_name].filter(Boolean).join(' ');
+  const [res] = await sql`select public.lite_venda_aprovar(${ref}::uuid, ${String(pg.id)}, ${nome}, ${pg.payer?.email || ''}, ${Number(pg.transaction_amount) || 0}) as r`;
+  if (!res.r?.ok) console.error('aprovar falhou', res.r?.erro || '');
+  return resp({ ok: true });
+}
+
+async function status(req) {
+  const ref = new URL(req.url).searchParams.get('ref');
+  if (!uuidOk(ref)) return resp({ status: 'desconhecida' }, 400);
+  const [r] = await sql`select public.lite_venda_status(${ref}::uuid) as s`;
+  const s = r.s || {};
+  return resp({ status: s.status, plano: s.plano, codigo: s.codigo || null, vence_em: s.vence_em || null, nome: s.nome || '', whats: s.whats || '', email: s.email || '' });
+}
+
+Deno.serve(async (req) => {
+  try {
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const rota = new URL(req.url).pathname.split('/').pop();
+    if (rota === 'aviso') return await aviso(req);
+    if (rota === 'status' && req.method === 'GET') return await status(req);
+    if (rota === 'criar' && req.method === 'POST') return await criar(req);
+    return resp({ erro: 'Não encontrado' }, 404);
+  } catch (e) {
+    console.error('lite-pagar erro', e?.message || e);
+    return resp({ ok: false, erro: 'Não foi possível concluir. Tente de novo.' }, 500);
+  }
+});

@@ -1,0 +1,99 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#faf7f2">
+<link rel="icon" href="icone-32.png"><title>Pagamento · AI Node Lite</title>
+<style>
+:root{--lj:#ff6a00;--tx:#111214;--mute:#5d636b;--linha:#ece6dc;--fundo:#faf7f2;--vd:#11a85c;--vm:#d84040}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--fundo);color:var(--tx);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden;touch-action:manipulation}
+.w{max-width:520px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px 40px}
+.top{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}.top img{width:34px;height:34px;border-radius:9px}
+.mono{font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj);margin-top:26px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 10px;font-weight:900}
+p{color:#3b4047}p+p{margin-top:8px}
+.card{background:#fff;border:1.5px solid var(--tx);border-radius:16px;padding:16px;margin-top:18px;box-shadow:5px 5px 0 var(--tx)}
+.card small{display:block;font:800 11.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--mute)}
+.chave{font:900 26px ui-monospace,Consolas,monospace;letter-spacing:.06em;margin:6px 0 4px;word-break:break-all}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:16px;border-radius:14px;font-size:17px;font-weight:900;text-decoration:none;border:1.5px solid var(--tx);background:#fff;color:var(--tx);cursor:pointer}
+.bt.p{background:var(--lj);border-color:var(--lj);color:#fff;box-shadow:0 14px 30px -14px #ff6a00}
+.bt svg{width:20px;height:20px;flex:none}
+.passos{margin-top:18px}.passos li{list-style:none;display:flex;gap:12px;margin-top:12px}
+.passos b.n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--lj);color:#fff;font-weight:900}
+.roda{width:44px;height:44px;margin:26px auto 0;border:4px solid var(--linha);border-top-color:var(--lj);border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.ok{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--vd);color:#fff;margin-top:22px}.ok svg{width:30px;height:30px}
+.msg{min-height:20px;margin-top:8px;font-size:14.5px;color:var(--vd);font-weight:700;text-align:center}
+.ajuda{margin-top:26px;font-size:14.5px;color:var(--mute)}.ajuda a{color:var(--tx);font-weight:700}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="top"><img src="icone-192.png" alt="">AI Node Lite</div>
+
+<!-- esperando o Mercado Pago confirmar -->
+<section id="esp">
+ <div class="roda" aria-hidden="true"></div>
+ <div class="mono" style="text-align:center">CONFERINDO O PAGAMENTO</div>
+ <h1 style="text-align:center">Só um instante…</h1>
+ <p style="text-align:center" id="espT">Estamos esperando a confirmação do Mercado Pago. No Pix, costuma levar menos de 1 minuto. Não feche esta página.</p>
+</section>
+
+<!-- pagamento aprovado -->
+<section id="apr" hidden>
+ <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+ <div class="mono">PAGAMENTO APROVADO</div>
+ <h1 id="aprT">Tudo certo! Bem-vindo ao AI Node Lite.</h1>
+ <div class="card"><small>SUA CHAVE DE LICENÇA</small><div class="chave" id="chave">AINL-····-····</div><small id="vence"></small>
+  <button class="bt" id="copia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/></svg>Copiar a chave</button></div>
+ <ol class="passos">
+  <li><b class="n">1</b><p>Mande o link de instalação para o seu WhatsApp ou e-mail.</p></li>
+  <li><b class="n">2</b><p>Abra o link <b>no computador</b> (Windows) e siga os passos. Leva uns 5 minutos.</p></li>
+  <li><b class="n">3</b><p>Quando pedir, digite a sua chave. Pronto: o seu PC passa a obedecer o celular.</p></li>
+ </ol>
+ <a class="bt p" id="zap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Mandar para o meu WhatsApp</a>
+ <a class="bt" id="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>Mandar para o meu e-mail</a>
+ <a class="bt" id="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Já estou no computador: instalar agora</a>
+ <div class="msg" id="msg" role="status"></div>
+</section>
+
+<!-- não aprovado -->
+<section id="nao" hidden>
+ <div class="mono">PAGAMENTO NÃO CONCLUÍDO</div>
+ <h1>O pagamento não foi aprovado.</h1>
+ <p>Nenhum valor foi cobrado. Você pode tentar de novo, com Pix ou outro cartão.</p>
+ <a class="bt p" href="vendas-teste.html#preco">Tentar de novo</a>
+</section>
+
+<p class="ajuda">Precisa de ajuda? <a href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20pagamento%20do%20AI%20Node%20Lite." target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
+</div>
+<script>
+/* Esta página recebe ?ref=<número da venda> do Mercado Pago e pergunta ao sistema se a chave já foi criada. */
+const $=s=>document.querySelector(s);
+const F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar';
+const q=new URLSearchParams(location.search);
+let ref=q.get('ref')||'';try{ref=ref||localStorage.getItem('ainl_ref')||''}catch(_){}
+const INST='https://www.studioevolutiontech.com.br/ainodelite/instalar.html';
+let tent=0;
+function mostra(id){['esp','apr','nao'].forEach(s=>$('#'+s).hidden=s!==id)}
+function aprovado(d){
+ mostra('apr');const c=d.codigo,link=INST+'?chave='+encodeURIComponent(c);
+ const pn=(d.nome||'').split(' ')[0];if(pn)$('#aprT').textContent='Tudo certo, '+pn+'! Bem-vindo ao AI Node Lite.';
+ $('#chave').textContent=c;
+ if(d.vence_em)$('#vence').textContent='VALE ATÉ '+d.vence_em.split('-').reverse().join('/');
+ const txt='AI Node Lite\n\nSua chave: '+c+'\n\nAbra este link no computador (Windows) para instalar:\n'+link;
+ $('#zap').href='https://wa.me/'+(d.whats||'')+'?text='+encodeURIComponent(txt);
+ $('#mail').href='mailto:'+(d.email||'')+'?subject='+encodeURIComponent('Sua chave do AI Node Lite')+'&body='+encodeURIComponent(txt);
+ $('#inst').href=link;
+ $('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(c);$('#msg').textContent='Chave copiada.'}catch(_){$('#msg').textContent='Segure a chave para copiar.'}};
+ try{localStorage.removeItem('ainl_ref')}catch(_){}
+}
+async function confere(){
+ if(!/^[0-9a-f-]{36}$/i.test(ref)){mostra('nao');return}
+ try{const d=await fetch(F+'/status?ref='+ref).then(r=>r.json());
+  if(d.status==='aprovada'&&d.codigo){aprovado(d);return}
+  if(q.get('f')==='1'&&tent>3){mostra('nao');return}
+ }catch(_){}
+ tent++;
+ if(tent===40)$('#espT').textContent='Está demorando mais que o normal. Se você já pagou, fique tranquilo: a chave chega aqui. Se preferir, fale com a gente no WhatsApp.';
+ setTimeout(confere,tent<20?3000:8000);
+}
+confere();
+</script>
+</body></html>
