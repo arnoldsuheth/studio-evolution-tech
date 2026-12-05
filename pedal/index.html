@@ -61,12 +61,12 @@ function tela(){const s=seg();$('tempo').textContent=hms(s);$('dist').firstChild
 async function acesa(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(rodando&&document.visibilityState==='visible')acesa()});
 function gps(p){
- const c=p.coords;if(c.accuracy>40)return;
+ const c=p.coords;$('est').className='est on';$('est').textContent='GPS ok (precisão '+Math.round(c.accuracy)+' m)';if(c.accuracy>120)return;
  const pt={la:c.latitude,lo:c.longitude,t:p.timestamp};
  if(ult){const dk=hav(ult,pt),dh=(pt.t-ult.t)/3600000;const v=dh>0?dk/dh:0;
-  if(dk>0.003&&v<80){km+=dk;const va=c.speed!=null?c.speed*3.6:v;$('vel').firstChild.nodeValue=fmt(va);if(va>vmax)vmax=va}
-  else if(dk<=0.003)$('vel').firstChild.nodeValue='0'}
- ult=pt;$('est').textContent='GPS ok · pedalando';$('est').className='est on';tela()}
+  if(dk>Math.max(0.004,c.accuracy/2000)&&v<80){km+=dk;const va=c.speed!=null?c.speed*3.6:v;$('vel').firstChild.nodeValue=fmt(va);if(va>vmax)vmax=va}
+  else{if(c.speed!=null)$('vel').firstChild.nodeValue=fmt(c.speed*3.6);return tela()}}
+ ult=pt;tela()}
 function erro(e){$('est').textContent=e.code===1?'Sem permissão do GPS: só o tempo vai contar':'Procurando o GPS…';$('est').className='est'}
 function comecar(){
  rodando=true;ini=Date.now();ult=null;
