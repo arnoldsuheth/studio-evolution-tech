@@ -69,6 +69,29 @@ html{background-color:#0c0d0f!important}
 .pc.ab .seta{transform:rotate(225deg);margin-top:4px}.pc .corpo{display:none;padding:0 16px 14px;border-top:1px solid #ffffff0d}.pc.ab .corpo{display:block}
 .pc .sub{font-size:12px;color:var(--mute);margin-left:18px;margin-top:-8px;padding:0 16px 10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bts .exc{flex:0 0 auto;color:var(--vm);border-color:#ff5c5c44}
+
+/* ---------- painel novo ---------- */
+.abas{overflow-x:auto;scrollbar-width:none;background:none;border:0;padding:0;gap:8px}.abas::-webkit-scrollbar{display:none}
+.abas button{flex:none;padding:9px 16px;border:1px solid var(--linha);border-radius:99px;background:var(--card);color:#c9cdd3}.abas button.a{background:var(--lj);border-color:var(--lj);color:#1a1208}
+.mes{font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;margin:4px 2px 8px}
+.big{padding:14px 16px;margin-bottom:10px}.big small{font-size:13px;color:var(--mute)}.big .v{font:800 34px ui-monospace,Consolas,monospace;color:var(--lj);line-height:1.15;margin:2px 0}
+.big .cmp{font-size:13px;color:var(--vd)}.big .cmp.vm{color:var(--vm)}.big .meta{font-size:12px;color:var(--mute);margin-top:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}.g2 .card{padding:12px 14px}.g2 small{font-size:13px;color:var(--mute)}.g2 b{display:block;font-size:24px;line-height:1.2}.g2 i{font-style:normal;font-size:12px;color:var(--mute)}.g2 i.vd{color:var(--vd)}
+.alertas{display:grid;gap:8px}.al{display:flex;align-items:center;gap:12px;padding:12px 14px}.al .p{width:9px;height:9px;border-radius:50%;flex:none;background:var(--am)}.al .p.vm{background:var(--vm)}.al .p.vd{background:var(--vd)}
+.al .t{min-width:0;flex:1}.al .t b{display:block;font-weight:600}.al .t span{font-size:12px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al button{flex:none;padding:8px 12px;border-radius:10px;border:0;background:var(--lj);color:#1a1208;font-weight:800;font-size:13px;cursor:pointer}
+.busca{margin-bottom:10px;padding:12px 14px}
+.cl{padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.cl h3{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cl .s1,.cl .s2{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cl .s2{text-align:right}
+.tag{justify-self:end;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#2a2d33;color:var(--mute);white-space:nowrap}.tag.vd{background:#2ad07c22;color:var(--vd)}.tag.am{background:#ffc24a22;color:var(--am)}.tag.vm{background:#ff5c5c22;color:var(--vm)}
+.voltar{display:flex;align-items:center;gap:6px;border:0;background:none;font:800 20px system-ui;cursor:pointer;padding:4px 0;margin-bottom:8px}
+.ficha h2{font-size:24px}.ficha .desde{font-size:13px;color:var(--mute);margin-bottom:6px}
+.sec2{font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;margin:16px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linha)}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff0d;font-size:14px}.ln span{color:var(--mute)}.ln b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}.ln b.am{color:var(--am)}.ln b.vd{color:var(--vd)}.ln b.vm{color:var(--vm)}
+.acf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.acf button{padding:13px 8px;border-radius:12px;font-weight:800;cursor:pointer;border:1px solid var(--linha);background:#141518;font-size:14px}.acf button.lj{background:var(--lj);border-color:var(--lj);color:#1a1208}
+.pcbox{margin-top:8px}.pcbox .bts{margin-top:8px}
+.vd2{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.vd2 h3{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vd2 .s1{font-size:12px;color:var(--mute)}.vd2 .vl{font:800 15px ui-monospace,Consolas,monospace;text-align:right}
+@media(min-width:760px){.g2{grid-template-columns:repeat(4,minmax(0,1fr))}#aFicha{max-width:560px}}
 </style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel do Studio</div></div>
  <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
@@ -80,12 +103,32 @@ html{background-color:#0c0d0f!important}
   <input type="text" name="username" value="painel-ai-node-lite" autocomplete="username" hidden><div class="olho"><input type="password" id="s0" name="password" placeholder="Senha" autocomplete="current-password"><button type="button" id="bOlho" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><label class="lembra"><input type="checkbox" id="cLembra"> Lembrar neste aparelho</label><button class="btn" id="bEntrar">Entrar</button><div class="msg" id="mL"></div></section>
 
  <section id="painel" hidden>
-  <nav class="abas"><button data-aba="aClientes" class="a">Clientes</button><button data-aba="aChaves">Chaves</button><button data-aba="aPlano">Plano</button></nav>
+  <nav class="abas"><button data-aba="aInicio" class="a">Início</button><button data-aba="aClientes">Clientes</button><button data-aba="aVendas">Vendas</button><button data-aba="aChaves">Chaves</button><button data-aba="aPlano">Plano</button></nav>
 
-  <div id="aClientes" class="aba">
-   <div class="resumo"><div class="card"><b id="rT">0</b><span>instalados</span></div><div class="card"><b id="rL">0</b><span>ligados</span></div><div class="card"><b id="rP">0</b><span>bloqueados</span></div></div>
-   <div class="seg filtro" id="filtro"><button data-f="todos" class="a">Todos<b id="fT">0</b></button><button data-f="ligados">Ligados<b id="fL">0</b></button><button data-f="pausados">Bloqueados<b id="fP">0</b></button></div>
+  <div id="aInicio" class="aba">
+   <div class="mes" id="iMes"></div>
+   <div class="card big"><small>Entrou no mês (Mercado Pago)</small><div class="v" id="iValor">R$ 0,00</div><div class="cmp" id="iCmp"></div><div class="barra"><i id="iBarra"></i></div><div class="meta" id="iMeta"></div></div>
+   <div class="g2">
+    <div class="card"><small>Clientes ativos</small><b id="iAtivos">0</b><i class="vd" id="iNovos"></i></div>
+    <div class="card"><small>PCs ligados agora</small><b id="iLig">0</b><i id="iLigDe"></i></div>
+    <div class="card"><small>Cancelaram</small><b id="iCanc">0</b><i>este mês</i></div>
+    <div class="card"><small>Pedidos feitos</small><b id="iPed">0</b><i class="vd">no mês</i></div>
+   </div>
+   <h4>Precisa de você</h4><div class="alertas" id="iAlertas"></div>
+  </div>
+
+  <div id="aClientes" class="aba" hidden>
+   <input class="campo busca" id="cBusca" placeholder="Buscar cliente..." autocomplete="off">
+   <div class="seg filtro" id="filtro"><button data-f="todos" class="a">Todos<b id="fT">0</b></button><button data-f="ligados">Ligados<b id="fL">0</b></button><button data-f="vencendo">Vencendo<b id="fV">0</b></button><button data-f="pausados">Pausados<b id="fP">0</b></button></div>
    <div class="lista" id="lista"></div>
+  </div>
+
+  <div id="aFicha" class="aba" hidden></div>
+
+  <div id="aVendas" class="aba" hidden>
+   <div class="g2"><div class="card"><small>Este mês</small><b id="vMes">R$ 0</b><i id="vMesN"></i></div><div class="card"><small>Mês passado</small><b id="vAnt">R$ 0</b><i id="vAntN"></i></div><div class="card"><small>Assinaturas no cartão</small><b id="vAss">0</b><i>cobram sozinhas</i></div><div class="card"><small>Esperando pagar</small><b id="vEsp">0</b><i>últimos 7 dias</i></div></div>
+   <div class="seg filtro" id="vFiltro"><button data-vf="aprovada" class="a">Pagas</button><button data-vf="todas">Todas</button></div>
+   <div class="lista" id="vLista"></div>
   </div>
 
   <div id="aChaves" class="aba" hidden>
@@ -139,35 +182,116 @@ const dataBR=s=>s?s.split('-').reverse().join('/'):'';const gb=b=>(b/1073741824)
 function ola(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite'}
 function zap(fone,txt){let n=String(fone||'').replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;window.open((n?'https://wa.me/'+n:'https://wa.me/')+'?text='+encodeURIComponent(txt),'_blank')}
 /* Abas */
-$$('[data-aba]').forEach(b=>b.onclick=()=>{$$('.aba').forEach(a=>a.hidden=a.id!==b.dataset.aba);$$('[data-aba]').forEach(x=>x.classList.toggle('a',x===b));scrollTo(0,0)});
+let abaAtual='aInicio',fichaId=null;
+function abre(id){abaAtual=id;$$('.aba').forEach(a=>a.hidden=a.id!==id);$$('[data-aba]').forEach(x=>x.classList.toggle('a',x.dataset.aba===id||(id==='aFicha'&&x.dataset.aba==='aClientes')));scrollTo(0,0)}
+$$('[data-aba]').forEach(b=>b.onclick=()=>{fichaId=null;abre(b.dataset.aba)});
 async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
 const LIC={ok:'',sem:'sem chave',vencida:'chave vencida',pausada:'chave pausada'};
-/* Botão de voltar ao início: aparece quando a página desce */
 addEventListener('scroll',()=>{const t=document.getElementById('topo');if(t)t.hidden=scrollY<300},{passive:true});
 document.getElementById('topo')&&(document.getElementById('topo').onclick=()=>scrollTo({top:0,behavior:'smooth'}));
-let filtro='todos';const abertos=new Set();
-$$('#filtro button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('#filtro button').forEach(x=>x.classList.toggle('a',x===b));desenha()});
-function desenha(){const ag=new Date(dados.agora),pcs=dados.pcs;
- const on=p=>p.visto_em&&ag-new Date(p.visto_em)<75000,bloq=p=>!p.ativo||p.licenca!=='ok';
- $('#rT').textContent=pcs.length;$('#rL').textContent=pcs.filter(on).length;$('#rP').textContent=pcs.filter(bloq).length;
- $('#fT').textContent=pcs.length;$('#fL').textContent=pcs.filter(on).length;$('#fP').textContent=pcs.filter(bloq).length;
- const vis=pcs.filter(p=>filtro==='ligados'?on(p):filtro==='pausados'?bloq(p):true);
- $('#lista').innerHTML=vis.length?vis.map(p=>{const i=p.info||{};const st=!p.ativo?'pausado':p.licenca!=='ok'?LIC[p.licenca]:on(p)?'ligado':'desligado';return `<div class="card pc ${on(p)?'on':''} ${bloq(p)?'pausado':''} ${abertos.has(p.id)?'ab':''}" data-pc="${p.id}">
-  <div class="l1" data-abre="${p.id}"><span class="dot"></span><h3>${esc(p.nome)}</h3><span class="est">${st}</span><span class="seta"></span></div>
-  ${p.obs?`<div class="sub" data-abre="${p.id}">${esc(p.obs)}</div>`:''}
-  <div class="corpo">
-  <div class="cli"><input class="campo" value="${esc(p.obs)}" placeholder="De quem é este PC?" data-obs="${p.id}" maxlength="120"><button class="sec" data-salva="${p.id}">Salvar</button></div>
-  <div class="dados"><span>Visto: <b>${quando(p.visto_em)}</b></span><span>Instalado: <b>${quando(p.criado_em)}</b></span><span>Disco livre: <b>${i.total?gb(i.livre)+' de '+gb(i.total)+' GB':'aguardando'}</b></span><span>Versão: <b>${esc(i.versao||'aguardando')}</b></span><span>Chave: <b>${p.piloto?'piloto':esc(p.chave||'nenhuma')}</b></span><span>Pedidos: <b>${p.pedidos}</b></span></div>
-  <div class="bts">${p.ativo?`<button class="vm" data-ativo="0" data-id="${p.id}">Pausar</button>`:`<button class="vd" data-ativo="1" data-id="${p.id}">Reativar</button>`}<button class="exc" data-exc="${p.id}" data-nome="${esc(p.nome)}">Excluir</button></div></div></div>`}).join(''):`<div class="card vazio">${pcs.length?'Nenhum PC neste filtro.':'Nenhum PC instalado ainda.'}</div>`;
- $$('[data-abre]').forEach(b=>b.onclick=()=>{const id=b.dataset.abre,c=document.querySelector(`[data-pc="${id}"]`);c.classList.toggle('ab');c.classList.contains('ab')?abertos.add(id):abertos.delete(id)});
- $$('[data-salva]').forEach(b=>b.onclick=()=>mudaPc(b.dataset.salva,null,document.querySelector(`[data-obs="${b.dataset.salva}"]`).value.trim()));
- $$('[data-ativo]').forEach(b=>b.onclick=()=>{const at=b.dataset.ativo==='1';if(at||confirm('Pausar este PC? O cliente não vai conseguir usar os botões até você reativar.'))mudaPc(b.dataset.id,at,null)});
- $$('[data-exc]').forEach(b=>b.onclick=()=>excluiPc(b.dataset.exc,b.dataset.nome));
- desenhaChaves();desenhaPlano();
+const BOT={limpar:'Limpar o PC',downloads:'Arrumar Downloads',mesa:'Área de Trabalho',backup:'Backup no Drive',checkup:'Check-up',desfazer:'Desfazer',emdia:'Deixar o PC em dia',duplicados:'Arquivos duplicados',lento:'O que deixa o PC lento',lixeira:'Esvaziar a Lixeira',espaco:'Onde está meu espaço',grandes:'Arquivos grandes',pesado:'O que está pesando agora',internet:'Teste de internet',atualizacoes:'Atualizações do Windows',virus:'Verificar vírus',arrumar:'Arrumar uma pasta',zip:'Abrir arquivos .zip',fotos:'Fotos por ano e mês',antigos:'Guardar arquivos antigos',instaladores:'Instaladores esquecidos',inicio:'O que abre com o Windows',reiniciar:'Reiniciar o PC',celular:'Liberar espaço do celular',bloquear:'Bloquear a tela',copiardrive:'Copiar pasta para o Drive',drivegrandes:'Arquivos grandes do Drive',driveduplicados:'Repetidos no Drive',drive:'Espaço do Google Drive'};
+const real=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const diasEntre=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'))/864e5);
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+let filtro='todos',busca='',vFiltro='aprovada',CL=[];
+$$('#filtro button').forEach(b=>b.onclick=()=>{filtro=b.dataset.f;$$('#filtro button').forEach(x=>x.classList.toggle('a',x===b));desClientes()});
+$('#cBusca').oninput=e=>{busca=e.target.value.trim().toLowerCase();desClientes()};
+$$('#vFiltro button').forEach(b=>b.onclick=()=>{vFiltro=b.dataset.vf;$$('#vFiltro button').forEach(x=>x.classList.toggle('a',x===b));desVendas()});
+const online=p=>p.visto_em&&new Date(dados.agora)-new Date(p.visto_em)<75000;
+/* Junta chave + PCs + vendas de cada cliente */
+function montaClientes(){const pcs=dados.pcs||[],ks=dados.chaves||[],vs=dados.vendas||[],hoje=dados.hoje,ag=new Date(dados.agora);
+ const lista=ks.map(c=>({id:c.id,nome:c.cliente||'Sem nome',chave:c,pcs:pcs.filter(p=>p.chave_id===c.id),pagos:vs.filter(v=>v.chave_id===c.id&&v.status==='aprovada'),criado:c.criado_em}));
+ pcs.filter(p=>!p.chave_id).forEach(p=>lista.push({id:'pc-'+p.id,nome:p.obs||p.nome,chave:null,pcs:[p],pagos:[],criado:p.criado_em}));
+ lista.forEach(c=>{const k=c.chave,dias=k?diasEntre(k.vence_em,hoje):null;c.dias=dias;
+  c.parado=k?(!k.ativa||k.vence_em<hoje):c.pcs.some(p=>!p.ativo);c.on=c.pcs.some(online);c.vencendo=!c.parado&&dias!==null&&dias<=7;
+  const visto=c.pcs.map(p=>p.visto_em).filter(Boolean).sort().pop();c.sumido=visto?Math.floor((ag-new Date(visto))/864e5):null;
+  c.pedidos=c.pcs.reduce((s,p)=>s+(+p.pedidos||0),0);c.ultimos=c.pcs.flatMap(p=>p.ultimos||[]).sort((a,b)=>b.criado_em<a.criado_em?-1:1).slice(0,4);
+  c.whats=(c.pagos[0]||{}).cliente_whats||'';
+  if(c.parado)c.tag=[k&&!k.ativa?'pausada':k?'vencida':'pausado','vm'];
+  else if(c.vencendo)c.tag=['vence '+dataBR(k.vence_em).slice(0,5),'am'];
+  else if(c.on)c.tag=['ligado','vd'];
+  else if(c.criado&&new Date(c.criado).toDateString()===ag.toDateString())c.tag=['novo hoje','vd'];
+  else if(!c.pcs.length)c.tag=['instalando',''];
+  else if(c.sumido>=3)c.tag=['sumido '+c.sumido+' dias',''];
+  else c.tag=['desligado',''];
+ });
+ lista.sort((a,b)=>(b.parado-a.parado)||(b.vencendo-a.vencendo)||(b.on-a.on)||a.nome.localeCompare(b.nome));CL=lista}
+function desenha(){montaClientes();desInicio();desClientes();desVendas();desenhaChaves();desenhaPlano();if(abaAtual==='aFicha'&&fichaId)desFicha()}
+/* ---------- Início ---------- */
+function desInicio(){const hoje=dados.hoje,[a,m]=hoje.split('-').map(Number),vs=(dados.vendas||[]).filter(v=>v.status==='aprovada'&&v.aprovado_em);
+ const doMes=(ano,mes)=>vs.filter(v=>{const d=new Date(v.aprovado_em);return d.getFullYear()===ano&&d.getMonth()+1===mes});
+ const este=doMes(a,m),ant=m===1?doMes(a-1,12):doMes(a,m-1),tot=este.reduce((s,v)=>s+ +v.valor,0),totA=ant.reduce((s,v)=>s+ +v.valor,0),dif=tot-totA;
+ $('#iMes').textContent=MESES[m-1];$('#iValor').textContent=real(tot);
+ $('#iCmp').textContent=`${este.length} pagamento${este.length===1?'':'s'} · ${dif>=0?'+':'−'}${real(Math.abs(dif))} que ${MESES[(m+10)%12]}`;$('#iCmp').classList.toggle('vm',dif<0);
+ const ativos=CL.filter(c=>c.chave&&!c.parado),novos=CL.filter(c=>c.chave&&c.criado&&c.criado.slice(0,7)===hoje.slice(0,7)).length;
+ $('#iBarra').style.width=Math.min(100,ativos.length/50*100)+'%';$('#iMeta').textContent=`Meta: 50 clientes · ${ativos.length} hoje`;
+ $('#iAtivos').textContent=ativos.length;$('#iNovos').textContent=novos?`+${novos} este mês`:'';
+ const pcs=dados.pcs||[];$('#iLig').textContent=pcs.filter(online).length;$('#iLigDe').textContent='de '+pcs.length;
+ $('#iCanc').textContent=CL.filter(c=>c.chave&&c.parado&&c.chave.vence_em.slice(0,7)===hoje.slice(0,7)).length;
+ $('#iPed').textContent=pcs.reduce((s,p)=>s+(+p.pedidos_mes||0),0);
+ const al=[],nomes=l=>l.slice(0,4).map(c=>c.nome.split(' ')[0]).join(', ')+(l.length>4?'…':'');
+ const venc=CL.filter(c=>c.vencendo);if(venc.length)al.push({c:'',t:`${venc.length} chave${venc.length>1?'s vencem':' vence'} em até 7 dias`,s:nomes(venc)+' · o app já avisa o cliente sozinho',b:'Ver',f:'vencendo'});
+ const parados=CL.filter(c=>c.parado&&c.chave&&c.chave.vence_em>=diaMenos(hoje,15));if(parados.length)al.push({c:'vm',t:`${parados.length} chave${parados.length>1?'s pararam':' parou'} (vencida ou pausada)`,s:nomes(parados),b:'Ver',f:'pausados'});
+ const sum=CL.filter(c=>!c.parado&&c.sumido>=5);if(sum.length)al.push({c:'vm',t:`${sum.length} PC${sum.length>1?'s':''} sem aparecer há 5 dias ou mais`,s:sum.slice(0,3).map(c=>c.nome.split(' ')[0]+' · '+c.sumido+' dias').join(', '),b:'Chamar',id:sum[0].id});
+ const inst=CL.filter(c=>c.chave&&!c.pcs.length&&!c.parado&&c.criado&&new Date(dados.agora)-new Date(c.criado)>864e5);if(inst.length)al.push({c:'',t:`${inst.length} cliente${inst.length>1?'s pagaram e não instalaram':' pagou e não instalou'}`,s:nomes(inst),b:'Ajudar',id:inst[0].id});
+ const rec=vs.filter(v=>new Date(dados.agora)-new Date(v.aprovado_em)<2*864e5).slice(0,3);rec.forEach(v=>al.push({c:'vd',t:`${v.renovacao?'Renovou':v.assinatura?'Assinatura':'Venda nova'}: ${(v.cliente_nome||'cliente').split(' ')[0]} · ${real(v.valor)}`,s:quando(v.aprovado_em)+' · chave '+(v.renovacao?'renovada':'criada')+' sozinha'}));
+ $('#iAlertas').innerHTML=al.length?al.map((x,i)=>`<div class="card al"><span class="p ${x.c}"></span><div class="t"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.b?`<button data-al="${i}">${x.b}</button>`:''}</div>`).join(''):'<div class="card vazio">Tudo em dia. Nada precisa de você agora.</div>';
+ $$('[data-al]').forEach(b=>b.onclick=()=>{const x=al[+b.dataset.al];if(x.id){fichaId=x.id;abre('aFicha');desFicha()}else{filtro=x.f;$$('#filtro button').forEach(y=>y.classList.toggle('a',y.dataset.f===x.f));desClientes();abre('aClientes')}});
+}
+const diaMenos=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};
+/* ---------- Clientes ---------- */
+function desClientes(){$('#fT').textContent=CL.length;$('#fL').textContent=CL.filter(c=>c.on).length;$('#fV').textContent=CL.filter(c=>c.vencendo).length;$('#fP').textContent=CL.filter(c=>c.parado).length;
+ const vis=CL.filter(c=>(filtro==='ligados'?c.on:filtro==='vencendo'?c.vencendo:filtro==='pausados'?c.parado:true)&&(!busca||(c.nome+' '+(c.chave?.codigo||'')+' '+c.pcs.map(p=>p.nome+' '+(p.obs||'')).join(' ')).toLowerCase().includes(busca)));
+ $('#lista').innerHTML=vis.length?vis.map(c=>{const pl=c.chave?(c.chave.plano||''):'sem chave',pc=c.pcs.length?c.pcs.length>1?c.pcs.length+' PCs':esc(c.pcs[0].nome):'ainda instalando',u=c.ultimos[0];
+  return `<div class="card cl" data-cl="${c.id}"><h3>${esc(c.nome)}</h3><span class="tag ${c.tag[1]}">${esc(c.tag[0])}</span><div class="s1">${esc(pl)} · ${pc}</div><div class="s2">${c.on&&u?'último: '+esc((BOT[u.botao]||u.botao).split(' ')[0])+', '+quando(u.criado_em).split(' ')[0]:c.pedidos+' pedido'+(c.pedidos===1?'':'s')}</div></div>`}).join(''):`<div class="card vazio">${CL.length?'Ninguém neste filtro.':'Nenhum cliente ainda.'}</div>`;
+ $$('[data-cl]').forEach(b=>b.onclick=()=>{fichaId=b.dataset.cl;abre('aFicha');desFicha()});
+}
+/* ---------- Ficha do cliente ---------- */
+function desFicha(){const c=CL.find(x=>x.id===fichaId);if(!c){fichaId=null;abre('aClientes');return}const k=c.chave,hoje=dados.hoje,pago=c.pagos.reduce((s,v)=>s+ +v.valor,0);
+ const vence=k?(k.vence_em<hoje?[`${dataBR(k.vence_em)} (vencida)`,'vm']:c.dias<=7?[`${dataBR(k.vence_em)} (em ${c.dias} dia${c.dias===1?'':'s'})`,'am']:[dataBR(k.vence_em),'']):['',''];
+ let h=`<button class="voltar" id="fVolta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Clientes</button>
+ <div class="ficha"><h2>${esc(c.nome)}</h2><div class="desde">Cliente desde ${c.criado?new Date(c.criado).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—'} · ${c.pagos.length?`pagou ${c.pagos.length} ${c.pagos.length===1?'vez':'vezes'} · ${real(pago)}`:'sem pagamento pelo site'}</div>`;
+ if(k)h+=`<div class="sec2">Chave e plano</div><div class="ln"><span>Chave</span><b class="cod">${esc(k.codigo)}</b></div><div class="ln"><span>Plano</span><b>${esc(k.plano)} · ${k.limite} PC${k.limite>1?'s':''}</b></div><div class="ln"><span>Vence</span><b class="${vence[1]}">${vence[0]}</b></div><div class="ln"><span>Situação</span><b class="${!k.ativa?'vm':''}">${!k.ativa?'pausada':k.vence_em<hoje?'vencida':'ativa'}</b></div>${c.whats?`<div class="ln"><span>WhatsApp</span><b>${esc(c.whats)}</b></div>`:''}`;
+ h+=`<div class="sec2">Computador${c.pcs.length>1?'es':''}</div>`;
+ h+=c.pcs.length?c.pcs.map(p=>{const i=p.info||{};return `<div class="pcbox"><div class="ln"><span>PC</span><b>${esc(p.nome)}${i.versao?' · versão '+esc(i.versao):''}</b></div><div class="ln"><span>Visto</span><b class="${online(p)?'vd':''}">${online(p)?'ligado agora':quando(p.visto_em)}</b></div><div class="ln"><span>Celulares</span><b>${p.celulares}</b></div><div class="ln"><span>Disco livre</span><b>${i.total?gb(i.livre)+' de '+gb(i.total)+' GB':'aguardando'}</b></div>${!p.ativo?'<div class="ln"><span>PC</span><b class="vm">pausado</b></div>':''}
+  <div class="cli"><input class="campo" value="${esc(p.obs)}" placeholder="Anotação (de quem é este PC?)" data-obs="${p.id}" maxlength="120"><button class="sec" data-salva="${p.id}">Salvar</button></div>
+  <div class="bts">${p.ativo?`<button class="vm" data-ativo="0" data-id="${p.id}">Pausar PC</button>`:`<button class="vd" data-ativo="1" data-id="${p.id}">Reativar PC</button>`}<button class="exc" data-exc="${p.id}" data-nome="${esc(p.nome)}">Excluir PC</button></div></div>`}).join(''):'<div class="ln"><span>PC</span><b>ainda não instalou</b></div>';
+ h+=`<div class="sec2">Últimos pedidos</div>`+(c.ultimos.length?c.ultimos.map(u=>`<div class="ln"><span>${esc(BOT[u.botao]||u.botao)}</span><b class="${u.status==='pronto'?'vd':u.status==='erro'?'vm':''}">${esc(u.status)} · ${quando(u.criado_em)}</b></div>`).join(''):'<div class="ln"><span>Nenhum pedido ainda</span><b></b></div>');
+ if(k)h+=`<div class="acf"><button class="lj" id="fZap">WhatsApp</button><button class="lj" id="fLink">Link para renovar</button><button id="fMais">+30 dias</button>${k.ativa?'<button class="vm" id="fPausa">Pausar chave</button>':'<button class="vd" id="fReat">Reativar chave</button>'}</div><div class="bts"><button class="exc" id="fExc" style="flex:1">Excluir chave</button></div>`;
+ h+='</div>';$('#aFicha').innerHTML=h;
+ $('#fVolta').onclick=()=>{fichaId=null;abre('aClientes')};
+ $$('#aFicha [data-salva]').forEach(b=>b.onclick=()=>mudaPc(b.dataset.salva,null,document.querySelector(`[data-obs="${b.dataset.salva}"]`).value.trim()));
+ $$('#aFicha [data-ativo]').forEach(b=>b.onclick=()=>{const at=b.dataset.ativo==='1';if(at||confirm('Pausar este PC? O cliente não vai conseguir usar os botões até você reativar.'))mudaPc(b.dataset.id,at,null)});
+ $$('#aFicha [data-exc]').forEach(b=>b.onclick=()=>excluiPc(b.dataset.exc,b.dataset.nome));
+ if(!k)return;
+ $('#fZap').onclick=()=>zap(c.whats,msgChave(c.nome,k));
+ $('#fLink').onclick=()=>linkRenovar(c);
+ $('#fMais').onclick=()=>{const base=k.vence_em<hoje?hoje:k.vence_em;if(confirm(`Somar 30 dias na chave de ${c.nome}?\nVai vencer em ${dataBR(soma(base,{d:30}))}.`))editaChave(k.id,soma(base,{d:30}),k.ativa?null:true)};
+ $('#fPausa')&&($('#fPausa').onclick=()=>{if(confirm('Pausar esta chave? Os PCs dela param de funcionar até você reativar.'))editaChave(k.id,null,false)});
+ $('#fReat')&&($('#fReat').onclick=()=>editaChave(k.id,null,true));
+ $('#fExc').onclick=()=>excluiChave(Object.assign({},k,{usados:c.pcs.length}));
+}
+/* Cria um link do Mercado Pago que soma 30 dias nesta chave quando o cliente pagar */
+async function linkRenovar(c){const b=$('#fLink');if(b.disabled)return;b.disabled=true;b.textContent='Criando...';
+ try{const r=await fetch('https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar/renovar_admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha,chave:c.chave.id,plano:'mensal'})}).then(x=>x.json());
+  if(!r.ok){aviso(r.erro||'Não criou o link.');return}
+  const txt=`${ola()}, ${c.nome.split(' ')[0]}! Para renovar o seu AI Node Lite por mais 30 dias (R$ 19,90), é só pagar por este link (Pix ou cartão):\n${r.url}\nAssim que pagar, a sua chave renova sozinha. Qualquer dúvida, é só me chamar.`;
+  zap(c.whats||r.whats,txt)}catch(e){aviso('Sem conexão.')}finally{b.disabled=false;b.textContent='Link para renovar'}}
+/* ---------- Vendas ---------- */
+function desVendas(){const vs=dados.vendas||[],pagas=vs.filter(v=>v.status==='aprovada'&&v.aprovado_em),hoje=dados.hoje,[a,m]=hoje.split('-').map(Number);
+ const doMes=(ano,mes)=>pagas.filter(v=>{const d=new Date(v.aprovado_em);return d.getFullYear()===ano&&d.getMonth()+1===mes});
+ const e=doMes(a,m),p=m===1?doMes(a-1,12):doMes(a,m-1),sm=l=>l.reduce((s,v)=>s+ +v.valor,0);
+ $('#vMes').textContent=real(sm(e));$('#vMesN').textContent=e.length+' pagamento'+(e.length===1?'':'s');$('#vAnt').textContent=real(sm(p));$('#vAntN').textContent=p.length+' pagamento'+(p.length===1?'':'s');
+ const ass=new Set(pagas.filter(v=>v.assinatura).map(v=>v.chave_id));$('#vAss').textContent=ass.size;
+ $('#vEsp').textContent=vs.filter(v=>v.status==='aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<7*864e5).length;
+ const ST={aprovada:['paga','vd'],aguardando:['esperando',''],criada:['abriu',''],erro:['erro','vm'],cancelada:['cancelada','vm'],devolvida:['devolvida','vm']};
+ const vis=vFiltro==='aprovada'?pagas:vs;
+ $('#vLista').innerHTML=vis.length?vis.slice(0,200).map(v=>{const st=ST[v.status]||[v.status||'?',''];return `<div class="card vd2" ${v.chave_id?`data-vc="${v.chave_id}"`:''} style="${v.chave_id?'cursor:pointer':''}"><h3>${esc(v.cliente_nome||'Sem nome')}</h3><div class="vl">${real(v.valor)}</div><div class="s1">${v.renovacao?'Renovação':v.assinatura?'Assinatura no cartão':'Compra'} · ${esc(v.plano)} · ${quando(v.aprovado_em||v.criado_em)}</div><span class="tag ${st[1]}">${esc(st[0])}</span></div>`}).join(''):`<div class="card vazio">${vFiltro==='aprovada'?'Nenhuma venda paga ainda. Quando alguém pagar, aparece aqui sozinho.':'Nenhuma tentativa de compra ainda.'}</div>`;
+ $$('[data-vc]').forEach(b=>b.onclick=()=>{if(CL.find(c=>c.id===b.dataset.vc)){fichaId=b.dataset.vc;abre('aFicha');desFicha()}});
 }
 /* Excluir PC: pede para digitar o nome, para nunca apagar por engano */
 async function excluiPc(id,nome){const t=prompt('Excluir "'+nome+'" do painel?\nApaga o PC, os celulares ligados e o histórico de pedidos. Não dá para desfazer.\n\nPara confirmar, digite o nome do PC:');if(t===null)return;if(t.trim().toLowerCase()!==nome.trim().toLowerCase()){aviso('Nome diferente. Nada foi apagado.');return}
- try{const r=await rpc('lite_admin_excluir_pc',{p_senha:senha,p_pc:id});aviso(r.ok?'PC excluído.':r.erro);abertos.delete(id);carrega()}catch(e){aviso('Sem conexão.')}}
+ try{const r=await rpc('lite_admin_excluir_pc',{p_senha:senha,p_pc:id});aviso(r.ok?'PC excluído.':r.erro);carrega()}catch(e){aviso('Sem conexão.')}}
 async function mudaPc(id,ativo,obs){try{const r=await rpc('lite_admin_pc',{p_senha:senha,p_pc:id,p_ativo:ativo,p_obs:obs});aviso(r.ok?'Salvo.':r.erro);carrega()}catch(e){aviso('Sem conexão.')}}
 /* ---------- Chaves ---------- */
 let kPlano={v:'Pessoal',l:1},kPer={m:1};
@@ -202,7 +326,7 @@ function desenhaChaves(){const ks=dados.chaves||[],hoje=dados.hoje;
 }
 /* Excluir chave: some do painel; PCs que usavam a chave param de funcionar */
 async function excluiChave(c){if(!confirm(`Excluir a chave ${c.codigo} (${c.cliente||'sem nome'})?${c.usados?`\n\n${c.usados} PC${c.usados>1?'s usam':' usa'} esta chave e vai parar de funcionar.`:''}\n\nNão dá para desfazer.`))return;
- try{const r=await rpc('lite_admin_chave_excluir',{p_senha:senha,p_id:c.id});aviso(r.ok?'Chave excluída.':(r.erro||'Não excluiu.'));kAbertas.delete(c.id);carrega()}catch(e){aviso('Sem conexão.')}}
+ try{const r=await rpc('lite_admin_chave_excluir',{p_senha:senha,p_id:c.id});aviso(r.ok?'Chave excluída.':(r.erro||'Não excluiu.'));kAbertas.delete(c.id);if(r.ok&&fichaId===c.id){fichaId=null;abre('aClientes')}carrega()}catch(e){aviso('Sem conexão.')}}
 async function editaChave(id,vence,ativa){try{const r=await rpc('lite_admin_chave_editar',{p_senha:senha,p_id:id,p_vence_em:vence,p_ativa:ativa,p_limite:null,p_cliente:null});aviso(r.ok?'Salvo.':(r.erro||'Não salvou.'));carrega()}catch(e){aviso('Sem conexão.')}}
 /* ---------- Plano ---------- */
 const ETAPAS=[

@@ -1,6 +1,7 @@
 // lite-pagar: pagamento automático do AI Node Lite pelo Mercado Pago.
 // /criar  -> cria a venda e o link de pagamento (Pix ou cartão)
 // /aviso  -> o Mercado Pago avisa aqui quando alguém paga; conferimos na API e criamos a chave
+// /renovar_admin -> o painel do dono cria um link para o cliente renovar
 // /status -> a página "Pagamento aprovado" pergunta se a chave já saiu
 import postgres from 'npm:postgres@3.4.5';
 
@@ -136,6 +137,27 @@ async function renovar(req) {
   return resp({ ok: true, ref: v.ref, url });
 }
 
+// Painel do dono: gera um link de pagamento que soma dias na chave do cliente
+async function renovarAdmin(req) {
+  const b = await req.json().catch(() => ({}));
+  const plano = PLANOS[b.plano] ? b.plano : 'mensal';
+  if (!uuidOk(b.chave) || typeof b.senha !== 'string' || !b.senha) return resp({ ok: false, erro: 'Dados incompletos.' }, 400);
+  let ok = false;
+  try { [{ ok }] = await sql`select public.lite_admin_ok(${b.senha}) as ok`; } catch (_) { return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429); }
+  if (!ok) return resp({ ok: false, erro: 'Senha errada.' }, 403);
+  const [k] = await sql`select id, cliente from public.lite_chaves where id=${b.chave}`;
+  if (!k) return resp({ ok: false, erro: 'Chave não encontrada.' }, 404);
+  const [ant] = await sql`select cliente_nome, cliente_whats, cliente_email from public.lite_vendas where (chave_id=${k.id} or renova_chave=${k.id}) and status='aprovada' order by criado_em desc limit 1`;
+  const tk = token();
+  if (!tk) return resp({ ok: false, erro: 'Pagamento ainda não ligado.' }, 503);
+  const p = PLANOS[plano];
+  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, renova_chave, teste)
+    values (${plano}, ${p.valor}, ${p.dias}, 'painel (link)', ${ant?.cliente_nome || k.cliente}, ${ant?.cliente_whats || null}, ${ant?.cliente_email || null}, ${k.id}, ${tk.startsWith('TEST-')}) returning ref, plano`;
+  const url = await preferencia(tk, v, p, ant?.cliente_nome || k.cliente || 'Cliente', ant?.cliente_email);
+  if (!url) return resp({ ok: false, erro: 'Não consegui criar o link. Tente de novo.' }, 502);
+  return resp({ ok: true, url, whats: ant?.cliente_whats || '' });
+}
+
 async function aviso(req) {
   // o Mercado Pago manda o número do pagamento; nunca confiamos no aviso: buscamos o pagamento na API
   const u = new URL(req.url);
@@ -205,6 +227,7 @@ Deno.serve(async (req) => {
     if (rota === 'criar' && req.method === 'POST') return await criar(req);
     if (rota === 'assinar' && req.method === 'POST') return await assinar(req);
     if (rota === 'renovar' && req.method === 'POST') return await renovar(req);
+    if (rota === 'renovar_admin' && req.method === 'POST') return await renovarAdmin(req);
     return resp({ erro: 'Não encontrado' }, 404);
   } catch (e) {
     console.error('lite-pagar erro', e?.message || e);
