@@ -1,0 +1,417 @@
+<!doctype html><html lang="pt-BR"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#141518">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-32.png">
+<title>AI Node Lite</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}html{background-color:#0c0d0f}
+:root{--bg:#141518;--card:#1d1f24;--linha:#2c2f36;--txt:#f2f2f2;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c;--vm:#ff5c5c}
+html,body{background:radial-gradient(ellipse at 50% -10%,#34373e,#141518 55%,#0c0d0f) fixed;color:var(--txt);font:15px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100%}
+body{padding:env(safe-area-inset-top) 0 calc(80px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.lg{font:900 26px system-ui;background:linear-gradient(180deg,#fff,#9aa0a8);-webkit-background-clip:text;background-clip:text;color:transparent}.lg em{font-style:normal;-webkit-text-fill-color:var(--lj);color:var(--lj)}
+.sl{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--lj);text-transform:uppercase;margin-top:4px}
+header{padding:18px 20px 10px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px}
+.pc{margin:6px 16px;padding:14px 16px}.pt{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#555}.on .dot{background:var(--vd);box-shadow:0 0 10px var(--vd)}
+.est{margin-left:auto;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mute)}.on .est{color:var(--vd)}
+.bar{height:6px;background:var(--linha);border-radius:9px;margin:12px 0 7px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ff8a2a,#ffc07a);transition:width .6s}
+.pm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:11px;color:var(--mute)}.pm span{white-space:nowrap}
+h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:18px 20px 10px;color:var(--mute)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.b{display:flex;gap:10px;align-items:center;padding:13px 12px;text-align:left;border-radius:14px}.b:active{transform:scale(.98)}
+.b b{display:block;font-size:13px}.b small{display:block;font-size:11px;color:#8a9099}
+.ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--lj);color:#1a1208}.ic svg{width:19px;height:19px}
+.off{opacity:.45}.b.fila .ic{animation:pulsa 1s infinite alternate}@keyframes pulsa{to{opacity:.4}}
+.ativa{margin:10px 16px 0;padding:14px;border-color:#ff8a2a66;font-size:13px}.ativa b{color:var(--lj);font-size:15px}.ativa small{display:block;color:#c9cdd3;margin-top:2px}.ativa-l{display:flex;gap:8px;margin-top:10px}.ativa-l input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--linha);background:#141518;color:var(--txt);font:700 15px ui-monospace,Consolas,monospace;letter-spacing:.06em;outline:none;text-transform:uppercase}.ativa-l input:focus{border-color:var(--lj)}.ativa-l button{padding:0 16px;border-radius:10px;background:var(--lj);color:#1a1208;font-weight:800}.ativa .msg{margin-top:8px;text-align:left}
+.renova{margin:10px 16px 0;padding:12px 14px;border-color:#ff8a2a88;font-size:13px}.renova b{color:var(--lj)}.renova small{display:block;color:#c9cdd3;margin-top:2px}.renova button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;font-weight:900;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;cursor:pointer}.renova button:disabled{opacity:.6}
+.pausa{margin:10px 16px 0;padding:12px 14px;border-color:#ff5c5c66;font-size:13px}.pausa b{color:var(--vm)}.pausa small{display:block;color:#c9cdd3;margin-top:2px}
+.ult{margin:14px 16px;padding:11px 14px;font-size:12px}.ult span{display:block;color:#8a9099;font-size:10px;text-transform:uppercase}
+.srch{display:block;width:calc(100% - 32px);margin:6px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--txt);font:inherit;outline:none}
+.cat{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.14em;color:var(--lj);margin:14px 20px 6px}
+.li{display:flex;width:calc(100% - 32px);margin:0 16px 6px;padding:11px 12px;border-radius:12px;align-items:center;gap:10px;font-size:14px;text-align:left}.li .ic{width:30px;height:30px;border-radius:9px}.li small{display:block;color:#8a9099;font-size:11px}.li small.fz,.li small.nf{font-size:11.5px;line-height:1.35;margin-top:2px}.li small.fz{color:#c9cdd3}.li small.fz i{font-style:normal;color:var(--vd);font-weight:700}.li small.nf i{font-style:normal;color:var(--vm);font-weight:700}
+.li .go{margin-left:auto;color:var(--lj);font-weight:800}
+.pd{margin:0 16px 8px;padding:12px 14px;font-size:14px}.pd small{display:block;color:#8a9099;font-size:11px;margin-top:2px}.pd p{margin-top:8px;font-size:12px;color:#c9cdd3;white-space:pre-line}
+.tag{float:right;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;margin-left:8px}.t-pronto{background:#2ad07c22;color:var(--vd)}.t-fazendo,.t-fila{background:#ff8a2a22;color:var(--lj)}.t-erro{background:#ff5c5c22;color:var(--vm)}.t-cancelado{background:#9aa0a822;color:var(--mute)}
+.canc{display:block;margin-top:10px;padding:9px 14px;border-radius:10px;border:1px solid #ff5c5c55;color:var(--vm);font-weight:700;font-size:13px}.canc:disabled{opacity:.6;color:var(--mute);border-color:var(--linha)}
+.vazio{margin:20px;color:var(--mute);font-size:13px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:#0f1012ee;border-top:1px solid var(--linha);z-index:5}
+nav button{font-weight:600;font-size:12px;color:#7d838c;padding:4px 10px}nav button.a{color:var(--lj)}
+.aba{display:none}.aba.a{display:block}
+/* ligar ao PC */
+#ligar{padding:0 22px}.cx{color:#c9cdd3;font-size:14px;margin:24px 0 16px;text-align:center}
+.cod{display:flex;gap:8px;justify-content:center}.cod input{width:44px;height:56px;border-radius:12px;background:var(--card);border:1px solid var(--linha);color:var(--lj);text-align:center;font:800 26px ui-monospace,Consolas,monospace;outline:none}.cod input:focus{border-color:var(--lj)}
+.btn{display:block;width:100%;margin-top:20px;padding:15px;border-radius:14px;text-align:center;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208}.btn:disabled{opacity:.5}
+.msg{min-height:20px;margin-top:12px;text-align:center;font-size:13px;color:var(--vm)}
+.leg{margin-top:4px;text-align:center;font-size:12px;color:var(--mute)}.leg a{color:var(--lj)}
+.passos{margin-top:26px;padding:14px 16px;font-size:13px;color:#c9cdd3}.passos li{margin:4px 0 4px 18px}
+/* aviso e confirmacao */
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-120px);transition:transform .25s;z-index:20;padding:10px 16px;border-radius:99px;background:var(--lj);color:#1a1208;font-weight:700;font-size:13px;max-width:90vw}
+#toast.v{transform:translate(-50%,0)}
+.cr{display:inline-block;margin-left:6px;font-weight:800;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#toast .cr{color:#1a1208}#toast:has(.cr){border-radius:16px;text-align:center;padding:12px 16px}.pausa .cr,.msg .cr,.pd .cr{color:var(--lj)}
+
+#fl{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:31}#fl.v{display:flex}
+#fl .card{width:100%;max-width:460px;margin:12px;padding:18px;max-height:86vh;display:flex;flex-direction:column}#fl h3{font-size:18px}#flC{overflow:auto;margin-top:8px}
+.fq{color:#c9cdd3;font-size:13.5px;margin:2px 0 10px}.fn{color:var(--vd);font-size:12.5px;margin-top:10px;line-height:1.4}
+.ftab{background:#111215;border-radius:12px;padding:8px 12px}.ftab div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #ffffff0d;font-size:13px}.ftab div:first-child{border:0}.ftab b{white-space:nowrap}
+.fit{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid #ffffff0d;font-size:13px;cursor:pointer;word-break:break-word}.fit:first-child{border:0}.fit small{display:block;color:#8a9099;font-size:11.5px}
+.fit input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:7px;border:2px solid #5a5f68}.fit input:checked{border-color:var(--lj);background:var(--lj) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231a1208' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.fsel{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:10px 2px 4px}.fsel button{color:var(--lj);font-weight:700}
+.fpas{display:block;width:100%;text-align:left;padding:12px;border-radius:12px;background:#111215;border:1px solid var(--linha);margin-bottom:6px;font-size:14px}.fpas.sub{padding-left:22px;font-size:13px;color:#c9cdd3}
+.fesp{display:flex;align-items:center;gap:12px;color:#c9cdd3;font-size:14px;padding:14px 2px}.fesp i{width:22px;height:22px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--lj);animation:gira 1s linear infinite;flex:none}@keyframes gira{to{transform:rotate(360deg)}}
+#conf{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:30}#conf.v{display:flex}
+#conf .card{width:100%;max-width:460px;margin:12px;padding:20px}#conf h3{font-size:18px}#conf p{color:#c9cdd3;font-size:14px;margin:8px 0 4px}
+.dois{display:flex;gap:10px;margin-top:16px}.dois button{flex:1;padding:13px;border-radius:12px;font-weight:800}.nao{background:var(--card);border:1px solid var(--linha)}.sim{background:var(--lj);color:#1a1208}
+/* celulares ligados */
+.cels{margin:0 16px}.cel{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #ffffff0d}.cel:first-child{border-top:0}
+.cel .ic{width:30px;height:30px;border-radius:9px;background:#2a2d33;color:var(--lj)}.cel .ic svg{width:17px;height:17px}.cel b{display:block;font-size:14px}.cel small{display:block;font-size:11px;color:#8a9099}
+.cel .eu{margin-left:auto;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:#2ad07c22;color:var(--vd);white-space:nowrap}.cel .rm{margin-left:auto;font-size:12px;font-weight:700;color:var(--vm);border:1px solid #ff5c5c44;border-radius:9px;padding:6px 10px;white-space:nowrap}
+.cel-v{padding:12px 14px;font-size:13px;color:var(--mute)}
+.cel-mais{display:block;width:100%;padding:12px 14px;border:0;border-top:1px solid #ffffff0d;background:none;color:var(--lj);font:700 14px inherit;text-align:left;cursor:pointer}
+.qrc{width:200px;height:200px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:10px}.qrc svg{width:100%;height:100%;display:block}.qrn{text-align:center;font:700 26px ui-monospace,Consolas,monospace;letter-spacing:.18em;margin-bottom:6px}
+.mais{margin:30px 16px;text-align:center}.mais button{color:var(--mute);font-size:12px;text-decoration:underline}
+/* Visual aprovado em 03/12 (A + C + botão principal) */
+.hero{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:12px 16px 4px;padding:18px;border-radius:22px;text-align:left;color:#111;background:linear-gradient(135deg,#ff9a3c,#ff6a00);box-shadow:0 18px 40px -14px #ff7a1aaa}.hero:active{transform:scale(.98)}
+.hero .hi{flex:none;width:56px;height:56px;border-radius:16px;background:#111;color:var(--lj);display:grid;place-items:center}.hero .hi svg{width:30px;height:30px}.hero b{display:block;font-size:18px}.hero small{display:block;font-size:12px;font-weight:700;color:#3a1a00}
+.hero.fila .hi{animation:pulsa 1s infinite alternate}
+.novid{display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:11px 14px;border-radius:14px;text-align:left;font-size:13px;background:#ff8a2a14;border:1px dashed #ff8a2a77;color:var(--txt)}.novid b{color:var(--lj)}
+#gInicio .b{flex-direction:column;align-items:flex-start;gap:0;min-height:124px;padding:16px 14px;border-radius:20px;background:linear-gradient(155deg,#25272d,#17181c);border:1px solid #33363d;box-shadow:0 14px 30px -18px #000,inset 0 1px 0 #ffffff10}
+#gInicio .b .ic{width:46px;height:46px;border-radius:14px;color:#111;background:linear-gradient(145deg,#ffb15c,#ff7a1a);box-shadow:0 8px 20px -6px #ff8a2a99;margin-bottom:12px}#gInicio .b .ic svg{width:23px;height:23px}#gInicio .b b{font-size:15px}#gInicio .b small{font-size:11.5px;color:#9aa0a8}
+.li{position:relative;overflow:hidden;padding:13px 12px 13px 16px;border-radius:16px;background:linear-gradient(90deg,#ff8a2a14,var(--card) 55%);border-color:#ff8a2a40}.li:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--lj);box-shadow:0 0 12px var(--lj)}
+.li .ic{width:42px;height:42px;border-radius:13px;color:var(--lj);background:#0f1013;border:1px solid #ff8a2a66;box-shadow:0 0 16px -4px #ff8a2a88}.li b{font-size:15px}
+.li small.fz i{color:var(--vd);font-weight:800}.li small.nf i{color:#ff6b6b;font-weight:800}
+.fgr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fpc{text-align:left;padding:13px 12px;border-radius:14px;background:#111215;border:1px solid var(--linha)}.fpc .ic{width:34px;height:34px;border-radius:10px;margin-bottom:8px;color:var(--lj);background:#ff8a2a1c;border:1px solid #ff8a2a55}.fpc .ic svg{width:18px;height:18px}.fpc b{display:block;font-size:14px}.fpc small{font-size:11px;color:#8a9099}
+.fvol{color:var(--lj);font-size:13px;font-weight:700;margin-bottom:6px}.fusar{display:block;width:100%;padding:13px;border-radius:12px;background:var(--lj);color:#111;font-weight:800;margin:8px 0 10px}.fbus{display:block;width:100%;padding:10px 12px;border-radius:10px;background:#111215;border:1px solid var(--linha);color:var(--txt);font:inherit;margin-bottom:8px;outline:none}
+.fpas .go{float:right;color:var(--lj)}
+.dia{font:700 11px system-ui;letter-spacing:.18em;color:var(--lj);margin:14px 20px 8px}
+.pd .pt2{display:flex;align-items:center;gap:10px}.pd .pt2 .ic{width:32px;height:32px;border-radius:10px;color:var(--lj);background:#0f1013;border:1px solid #ff8a2a55}.pd .pt2 .ic svg{width:17px;height:17px}.pd .pt2 .tag{margin-left:auto;float:none}
+.denovo{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid var(--linha);font-size:12.5px;font-weight:700;color:var(--txt)}
+.emp{margin:4px 0 0;padding:0;list-style:none}.emp li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #ffffff0d;font-size:13.5px}.emp li:first-child{border-top:0}.emp em{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:#ff8a2a22;color:var(--lj)}.emp small{display:block;color:#9aa0a8;font-size:11.5px}
+.fnao{font-size:12.5px;color:#9aa0a8;margin-top:10px;line-height:1.4}.fnao b{color:#ff6b6b}
+.atu{display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:14px;border-radius:16px;background:linear-gradient(90deg,#2ad07c1c,var(--card) 60%);border:1px solid #2ad07c66;text-align:left}.atu b{display:block;font-size:15px;color:var(--vd)}.atu small{display:block;font-size:12px;color:#c9cdd3;margin-top:3px;line-height:1.35}.atu small i{font-style:normal;font-weight:800;color:var(--vd)}.atu small.nf i{color:#ff6b6b}.atu span.bt{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--vd);color:#062;font-weight:800;font-size:13px}
+.camh{font:700 11px system-ui;letter-spacing:.16em;color:#9aa0a8;margin:16px 20px 8px}
+.cam{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 10px;padding:14px;border-radius:18px;text-align:left;background:linear-gradient(155deg,#25272d,#17181c);border:1px solid #33363d}.cam:active{transform:scale(.98)}
+.cam .ic{width:46px;height:46px;border-radius:14px;color:#111;background:linear-gradient(145deg,#ffb15c,#ff7a1a);box-shadow:0 8px 20px -6px #ff8a2a99}.cam .ic svg{width:23px;height:23px}
+.cam b{display:block;font-size:15px}.cam small{display:block;font-size:11.5px;color:#9aa0a8}.cam .pp{display:flex;gap:4px;margin-top:6px}.cam .pp i{width:16px;height:4px;border-radius:4px;background:#3a3d44}.cam .pp i.fe{background:var(--vd)}.cam .pp i.a{background:var(--lj)}.cam .go{margin-left:auto;color:var(--lj);font-size:22px}
+.trilha{display:flex;gap:6px;margin:4px 0 12px}.trilha i{flex:1;height:6px;border-radius:6px;background:#3a3d44}.trilha i.fe{background:var(--vd)}.trilha i.a{background:var(--lj);box-shadow:0 0 10px var(--lj)}
+.cps{font-size:11.5px;color:var(--lj);letter-spacing:.12em;font-weight:800}.cok{background:#2ad07c14;border:1px solid #2ad07c55;border-radius:12px;padding:10px 12px;font-size:12.5px;margin:0 0 12px;white-space:pre-line;max-height:140px;overflow:auto}.cok b{color:var(--vd)}
+.cpx{border-radius:14px;padding:12px;background:#111215;border:1px solid #ff8a2a55;margin-bottom:10px}.cpx b{font-size:15px}.cpx small{display:block;font-size:12px;color:#c9cdd3;margin-top:4px;line-height:1.35}.cpx small i{font-style:normal;font-weight:800;color:var(--vd)}.cpx small.nf i{color:#ff6b6b}
+.clst{font-size:12.5px;line-height:1.9;margin-top:6px}.clst .fe{color:var(--vd)}.clst .a{color:var(--lj);font-weight:800}.clst .nx{color:#6b7078}
+.desth{font:700 11px system-ui;letter-spacing:.16em;color:var(--lj);margin:16px 20px 8px}
+.dest{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.dc{position:relative;overflow:hidden;text-align:left;padding:16px 14px;min-height:138px;border-radius:20px;background:linear-gradient(160deg,#2b2218,#17181c 70%);border:1px solid #ff8a2a66;box-shadow:0 16px 34px -20px #ff7a1a,inset 0 1px 0 #ffffff12}
+.dc:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(#ff8a2a44,transparent 70%)}
+.dc .ic{width:48px;height:48px;border-radius:14px;color:#111;background:linear-gradient(145deg,#ffb15c,#ff7a1a);box-shadow:0 8px 22px -6px #ff8a2acc;margin-bottom:12px}.dc .ic svg{width:24px;height:24px}
+.dc b{display:block;font-size:15.5px;line-height:1.2}.dc small{display:block;font-size:11.5px;color:#c9a98a;margin-top:3px}.dc.fila .ic{animation:pulsa 1s infinite alternate}
+/* Barra de baixo: opção B (flutuante, a aba aberta fica laranja) */
+nav{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:space-between;padding:8px;border-radius:22px;background:#1b1d22ee;border:1px solid #33363d;box-shadow:0 14px 30px -10px #000;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:16px;color:#a3a9b2;font-size:13px;font-weight:800;transition:background .2s,color .2s}nav button svg{width:20px;height:20px;flex:none}nav button span{display:inline}
+nav button.a{background:linear-gradient(135deg,#ff9a3c,#ff6a00);color:#111;box-shadow:0 8px 18px -6px #ff7a1aaa}nav button.a span{display:inline}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+/* computador */
+@media(min-width:900px){
+ body{padding:0;display:grid;grid-template-columns:230px minmax(0,1fr) 340px;min-height:100vh}
+ #lado{display:block!important;border-right:1px solid var(--linha);padding:26px 18px}
+ #lado .sl{margin-bottom:28px}#lado button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px;color:var(--mute);font-weight:600;margin-bottom:4px}#lado button.a{background:var(--card);color:var(--lj)}
+ nav{display:none}main{padding:10px 12px}main header{display:none}
+ .g{grid-template-columns:repeat(3,1fr)}#aPedidos.aba{display:none!important}
+ #direita{display:block!important;border-left:1px solid var(--linha);padding:22px 4px;overflow:auto;max-height:100vh}
+ body.solo{display:block}body.solo main header{display:block}body.solo #lado,body.solo #direita{display:none!important}#ligar{max-width:440px;margin:40px auto}
+}
+#lado,#direita{display:none}
+html{background-color:#0c0d0f!important}
+</style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
+<aside id="lado"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div>
+<button data-ir="aInicio" class="a">Início</button><button data-ir="aBotoes">Botões</button></aside>
+<main>
+<section id="ligar" class="aba">
+ <header style="padding:18px 0 0"><div class="lg">AI Node <em>Lite</em></div><div class="sl">Ligar ao seu PC</div></header>
+ <div class="cx">No PC, abra <b>Ligar celular</b> (ícone na Área de Trabalho ou menu Iniciar &gt; AI Node Lite) e digite aqui o código de 6 números. Já tem outro celular ligado? Nele, toque em <b>+ Ligar outro celular</b>.</div>
+ <div class="cod" id="cod"></div>
+ <button class="btn" id="bLigar">Ligar</button><div class="msg" id="msgL"></div><p class="leg">Ao ligar, você concorda com os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="privacidade.html" target="_blank">Política de privacidade</a>.</p>
+ <ol class="card passos"><li>O PC precisa ter o AI Node Lite instalado.</li><li>O código vale 10 minutos.</li><li>Depois é só usar: o PC faz o que você pedir daqui.</li></ol>
+</section>
+<section id="aInicio" class="aba">
+ <header><div class="lg">AI Node <em>Lite</em></div><div class="sl">Pensa. Conecta. Executa.</div></header>
+ <div class="card pc" id="pcBox"><div class="pt"><span class="dot"></span><b id="pcNome">Meu PC</b><span class="est" id="pcEst">...</span></div>
+ <div class="bar"><i id="pcBar"></i></div><div class="pm"><span id="pcDisco">Disco: ...</span><span id="pcVisto"></span></div></div>
+ <div class="card renova" id="renova" hidden><b id="renT">Sua assinatura vence em breve</b><small id="renM">Renove para os botões continuarem funcionando.</small><button id="renB">Renovar agora · R$ 19,90</button></div>
+ <div class="card pausa" id="pausa" hidden><b id="pausaT">AI Node Lite pausado</b><small><span id="pausaM">Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.</span> <a class="cr" href="duvidas.html#pausado">Como resolver</a></small></div>
+ <div class="card ativa" id="ativa" hidden><b>Ative sua chave de licença</b><small>Ela chegou no seu WhatsApp quando você contratou. Exemplo: AINL-XXXX-XXXX</small>
+  <div class="ativa-l"><input id="chaveIn" placeholder="AINL-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button id="bAtivar">Ativar</button></div><div class="msg" id="msgA"></div></div>
+ <div id="atuBox"></div><div id="heroBox"></div><div id="novidBox"></div><div id="destBox"></div><div id="camBox"></div>
+ <h4>O que o seu PC faz agora?</h4><div class="g" id="gInicio"></div>
+ <div class="card ult" id="ult" hidden><span>Último pedido</span><b id="ultT"></b><div id="ultC"></div></div>
+ <h4>Celulares ligados a este PC</h4><div class="card cels" id="cels"><div class="cel-v">Carregando...</div></div>
+</section>
+<section id="aBotoes" class="aba">
+ <header><div class="lg">Botões</div><div class="sl">Tudo que o seu PC sabe fazer</div></header>
+ <input class="srch" id="busca" placeholder="Buscar um botão..." autocomplete="off"><div id="lista"></div>
+</section>
+<section id="aPedidos" class="aba"><header><div class="lg">Pedidos</div><div class="sl">O que o seu PC fez</div></header><div class="lp"></div></section>
+<div class="mais" id="mais" hidden><button id="bSair">Desligar este celular do PC</button></div>
+</main>
+<aside id="direita"><h4 style="margin-top:4px">Pedidos</h4><div class="lp"></div></aside>
+<nav id="nav"><button data-ir="aInicio" class="a" aria-label="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Início</span></button><button data-ir="aBotoes" aria-label="Botões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Botões</span></button><button data-ir="aPedidos" aria-label="Pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Pedidos</span></button></nav>
+<div id="toast"></div>
+<div id="fl"><div class="card"><h3 id="flT"></h3><div id="flC"></div><div class="dois" id="flB"></div></div></div>
+<div id="conf"><div class="card"><h3 id="cT"></h3><p id="cP"></p><div class="dois"><button class="nao" id="cN">Cancelar</button><button class="sim" id="cS">Pode fazer</button></div></div></div>
+<script>
+/* Endereço da caixa de recados (chave pública: sozinha não abre nada, tudo depende do segredo deste celular) */
+const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',GUARDA='ainodelite_cel_v1';
+const IC={celular:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/><path d="M10 9l2-2 2 2M12 7v6"/>',emdia:'<path d="M4 20h16"/><path d="M7 20l2-9h6l2 9"/><path d="M12 11V3"/>',arrumar:'<path d="M3 7h6l2 2h10v10H3z"/><path d="M8 14h8"/>',zip:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v2M12 7v2M12 11v2"/><rect x="10" y="14" width="4" height="4" rx="1"/>',fotos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',antigos:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',instaladores:'<path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v4h16v-4"/><path d="M3 3l18 18"/>',inicio:'<path d="M12 2v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/>',reiniciar:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',bloquear:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',copiardrive:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',drivegrandes:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M12 9v6M9 12h6"/>',driveduplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',espaco:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/>',grandes:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',pesado:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',internet:'<path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M2 9.5a15 15 0 0 1 20 0"/><circle cx="12" cy="20" r="1"/>',atualizacoes:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',virus:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',drive:'<path d="M8 4h8l6 10-4 6H6l-4-6z"/><path d="M8 4l6 10H2M16 4l-6 10"/>',limpar:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',downloads:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',mesa:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',backup:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',checkup:'<path d="M22 12h-4l-3 8L9 4l-3 8H2"/>',desfazer:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',duplicados:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',lento:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',lixeira:'<path d="M3 6h18M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
+/* Lista de botões: grupo, nome, descrição e o aviso antes de fazer (quando mexe em algo) */
+const BOT=[
+ {k:'limpar',g:'Arrumar',g5:'Liberar espaço',t:'Limpar o PC',d:'temporários e lixeira',d5:'limpeza segura do Windows',pv:1,c:'Os arquivos temporários com mais de 2 dias vão para a Lixeira. Dá para restaurar por lá.',f:'apaga o cache da internet do Windows e relatórios de erro: coisas que o Windows cria de novo sozinho. Mostra antes',n:'não mexe em documentos, fotos, programas, rede nem sistema da empresa',pv:1},
+ {k:'downloads',sai5:1,g:'Arrumar',g5:'Organizar',t:'Arrumar Downloads',d:'pastas por tipo',c:'Os arquivos soltos em Downloads vão para pastas (Fotos, PDFs, Vídeos...). Dá para desfazer.',f:'separa os arquivos soltos em pastas (Fotos, PDFs...)',n:'não apaga e não abre .zip. Dá para desfazer'},
+ {k:'mesa',sai5:1,g:'Arrumar',g5:'Organizar',t:'Área de Trabalho',d:'tudo no lugar',c:'Os arquivos soltos na Área de Trabalho vão para pastas por tipo. Os atalhos ficam. Dá para desfazer.',f:'separa os arquivos soltos da Área de Trabalho em pastas',n:'não mexe nos atalhos e não apaga nada. Dá para desfazer'},
+ {k:'backup',sai5:1,g:'Proteger',g5:'Proteger',t:'Backup no Drive',d:'em breve',off:1},
+ {k:'checkup',g:'Saúde do PC',g5:'Ver sem mexer',t:'Check-up',d:'saúde do PC',f:'mostra disco, memória e há quanto tempo o PC está ligado',n:'não muda nada'},
+ {k:'desfazer',g:'Arrumar',g5:'Organizar',t:'Desfazer',d:'volta como era',c:'A última arrumação volta exatamente como estava.',f:'volta a última arrumação exatamente como era',n:'não desfaz o Limpar nem a Lixeira'},
+ {k:'emdia',min:'0.5',g5:'Deixar o PC rápido',t:'Deixar o PC em dia',d:'1 toque · uns 5 minutos',f:'faz check-up, limpeza segura, confere as atualizações e verifica vírus',n:'não mexe em documentos, fotos ou pastas, não instala nada e não reinicia'},
+ {k:'duplicados',g:'Saúde do PC',g5:'Liberar espaço',t:'Arquivos duplicados',d:'só a lista, nada é apagado',d5:'você escolhe o que sai',pv:1,f:'acha arquivos iguais e já deixa marcadas só as cópias para irem para a Lixeira',n:'não mexe no original. Mostra antes e dá para recuperar da Lixeira'},
+ {k:'lento',g:'Saúde do PC',g5:'Ver sem mexer',t:'O que deixa o PC lento',d:'programas que abrem com o Windows',f:'lista os programas que abrem junto com o Windows',n:'não desliga nada sozinho'},
+ {k:'lixeira',g:'Arrumar',g5:'Liberar espaço',t:'Esvaziar a Lixeira',d:'libera espaço de vez',c:'Tudo que está na Lixeira será apagado de vez. Isso não tem volta.',f:'apaga de vez o que está na Lixeira',n:'não tem volta. O app pergunta antes'},
+ {k:'espaco',min:'0.5',g5:'Ver sem mexer',t:'Onde está meu espaço',d:'pastas que mais ocupam',f:'mostra as pastas que mais ocupam o disco',n:'não apaga nada'},
+ {k:'grandes',min:'0.5',g5:'Ver sem mexer',t:'Arquivos grandes',d:'os 20 maiores',f:'mostra os 20 maiores arquivos das suas pastas',n:'não apaga nada'},
+ {k:'pesado',min:'0.5',g5:'Ver sem mexer',t:'O que está pesando agora',d:'programas usando memória',f:'mostra os programas que mais usam memória agora',n:'não fecha nada'},
+ {k:'internet',min:'0.5',g5:'Ver sem mexer',t:'Teste de internet',d:'velocidade agora',f:'mede a velocidade da internet do PC',n:'não muda nenhuma configuração'},
+ {k:'atualizacoes',min:'0.5',g5:'Proteger',t:'Atualizações do Windows',d:'tem alguma pendente?',f:'confere se o Windows tem atualização pendente',n:'não instala nada'},
+ {k:'virus',min:'0.5',g5:'Proteger',t:'Verificar vírus',d:'verificação rápida',f:'faz a verificação rápida do antivírus do próprio Windows',n:'não apaga seus arquivos. Ameaça o Windows trata'},
+ {k:'arrumar',min:'0.5',g5:'Organizar',t:'Arrumar uma pasta',d:'você escolhe a pasta',p:1,f:'separa os arquivos soltos da pasta que você escolher em pastas por tipo',n:'não apaga nada. Mostra antes e dá para desfazer'},
+ {k:'zip',min:'0.5',g5:'Organizar',t:'Abrir arquivos .zip',d:'vira pasta',p:1,f:'abre cada .zip da pasta escolhida numa pasta com o mesmo nome',n:'não apaga o .zip original. Não abre .rar'},
+ {k:'fotos',min:'0.5',g5:'Organizar',t:'Fotos por ano e mês',d:'por data',p:1,f:'organiza fotos e vídeos da pasta escolhida em pastas por ano e mês',n:'não apaga nada. Dá para desfazer'},
+ {k:'antigos',min:'0.5',g5:'Organizar',t:'Guardar arquivos antigos',d:'mais de 1 ano',p:1,f:'move o que não muda há mais de 1 ano para a pasta "Arquivos antigos"',n:'não apaga nada. Dá para desfazer'},
+ {k:'instaladores',min:'0.5',g5:'Liberar espaço',t:'Instaladores esquecidos',d:'nos Downloads',pv:1,f:'acha instaladores velhos (.exe) nos Downloads e você marca o que sai',n:'não desinstala programas. Vai para a Lixeira'},
+ {k:'inicio',min:'0.5',g5:'Deixar o PC rápido',t:'O que abre com o Windows',d:'desligar ou religar',pv:1,f:'você escolhe o que para de abrir junto com o Windows',n:'não desinstala nada. Dá para religar'},
+ {k:'reiniciar',min:'0.5',g5:'Deixar o PC rápido',t:'Reiniciar o PC',d:'em 1 minuto',c:'O PC vai reiniciar em 1 minuto. Peça para salvar o que estiver aberto no PC.',f:'reinicia o PC daqui a 1 minuto, com aviso na tela',n:'não apaga nada. Salve o que estiver aberto'},
+ {k:'celular',min:'0.5',g5:'Celular',guia:1,t:'Liberar espaço do celular',d:'passo a passo',f:'mostra como salvar as fotos do celular no Google Fotos e liberar espaço',n:'não mexe no PC e não apaga nada sozinho'},
+ {k:'bloquear',min:'0.5',g5:'Proteger',t:'Bloquear a tela',d:'tranca o PC agora',f:'tranca a tela do PC na hora',n:'não desliga e não fecha nada'},
+ {k:'copiardrive',min:'0.5',g5:'Google Drive',t:'Copiar pasta para o Drive',d:'backup',p:1,pf:'local',f:'copia a pasta escolhida para o seu Google Drive',n:'não apaga nada do PC. Precisa do Google Drive no PC'},
+ {k:'drivegrandes',min:'0.5',g5:'Google Drive',t:'Arquivos grandes do Drive',d:'você escolhe o que sai',pv:1,f:'mostra os maiores arquivos do Drive e você marca o que pode sair',n:'só sai o que você marcar. Fica 30 dias na lixeira do Drive'},
+ {k:'driveduplicados',min:'0.5',g5:'Google Drive',t:'Repetidos no Drive',d:'cópias iguais',pv:1,f:'acha cópias repetidas no Drive e já deixa marcadas só as cópias',n:'o original fica. Só sai o que estiver marcado'},
+ {k:'drive',min:'0.5',g5:'Google Drive',t:'Espaço do Google Drive',d:'o que mais ocupa',link:'https://drive.google.com/drive/quota',f:'abre a página do Google com seus arquivos do maior para o menor',n:'não apaga nada. Lembre: a lixeira do Drive também ocupa espaço'},
+];
+const INICIO=['limpar','downloads','mesa','backup','checkup','desfazer'];
+const INICIO5=['arrumar','checkup','internet','desfazer'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let eu=null,est=null,timer=null;
+try{eu=JSON.parse(localStorage.getItem(GUARDA)||'null')}catch(e){}
+async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+function svg(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.checkup}</svg>`}
+/* "Como resolver": cada erro conhecido ganha um link para a dúvida certa */
+const AJUDA=[[/código errado|código.*vencido/i,'codigo-errado'],[/muitas tentativas agora/i,'codigo-venceu'],[/chave não encontrada|chave inválida/i,'chave-invalida'],[/número máximo de PCs/i,'outro-pc'],[/ative sua chave/i,'perdi-chave'],[/venceu|pausad/i,'pausado']];
+function ajudaDe(t){const a=AJUDA.find(x=>x[0].test(String(t||'')));return a?a[1]:''}
+function comResolver(t){const id=ajudaDe(t),e=String(t??'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));return id?e+' <a class="cr" href="duvidas.html#'+id+'">Como resolver</a>':e}
+function msgErro(sel,t){$(sel).innerHTML=comResolver(t)}
+function aviso(t){const e=$('#toast'),id=ajudaDe(t);e.innerHTML=comResolver(t);e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),id?7000:3200)}
+function tam(b){return b>=1e9?(b/1073741824).toFixed(0)+' GB':Math.round(b/1048576)+' MB'}
+function quando(iso){if(!iso)return'';const d=new Date(iso),h=new Date();const hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
+const NOME=Object.fromEntries(BOT.map(b=>[b.k,b.t]));NOME.atualizar='Atualizar o AI Node Lite';
+/* Troca de aba */
+function ir(id){$$('.aba').forEach(a=>a.classList.toggle('a',a.id===id));$$('[data-ir]').forEach(b=>b.classList.toggle('a',b.dataset.ir===id));scrollTo(0,0)}
+$$('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+/* Botões */
+/* Versão 0.5 do PC: mostra os botões novos e as descrições "Faz / Não faz". PC antigo continua igual. */
+
+
+/* As 4 principais (foco de venda): limpar, duplicados, Drive e fotos */
+const DEST=[{k:'limpar',t:'Limpar o PC',d:'libera espaço com segurança'},{k:'duplicados',t:'Remover duplicados',d:'você escolhe o que sai'},{k:'arrumar',raiz:'Google Drive',ic:'copiardrive',t:'Organizar o Drive',d:'pastas do Google Drive'},{k:'fotos',t:'Fotos por data',d:'separa por ano e mês'}];
+function desenhaDestaques(){const box=$('#destBox');if(!box)return;if(!v5()){box.innerHTML='';return}
+ box.innerHTML='<div class="desth">O QUE MAIS AJUDA O SEU PC</div><div class="dest">'+DEST.map((d,i)=>{const fila=est&&est.pedidos.some(p=>p.botao===d.k&&(p.status==='fila'||p.status==='fazendo'));
+  return `<button class="dc ${fila?'fila':''}" data-dest="${i}"><span class="ic">${svg(d.ic||d.k)}</span><b>${d.t}</b><small>${fila?'fazendo...':d.d}</small></button>`}).join('')+'</div>';
+ $$('[data-dest]').forEach(e=>e.onclick=()=>{const d=DEST[+e.dataset.dest];if(d.raiz){const b=BOT.find(x=>x.k===d.k);if(est&&!online())return aviso('O PC parece desligado. Ligue o PC para ver a prévia.');return escolherPasta(b,d.raiz)}pedir(d.k)})}
+/* Caminhos guiados: um passo leva ao outro. O cliente confirma cada passo (e as prévias continuam aparecendo) */
+const CAM=[{id:'pastas',t:'Organizar minhas pastas',d:'você confirma cada passo',ic:'arrumar',p:['arrumar','zip','fotos','antigos','mesa']},
+ {id:'espaco',t:'Liberar espaço',d:'nada some sem você ver',ic:'duplicados',p:['espaco','grandes','duplicados','instaladores','lixeira']},
+ {id:'drive',t:'Arrumar o Google Drive',d:'mostra antes de mexer',ic:'copiardrive',p:['drivegrandes','driveduplicados','copiardrive']}];
+let cam=null;try{cam=JSON.parse(localStorage.getItem('ainl_cam')||'null')}catch(e){}
+const camSalva=()=>{try{cam?localStorage.setItem('ainl_cam',JSON.stringify(cam)):localStorage.removeItem('ainl_cam')}catch(e){}};
+function desenhaCaminhos(){const box=$('#camBox');if(!box)return;if(!v5()){box.innerHTML='';return}
+ box.innerHTML='<div class="camh">CAMINHOS GUIADOS · UM PASSO LEVA AO OUTRO</div>'+CAM.map(c=>{const meu=cam&&cam.id===c.id;
+  const pp=c.p.map((_,i)=>`<i class="${meu&&i<cam.i?'fe':meu&&i===cam.i?'a':''}"></i>`).join('');
+  return `<button class="cam" data-cam="${c.id}"><span class="ic">${svg(c.ic)}</span><span><b>${c.t}</b><small>${meu?'Continuar: passo '+(cam.i+1)+' de '+c.p.length:c.p.length+' passos · '+c.d}</small><span class="pp">${pp}</span></span><span class="go">›</span></button>`}).join('');
+ $$('[data-cam]').forEach(b=>b.onclick=()=>abreCaminho(b.dataset.cam))}
+function abreCaminho(id){const c=CAM.find(x=>x.id===id);if(!cam||cam.id!==id){cam={id,i:0,res:'',esp:null};camSalva()}
+ if(cam.i>=c.p.length)return fimCaminho(c);
+ const k=c.p[cam.i],b=BOT.find(x=>x.k===k)||{t:k},tr=c.p.map((_,i)=>`<i class="${i<cam.i?'fe':i===cam.i?'a':''}"></i>`).join('');
+ const lst=c.p.map((q,i)=>`<div class="${i<cam.i?'fe':i===cam.i?'a':'nx'}">${i<cam.i?'✓':i===cam.i?'●':'○'} ${escH(NOME[q]||q)}</div>`).join('');
+ const esp=cam.esp?'<div class="cok"><b>Esperando o PC terminar este passo...</b> Se a prévia apareceu e você tocou em "Agora não", pode fazer de novo ou pular.</div>':'';
+ flAbre(c.t,`<div class="cps">PASSO ${cam.i+1} DE ${c.p.length}</div><div class="trilha">${tr}</div>${cam.res?`<div class="cok"><b>Passo ${cam.i} feito:</b> ${escH(cam.res)}</div>`:''}${esp}<div class="cpx"><b>Agora: ${escH(b.t)}</b>${b.f?`<small><i>Faz:</i> ${escH(b.f)}</small>`:''}${b.n?`<small class="nf"><i>Não faz:</i> ${escH(b.n)}</small>`:''}</div><div class="clst">${lst}</div><p class="fq" style="margin-top:8px"><button id="cSair" style="color:var(--mute);text-decoration:underline;font-size:12px">Parar este caminho</button></p>`,
+  '<button class="nao" id="cPula">Pular</button><button class="sim" id="cFaz">Fazer este passo</button>');
+ $('#cPula').onclick=()=>{cam.i++;cam.res='Pulado.';cam.esp=null;camSalva();desenhaCaminhos();abreCaminho(id)};
+ $('#cSair').onclick=()=>{cam=null;camSalva();flFecha();desenhaCaminhos()};
+ $('#cFaz').onclick=()=>{cam.esp={k,desde:Date.now()};camSalva();flFecha();pedir(k)}}
+function fimCaminho(c){flAbre(c.t,`<div class="trilha">${c.p.map(()=>'<i class="fe"></i>').join('')}</div><div class="cok"><b>Caminho concluído!</b> ${escH(cam.res||'')}</div><p class="fq">Tudo o que foi feito está em Pedidos. O que foi para a Lixeira ainda pode ser recuperado.</p>`,'<button class="sim" id="flN">Fechar</button>');cam=null;camSalva();desenhaCaminhos()}
+/* quando o PC termina o passo (resultado final, não a prévia), o caminho anda sozinho */
+function confereCaminho(){if(!cam||!cam.esp||!est)return;const p=est.pedidos.find(x=>x.botao===cam.esp.k&&new Date(x.criado_em).getTime()>=cam.esp.desde-60000&&!(x.resultado||'').startsWith('PREVIA ')&&['pronto','erro','cancelado'].includes(x.status));
+ if(!p||fluxo||$('#fl').classList.contains('v'))return;cam.res=(p.resultado||p.status).slice(0,400);cam.i++;cam.esp=null;camSalva();desenhaCaminhos();abreCaminho(cam.id)}
+/* Aviso de versão nova: compara a versão do PC com a publicada no canal dele */
+const cmpV=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)-(y[i]||0)}return 0};
+let ultimaVersao={},buscandoV={};
+async function versaoDoCanal(c){if(ultimaVersao[c]&&Date.now()-ultimaVersao[c].em<600000)return ultimaVersao[c].v;if(buscandoV[c])return null;buscandoV[c]=1;
+ try{const v=(await fetch(c+'versao.txt?t='+Date.now()).then(r=>r.ok?r.text():'')).trim();ultimaVersao[c]={v,em:Date.now()};return v}catch(e){return null}finally{buscandoV[c]=0}}
+async function confereVersao(){const i=((est&&est.pc&&est.pc.info)||{}),box=$('#atuBox');if(!box)return;const canal=i.canal||(i.versao&&cmpV(i.versao,'0.5.0')>=0?'pc5/':null);   // a 0.5.0 ainda não manda o canal
+ if(!i.versao||!canal){box.innerHTML='';return}
+ const nova=await versaoDoCanal(canal);if(!nova||!/^\d+\.\d+\.\d+$/.test(nova)||cmpV(nova,i.versao)<=0){box.innerHTML='';return}
+ const fazendo=est.pedidos.some(p=>p.botao==='atualizar'&&(p.status==='fila'||p.status==='fazendo'));
+ const temBotao=cmpV(i.versao,'0.5.1')>=0;
+ box.innerHTML=`<button class="atu" id="bAtu" ${fazendo?'disabled':''}><b>Versão nova disponível: ${escH(nova)}</b><small>Seu PC está na ${escH(i.versao)}.</small><small><i>Faz:</i> baixa a versão nova, confere a assinatura do Studio Evolution Tech e reinicia só o AI Node Lite</small><small class="nf"><i>Não faz:</i> não mexe nos seus arquivos e não precisa instalar de novo</small><span class="bt">${fazendo?'Atualizando...':(temBotao?'Atualizar agora':'Reinicie o PC para atualizar')}</span></button>`;
+ if(temBotao&&!fazendo)$('#bAtu').onclick=()=>enviar('atualizar')}
+function v5(){const v=((est&&est.pc&&est.pc.info)||{}).versao||'0';const[a,b]=v.split('.').map(Number);return a>0||b>=5}
+function botoesVisiveis(){return BOT.filter(b=>v5()?!b.sai5:!b.min)}
+function botao(b,cls){const fila=est&&est.pedidos.some(p=>p.botao===b.k&&(p.status==='fila'||p.status==='fazendo'));
+ const desc=fila?'<small>fazendo...</small>':(cls==='li'&&v5()&&b.f)?`<small class="fz"><i>Faz:</i> ${b.f}</small><small class="nf"><i>Não faz:</i> ${b.n}</small>`:`<small>${(v5()&&b.d5)||b.d}</small>`;
+ return `<button class="card ${cls} ${b.off?'off':''} ${fila?'fila':''}" data-k="${b.k}"><span class="ic">${svg(b.k)}</span><span><b>${b.t}</b>${desc}</span>${cls==='li'?'<span class="go">›</span>':''}</button>`}
+function desenhaBotoes(){
+ $('#gInicio').innerHTML=(v5()?INICIO5:INICIO).map(k=>botao(BOT.find(b=>b.k===k),'b')).join('');
+ const fEm=est&&est.pedidos.some(p=>p.botao==='emdia'&&(p.status==='fila'||p.status==='fazendo'));
+ $('#heroBox').innerHTML=v5()?`<button class="hero ${fEm?'fila':''}" data-k="emdia"><span class="hi">${svg('emdia')}</span><span><b>Deixar o PC em dia</b><small>${fEm?'fazendo...':'1 toque · uns 5 minutos'}</small></span></button>`:'';
+ let viu=false;try{viu=localStorage.getItem('ainl_novid_05')==='1'}catch(e){}
+ const nNovos=BOT.filter(b=>b.min==='0.5').length;
+ $('#novidBox').innerHTML=v5()&&!viu?`<button class="novid" id="novid"><b>Novo no seu PC:</b> ${nNovos} botões novos. Arrumar qualquer pasta, tirar duplicados, Google Drive e mais. <b>Ver os botões novos ›</b></button>`:'';
+ if($('#novid'))$('#novid').onclick=()=>{try{localStorage.setItem('ainl_novid_05','1')}catch(e){};ir('aBotoes');desenhaBotoes()};
+ const q=$('#busca').value.trim().toLowerCase(),grupos={};
+ const G=v5()?'g5':'g';botoesVisiveis().filter(b=>!q||(b.t+' '+b.d+' '+(b.f||'')).toLowerCase().includes(q)).forEach(b=>(grupos[b[G]]=grupos[b[G]]||[]).push(b));
+ $('#lista').innerHTML=Object.keys(grupos).map(g=>`<div class="cat">${g}</div>`+grupos[g].map(b=>botao(b,'li')).join('')).join('')||'<div class="vazio">Nenhum botão com esse nome.</div>';
+ $$('[data-k]').forEach(e=>e.onclick=()=>pedir(e.dataset.k));
+}
+$('#busca').oninput=desenhaBotoes;
+/* Pedir: confirma antes quando o botão mexe em algo */
+let pendente=null;
+
+const GUIA_CEL={
+ Android:['Abra o app <b>Google Fotos</b> (já vem no Android).','Toque na <b>sua foto</b>, no canto de cima.','Toque em <b>Ativar backup</b> e deixe ligado.','Espere terminar, de preferência no <b>Wi-Fi</b>. Fique de olho no aviso "Backup concluído".','Toque de novo na sua foto e em <b>Liberar espaço</b>. Ele tira do celular só o que já está salvo na nuvem.'],
+ iPhone:['Baixe o <b>Google Fotos</b> na App Store e entre com a sua conta Google.','Quando ele pedir, permita o acesso a <b>Todas as fotos</b>.','Toque na <b>sua foto</b>, no canto de cima, e ligue o <b>Backup</b>.','Espere terminar, de preferência no <b>Wi-Fi</b>. Fique de olho no aviso "Backup concluído".','Toque na sua foto e em <b>Liberar espaço</b>. No iPhone, as fotos ficam 30 dias em "Apagados" antes de sumir de vez.']};
+function guiaCelular(qual){const so=qual||(/iPhone|iPad/.test(navigator.userAgent)?'iPhone':'Android');const outro=so==='iPhone'?'Android':'iPhone';
+ flAbre('Liberar espaço do celular',`<p class="fq">Passo a passo para o <b>${so}</b>. Suas fotos ficam guardadas no Google, e o celular ganha espaço.</p><ol class="emp">${GUIA_CEL[so].map((t,i)=>`<li><em>${i+1}</em><div>${t}</div></li>`).join('')}</ol><p class="fnao"><b>Bom saber:</b> o Google dá 15 GB grátis, divididos com o Gmail e o Drive. Se as fotos passarem disso, ele oferece mais espaço pago.</p><p class="fq"><a href="#" id="gOutro" style="color:#ff8a2a;font-weight:800">Ver o passo a passo para ${outro}</a></p>`,'<button class="sim" id="flS">Entendi</button>');
+ $('#flS').onclick=flFecha;$('#gOutro').onclick=e=>{e.preventDefault();guiaCelular(outro)}}
+function pedir(k){const b=BOT.find(x=>x.k===k);if(b.off)return aviso('Este botão chega na próxima versão.');
+ if(b.guia)return guiaCelular();
+ if(k==='emdia'){if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
+  flAbre('Deixar o PC em dia','<ol class="emp"><li><em>1</em><div>Check-up<small>disco, memória e há quanto tempo está ligado</small></div></li><li><em>2</em><div>Limpeza segura<small>cache e restos que o Windows cria de novo sozinho</small></div></li><li><em>3</em><div>Atualizações do Windows<small>só confere se tem alguma pendente</small></div></li><li><em>4</em><div>Verificação rápida de vírus<small>antivírus do próprio Windows</small></div></li></ol><p class="fnao"><b>Não faz:</b> não mexe em documentos, fotos ou pastas, não instala nada e não reinicia. No fim mostra um resumo em Pedidos.</p>','<button class="nao" id="flN">Cancelar</button><button class="sim" id="flS">Pode fazer</button>');
+  $('#flS').onclick=()=>{flFecha();enviar('emdia')};return}
+ if(b.link){window.open(b.link,'_blank');return}
+ if(v5()&&(b.p||b.pv)){if(est&&!online())return aviso('O PC parece desligado. Ligue o PC para ver a prévia.');return b.p?escolherPasta(b):pedirPrevia(b,{})}
+ if(est&&!online())aviso('O PC parece desligado. O pedido fica guardado e ele faz quando ligar.');
+ if(b.c){pendente=k;$('#cT').textContent=b.t+'?';$('#cP').textContent=b.c;$('#cS').textContent=k==='lixeira'?'Apagar de vez':'Pode fazer';$('#conf').classList.add('v')}else enviar(k)}
+$('#cN').onclick=()=>{$('#conf').classList.remove('v');pendente=null};
+$('#cS').onclick=()=>{$('#conf').classList.remove('v');if(typeof pendente==='function')pendente();else if(pendente)enviar(pendente);pendente=null};
+/* Fluxo da 0.5: escolher a pasta -> o PC mostra a prévia -> "Pode fazer" (nada acontece sem a confirmação) */
+let fluxo=null;
+function flAbre(t,html,bts){$('#flT').textContent=t;$('#flC').innerHTML=html;$('#flB').innerHTML=bts;$('#fl').classList.add('v');const n=$('#flN');if(n)n.onclick=flFecha}
+function flFecha(){$('#fl').classList.remove('v');fluxo=null}
+const escH=t=>String(t==null?'':t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+/* Escolher a pasta em 2 passos: primeiro as principais, depois "Usar esta pasta" ou entrar numa de dentro */
+const ICP='<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
+function escolherPasta(b,raizIni){const ps=((est.pc.info||{}).pastas||[]).filter(x=>b.pf==='local'?x.g!=='drive':true);
+ if(!ps.length)return aviso('O PC ainda não mandou a lista de pastas. Tente de novo em 1 minuto.');
+ const NOMES={Desktop:'Área de Trabalho',Documents:'Documentos',Pictures:'Imagens',Videos:'Vídeos',Music:'Músicas',Downloads:'Downloads'};
+ const raizes=ps.filter(x=>!x.n.includes(' › ')).map(r=>({r,nome:NOMES[r.n]||r.n,filhas:ps.filter(x=>x.n.startsWith(r.n+' › '))}));
+ const ic=`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP}</svg></span>`;
+ const usar=(x,nome)=>pedirPrevia(b,{pasta:x.c,nome});
+ function abre(k){const R=raizes[k];
+  flAbre(b.t,`<button class="fvol" id="fVol">‹ Voltar</button><p class="fq">Usar <b>${escH(R.nome)}</b> inteira ou escolher uma pasta de dentro.</p><button class="fusar" id="fUsar">Usar ${escH(R.nome)}</button>${R.filhas.length>6?'<input class="fbus" id="fBus" placeholder="Buscar pasta..." autocomplete="off">':''}<div id="fLis"></div>`,'<button class="nao" id="flN">Cancelar</button>');
+  const lis=q=>{$('#fLis').innerHTML=R.filhas.map((x,i)=>({x,i,n:x.n.split(' › ').pop()})).filter(o=>!q||o.n.toLowerCase().includes(q)).map(o=>`<button class="fpas" data-fp="${o.i}">${escH(o.n)}<span class="go">usar</span></button>`).join('')||(R.filhas.length?'<p class="fq">Nenhuma pasta com esse nome.</p>':'<p class="fq">Não tem pastas dentro dela.</p>');
+   $$('[data-fp]').forEach(e=>e.onclick=()=>{const x=R.filhas[+e.dataset.fp];usar(x,R.nome+' › '+x.n.split(' › ').pop())})};
+  lis('');if($('#fBus'))$('#fBus').oninput=e=>lis(e.target.value.trim().toLowerCase());
+  $('#fVol').onclick=inicio;$('#fUsar').onclick=()=>usar(R.r,R.nome)}
+ function inicio(){flAbre(b.t,'<p class="fq">Qual pasta? Toque para abrir. Só aparecem as suas pastas (nada do Windows, de programas ou da rede).</p><div class="fgr">'+raizes.map((R,k)=>`<button class="fpc" data-fr="${k}">${ic}<b>${escH(R.nome)}</b><small>${R.filhas.length===1?'1 pasta':R.filhas.length+' pastas'}</small></button>`).join('')+'</div>','<button class="nao" id="flN">Cancelar</button>');
+  $$('[data-fr]').forEach(e=>e.onclick=()=>abre(+e.dataset.fr))}
+ const ki=raizIni?raizes.findIndex(R=>R.r.n===raizIni):-1;
+ if(raizIni&&ki<0)return aviso('Não achei a pasta do Google Drive neste PC. Instale o Google Drive para computador e tente de novo.');
+ ki>=0?abre(ki):inicio()}
+async function pedirPrevia(b,args){flAbre(b.t,'<div class="fesp"><i></i>Olhando no PC... leva alguns segundos.</div>','<button class="nao" id="flN">Cancelar</button>');
+ try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:b.k,p_args:Object.assign({},args,{modo:'previa'})});
+  if(!r.ok){flFecha();return aviso(r.erro)}fluxo={b,args,id:r.id};atualiza()}catch(e){flFecha();aviso('Sem conexão. Tente de novo.')}}
+function confereFluxo(){if(!fluxo||!est)return;const p=est.pedidos.find(x=>x.id===fluxo.id);if(!p||p.status==='fila'||p.status==='fazendo')return;
+ const f=fluxo;fluxo=null;const txt=p.resultado||'';
+ if(p.status!=='pronto'||!txt.startsWith('PREVIA ')){flAbre(f.b.t,`<p class="fq">${escH(txt||'Não deu para ver agora.')}</p>`,'<button class="sim" id="flN">Ok</button>');return}
+ let d;try{d=JSON.parse(txt.slice(7))}catch(e){flAbre(f.b.t,'<p class="fq">Não deu para ler a prévia.</p>','<button class="sim" id="flN">Ok</button>');return}
+ const lin=(d.l||[]).map(x=>`<div><span>${escH(x.r)}</span><b>${escH(x.v)}</b></div>`).join(''),its=d.i||[];
+ const lista=its.length?`<div class="fsel"><span id="flQ"></span><button id="flTodos">Marcar todos</button></div>`+its.map((x,i)=>`<label class="fit"><input type="checkbox" data-fi="${i}" ${x.m?'checked':''}><span>${escH(x.t)}<small>${escH(x.s)}</small></span></label>`).join(''):'';
+ flAbre(d.t||f.b.t,`<p class="fq">Olhei${f.args.nome?' a pasta <b>'+escH(f.args.nome)+'</b>':''}. Vou fazer isto:</p>${lin?'<div class="ftab">'+lin+'</div>':''}${lista}<p class="fn">${escH(d.n||'')}</p>`,`<button class="nao" id="flN">Agora não</button><button class="sim" id="flS">${escH(d.b||'Pode fazer')}</button>`);
+ const conta=()=>{const n=$$('[data-fi]:checked').length;if($('#flQ'))$('#flQ').textContent=n+' de '+its.length+' marcados';$('#flS').disabled=its.length>0&&n===0;$('#flS').style.opacity=$('#flS').disabled?.5:1};
+ $$('[data-fi]').forEach(e=>e.onchange=conta);if($('#flTodos'))$('#flTodos').onclick=()=>{const t=$$('[data-fi]').some(e=>!e.checked);$$('[data-fi]').forEach(e=>e.checked=t);conta()};conta();
+ $('#flS').onclick=async()=>{const itens=$$('[data-fi]:checked').map(e=>its[+e.dataset.fi].id);flFecha();
+  try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:f.b.k,p_args:Object.assign({},f.args,{modo:'fazer',itens})});aviso(r.ok?'Pedido enviado. Acompanhe em Pedidos.':r.erro);atualiza()}catch(e){aviso('Sem conexão. Tente de novo.')}}}
+async function enviar(k){try{const r=await rpc('lite_cel_pedir',{p_cel:eu.cel,p_segredo:eu.seg,p_botao:k});aviso(r.ok?'Pedido enviado. O PC começa em alguns segundos.':r.erro);atualiza()}catch(e){aviso('Sem conexão. Tente de novo.')}}
+/* Estado do PC */
+function online(){return est&&est.pc.visto_em&&(new Date(est.pc.agora)-new Date(est.pc.visto_em))<75000}   /* sem ninguém usando, o PC consulta a cada 30 s */
+const vistos=new Set();let primeira=true;
+/* Cancelar: na fila some na hora; se o PC já está fazendo, ele para em alguns segundos */
+function btCanc(x){if(x.status!=='fila'&&x.status!=='fazendo')return'';return x.cancelar?'<button class="canc" disabled>Parando...</button>':`<button class="canc" data-canc="${x.id}">Cancelar</button>`}
+async function cancelar(id){try{const r=await rpc('lite_cel_cancelar',{p_cel:eu.cel,p_segredo:eu.seg,p_pedido:id});aviso(r.ok?r.msg:r.erro);atualiza()}catch(e){aviso('Sem conexão.')}}
+function desenha(){
+ const p=est.pc,on=online(),i=p.info||{};
+ $('#pcNome').textContent=p.nome;const lic=(est.licenca||{}).status||'ok';
+ $('#ativa').hidden=lic!=='sem';
+ const bloq=p.ativo===false||lic==='pausada'||lic==='vencida';$('#pausa').hidden=!bloq;
+ if(lic==='vencida'){$('#pausaT').textContent='Sua chave venceu';$('#pausaM').textContent='Os botões voltam quando a assinatura for renovada. Fale com o Studio Evolution Tech.'}
+ else{$('#pausaT').textContent='AI Node Lite pausado';$('#pausaM').textContent='Os botões voltam quando a assinatura for reativada. Fale com o Studio Evolution Tech.'}$('#pcBox').classList.toggle('on',on);$('#pcEst').textContent=on?'ligado':'desligado';
+ if(i.total){$('#pcBar').style.width=Math.round((1-i.livre/i.total)*100)+'%';$('#pcDisco').textContent=`Disco: ${tam(i.livre)} livres de ${tam(i.total)}`}
+ const L=est.licenca||{};
+ /* 05/12/2026: renovar sozinho pelo app (só chaves vendidas pelo Mercado Pago). Aparece 3 dias antes de vencer, ou quando venceu/pausou. */
+ {const hoje=new Date();hoje.setHours(0,0,0,0);const dias=L.vence_em?Math.round((new Date(L.vence_em+'T00:00:00')-hoje)/864e5):99;
+  const mostra=!!L.renovavel&&(lic==='vencida'||lic==='pausada'||dias<=3);$('#renova').hidden=!mostra;
+  if(mostra){$('#renT').textContent=lic==='ok'?(dias<=0?'Sua assinatura vence hoje':'Sua assinatura vence em '+dias+(dias===1?' dia':' dias')):'Sua assinatura venceu';
+   $('#renM').textContent=lic==='ok'?'Vence dia '+L.vence_em.split('-').reverse().join('/')+'. Renove com Pix ou cartão e nada para.':'Renove com Pix ou cartão e os botões voltam na hora.';if(lic!=='ok')$('#pausa').hidden=true}}$('#pcVisto').textContent=!on?(p.visto_em?'visto '+quando(p.visto_em):'ainda não conectou'):(L.vence_em?'Plano '+L.plano+' até '+L.vence_em.split('-').reverse().join('/'):'');
+ const ps=est.pedidos,u=ps[0];$('#ult').hidden=!u;if(u){$('#ultT').textContent=`${NOME[u.botao]||u.botao} · ${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'deu erro',cancelado:'cancelado'})[u.status]}`;$('#ultC').innerHTML=btCanc(u)}
+ const diaDe=iso=>{const d=new Date(iso),h=new Date(),o=new Date(h);o.setDate(h.getDate()-1);return d.toDateString()===h.toDateString()?'HOJE':d.toDateString()===o.toDateString()?'ONTEM':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})};
+ let ultDia='';const html=ps.length?ps.map(x=>{const dd=diaDe(x.criado_em),cab=dd!==ultDia?`<div class="dia">${dd}</div>`:'';ultDia=dd;const prev=(x.resultado||'').startsWith('PREVIA ');const b=BOT.find(q=>q.k===x.botao);
+  return cab+`<div class="card pd"><div class="pt2"><span class="ic">${svg(x.botao)}</span><b>${NOME[x.botao]||x.botao}</b><span class="tag t-${x.status}">${({fila:'na fila',fazendo:'fazendo',pronto:'pronto',erro:'erro',cancelado:'cancelado'})[x.status]}</span></div><small>${quando(x.criado_em)}</small>${x.resultado&&!prev?`<p>${x.resultado.replace(/</g,'&lt;')}</p>`:(prev?'<p>Mostrou a prévia no celular.</p>':'')}${x.status==='erro'?'<a class="cr" href="duvidas.html" style="display:block;margin:6px 0 0">Como resolver</a>':x.status==='fila'&&Date.now()-new Date(x.criado_em)>90000?'<a class="cr" href="duvidas.html#esperando" style="display:block;margin:6px 0 0">Está demorando? Como resolver</a>':''}${btCanc(x)}${(x.status!=='fila'&&x.status!=='fazendo'&&b&&!b.off)?`<button class="denovo" data-denovo="${x.botao}">Fazer de novo</button>`:''}</div>`}).join(''):'<div class="vazio">Nenhum pedido ainda. Toque num botão.</div>';
+ $$('.lp').forEach(e=>e.innerHTML=html);
+ $$('[data-canc]').forEach(b=>b.onclick=()=>cancelar(+b.dataset.canc));$$('[data-denovo]').forEach(b=>b.onclick=()=>pedir(b.dataset.denovo));
+ ps.forEach(x=>{if(x.status==='pronto'||x.status==='erro'){if(!primeira&&!vistos.has(x.id)&&!(x.resultado||'').startsWith('PREVIA '))aviso(`${NOME[x.botao]}: ${x.status==='pronto'?'pronto!':'deu erro'}`);vistos.add(x.id)}});primeira=false;
+ desenhaBotoes();confereFluxo();confereVersao();desenhaDestaques();desenhaCaminhos();confereCaminho();
+}
+async function atualiza(){if(!eu)return;try{const r=await rpc('lite_cel_estado',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok){sair(true);return}est=r;desenha()}catch(e){$('#pcEst').textContent='sem internet'}}
+function rodar(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)atualiza()},4000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualiza()});
+/* Ligar ao PC com o código */
+const cx=$('#cod');cx.innerHTML='<input inputmode="numeric" maxlength="1" aria-label="número">'.repeat(6);
+const ins=[...cx.querySelectorAll('input')];
+ins.forEach((e,i)=>{e.oninput=()=>{const v=e.value.replace(/\D/g,'');if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>ins[i+j].value=c);ins[Math.min(5,i+v.length-1)].focus();return}e.value=v;if(v&&i<5)ins[i+1].focus();if(ins.every(x=>x.value))ligar()};e.onkeydown=ev=>{if(ev.key==='Backspace'&&!e.value&&i>0)ins[i-1].focus()}});
+async function ligar(){const c=ins.map(x=>x.value).join('');if(c.length<6){$('#msgL').textContent='Digite os 6 números.';return}
+ $('#bLigar').disabled=true;$('#msgL').textContent='';const a=new Uint8Array(32);crypto.getRandomValues(a);const seg=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+ try{const r=await rpc('lite_parear',{p_codigo:c,p_segredo_cel:seg,p_aparelho:aparelho()});if(!r.ok){msgErro('#msgL',r.erro);ins.forEach(x=>x.value='');ins[0].focus()}else{eu={cel:r.cel_id,seg};localStorage.setItem(GUARDA,JSON.stringify(eu));aviso('Ligado ao '+r.pc_nome+'!');entrar()}}
+ catch(e){$('#msgL').textContent='Sem conexão. Tente de novo.'}$('#bLigar').disabled=false}
+$('#bLigar').onclick=ligar;
+/* Ativar a chave de licença pelo celular */
+async function ativar(){const c=$('#chaveIn').value.trim();if(c.replace(/[^A-Za-z0-9]/g,'').length<8){$('#msgA').textContent='Digite a chave completa.';return}
+ $('#bAtivar').disabled=true;$('#msgA').textContent='';try{const r=await rpc('lite_cel_ativar',{p_cel:eu.cel,p_segredo:eu.seg,p_codigo:c});if(r.ok){aviso('Chave ativada! Plano '+r.plano+'.');$('#chaveIn').value='';atualiza()}else msgErro('#msgA',r.erro)}catch(e){$('#msgA').textContent='Sem conexão. Tente de novo.'}$('#bAtivar').disabled=false}
+$('#bAtivar').onclick=ativar;$('#chaveIn').onkeydown=e=>{if(e.key==='Enter')ativar()};
+function sair(sozinho){localStorage.removeItem(GUARDA);eu=null;est=null;clearInterval(timer);clearInterval(timerCels);inicio();if(sozinho)aviso('Este celular foi desligado do PC.')}
+$('#bSair').onclick=()=>{if(confirm('Desligar este celular do PC? Para usar de novo, gere outro código no PC.')){if(eu)rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:eu.cel}).catch(()=>{});sair()}};
+/* Celulares ligados: o cliente vê quem manda no PC dele e tira um celular estranho */
+function aparelho(){const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Celular Android':/Windows/.test(u)?'Computador Windows':/Mac/.test(u)?'Mac':'Celular'}
+const ICEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+function dataCurta(iso){return iso?new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}
+async function lerCels(){if(!eu)return;try{const r=await rpc('lite_cel_lista',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok)return;
+ $('#cels').innerHTML=r.celulares.map(c=>`<div class="cel"><span class="ic">${ICEL}</span><div><b>${c.aparelho?c.aparelho.replace(/[<>&]/g,''):'Celular'}</b><small>Ligado em ${dataCurta(c.criado_em)}${c.visto_em?' · usado '+quando(c.visto_em):''}</small></div>${c.eu?'<span class="eu">ESTE CELULAR</span>':`<button class="rm" data-rm="${c.id}">Remover</button>`}</div>`).join('')||'<div class="cel-v">Nenhum celular.</div>';
+ $('#cels').insertAdjacentHTML('beforeend','<button class="cel-mais" id="celMais">+ Ligar outro celular</button>');$('#celMais').onclick=outroCel;
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{pendente=()=>removerCel(b.dataset.rm);$('#cT').textContent='Remover este celular?';$('#cP').textContent='Ele para de mandar no seu PC na hora. Para voltar, precisa de um código novo gerado no PC.';$('#cS').textContent='Remover';$('#conf').classList.add('v')})
+}catch(e){}}
+/* Ligar outro celular: este celular mostra um QR Code para o outro apontar a câmera (não precisa ir ao PC) */
+function carregaQR(){return window.qrcode?Promise.resolve():new Promise((ok,er)=>{const x=document.createElement('script');x.src='qrcode.js';x.onload=ok;x.onerror=er;document.head.appendChild(x)})}
+async function outroCel(){try{const r=await rpc('lite_cel_novo_codigo',{p_cel:eu.cel,p_segredo:eu.seg});if(!r.ok)return aviso('Não consegui gerar o código agora.');
+ await carregaQR();const q=qrcode(0,'M');q.addData(new URL('./?codigo='+r.codigo,location.href).href);q.make();
+ flAbre('Ligar outro celular','<p class="fq">No outro celular, aponte a câmera para este QR Code. Ou abra o app e digite:</p><div class="qrc">'+q.createSvgTag({cellSize:5,margin:0,scalable:true})+'</div><div class="qrn">'+r.codigo.slice(0,3)+' '+r.codigo.slice(3)+'</div><p class="fq">Vale 10 minutos.</p>','<button class="nao" id="flN">Fechar</button><button class="sim" id="flO">Gerar outro</button>');
+ $('#flO').onclick=outroCel;setTimeout(lerCels,2000)}catch(e){aviso('Sem conexão.')}}
+async function removerCel(id){try{const r=await rpc('lite_cel_remover',{p_cel:eu.cel,p_segredo:eu.seg,p_alvo:id});aviso(r.ok?'Celular removido.':r.erro);lerCels()}catch(e){aviso('Sem conexão.')}}
+let timerCels=null;
+function entrar(){document.body.classList.remove('solo');$('#nav').hidden=false;$('#mais').hidden=false;ir('aInicio');desenhaBotoes();atualiza();rodar();lerCels();clearInterval(timerCels);timerCels=setInterval(()=>{if(!document.hidden)lerCels()},60000)}
+/* QR Code do instalador: o endereço traz ?codigo=123456 e o app liga sozinho */
+function codigoDoQR(){const c=(new URLSearchParams(location.search).get('codigo')||'').replace(/\D/g,'');if(c)history.replaceState(null,'',location.pathname);return c.length===6?c:''}
+function inicio(){const qr=codigoDoQR();if(eu){if(qr)setTimeout(()=>aviso('Este celular já está ligado a um PC.'),600);return entrar()}
+ if(qr){document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins.forEach((x,i)=>x.value=qr[i]);ligar();return}document.body.classList.add('solo');$('#nav').hidden=true;$('#mais').hidden=true;ir('ligar');ins[0].focus()}
+inicio();
+
+/* botão Renovar: abre o pagamento do Mercado Pago para a mesma chave */
+$('#renB').onclick=async()=>{const b=$('#renB');b.disabled=true;b.textContent='Abrindo o pagamento…';
+ try{const r=await fetch('https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar/renovar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({cel:eu.cel,segredo:eu.seg})});const j=await r.json();
+  if(j.ok&&j.url){location.href=j.url;return}aviso(j.erro||'Não deu certo. Tente de novo.')}catch(e){aviso('Sem conexão.')}
+ b.disabled=false;b.textContent='Renovar agora · R$ 19,90'};
+</script></body></html>
