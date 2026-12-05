@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#faf7f2">
+<title>Pedal do Arnold</title>
+<style>
+/* Pedal: cronômetro + distância pelo GPS do celular. Fundo claro, texto preto, laranja nos detalhes. */
+:root{--lj:#ff6a00;--tx:#111214;--mute:#5d636b;--linha:#ece6dc;--fundo:#faf7f2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--fundo);color:var(--tx);font:16px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;touch-action:manipulation;overflow-x:hidden}
+.w{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px}
+.top small{font-weight:700;color:var(--mute);font-size:14px}
+.tempo{font:900 clamp(64px,20vw,96px)/1 ui-monospace,Consolas,monospace;text-align:center;margin:26px 0 6px;letter-spacing:-.02em}
+.est{text-align:center;color:var(--mute);font-weight:700;min-height:22px}
+.est.on{color:var(--lj)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.c{background:#fff;border:1.5px solid var(--tx);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--tx)}
+.c small{display:block;font-weight:800;font-size:13px;color:var(--mute)}
+.c b{display:block;font:900 34px/1.1 ui-monospace,Consolas,monospace;margin-top:4px;white-space:nowrap}
+.c b em{font:700 15px system-ui;font-style:normal;color:var(--mute);margin-left:4px}
+.c.l{grid-column:span 2}
+.bts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+button{min-height:64px;border-radius:16px;font:900 20px system-ui;border:1.5px solid var(--tx);background:#fff;color:var(--tx);cursor:pointer}
+button.p{background:var(--lj);border-color:var(--lj);color:#fff;grid-column:span 2;box-shadow:0 14px 30px -14px #ff6a00}
+button:focus-visible{outline:3px solid #ff6a0066;outline-offset:2px}
+button[hidden]{display:none}
+.nota{margin-top:18px;font-size:14px;color:var(--mute)}
+.hist{margin-top:20px}.hist h2{font-size:17px;margin-bottom:8px}
+.hist li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--linha);font-size:15px}
+.hist li span{white-space:nowrap;font-weight:800}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="w">
+<div class="top">Pedal do Arnold <small id="hoje"></small></div>
+<div class="tempo" id="tempo">0:00:00</div>
+<div class="est" id="est">Toque em Começar</div>
+<div class="g">
+ <div class="c"><small>Distância</small><b id="dist">0,00<em>km</em></b></div>
+ <div class="c"><small>Velocidade agora</small><b id="vel">0<em>km/h</em></b></div>
+ <div class="c"><small>Média</small><b id="med">0<em>km/h</em></b></div>
+ <div class="c"><small>Máxima</small><b id="max">0<em>km/h</em></b></div>
+</div>
+<div class="bts">
+ <button class="p" id="go">Começar</button>
+ <button id="pausa" hidden>Pausar</button>
+ <button id="fim" hidden>Terminar</button>
+</div>
+<p class="nota">Deixe esta página aberta no celular. A tela fica acesa sozinha enquanto o pedal roda. A distância vem do GPS: na primeira vez, toque em "Permitir localização".</p>
+<div class="hist" id="hist"></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>n.toFixed(d).replace('.',',');
+const hms=s=>{s=Math.floor(s);return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.la-a.la),dn=r(b.lo-a.lo);const h=Math.sin(dl/2)**2+Math.cos(r(a.la))*Math.cos(r(b.la))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+let rodando=false,acum=0,ini=0,km=0,vmax=0,ult=null,watch=null,lock=null,tick=null;
+const d=new Date();$('hoje').textContent=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+const seg=()=>acum+(rodando?(Date.now()-ini)/1000:0);
+function tela(){const s=seg();$('tempo').textContent=hms(s);$('dist').firstChild.nodeValue=fmt(km,2);$('med').firstChild.nodeValue=s>5?fmt(km/(s/3600)):'0';$('max').firstChild.nodeValue=fmt(vmax)}
+async function acesa(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(rodando&&document.visibilityState==='visible')acesa()});
+function gps(p){
+ const c=p.coords;if(c.accuracy>40)return;
+ const pt={la:c.latitude,lo:c.longitude,t:p.timestamp};
+ if(ult){const dk=hav(ult,pt),dh=(pt.t-ult.t)/3600000;const v=dh>0?dk/dh:0;
+  if(dk>0.003&&v<80){km+=dk;const va=c.speed!=null?c.speed*3.6:v;$('vel').firstChild.nodeValue=fmt(va);if(va>vmax)vmax=va}
+  else if(dk<=0.003)$('vel').firstChild.nodeValue='0'}
+ ult=pt;$('est').textContent='GPS ok · pedalando';$('est').className='est on';tela()}
+function erro(e){$('est').textContent=e.code===1?'Sem permissão do GPS: só o tempo vai contar':'Procurando o GPS…';$('est').className='est'}
+function comecar(){
+ rodando=true;ini=Date.now();ult=null;
+ if('geolocation' in navigator)watch=navigator.geolocation.watchPosition(gps,erro,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+ else $('est').textContent='Este navegador não tem GPS: só o tempo vai contar';
+ acesa();tick=setInterval(tela,500);
+ $('go').hidden=true;$('pausa').hidden=false;$('fim').hidden=false;$('pausa').textContent='Pausar';$('est').textContent='Procurando o GPS…'}
+function pausar(){
+ if(rodando){acum=seg();rodando=false;clearInterval(tick);if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;lock?.release?.();$('pausa').textContent='Continuar';$('est').textContent='Pausado';$('est').className='est';$('vel').firstChild.nodeValue='0'}
+ else comecar()}
+function terminar(){
+ const s=seg();if(rodando)pausar();
+ const it={d:new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),s,km};
+ let h=[];try{h=JSON.parse(localStorage.getItem('pedal_hist')||'[]')}catch(e){}
+ if(s>10){h.unshift(it);h=h.slice(0,20);try{localStorage.setItem('pedal_hist',JSON.stringify(h))}catch(e){}}
+ acum=0;km=0;vmax=0;ult=null;tela();$('vel').firstChild.nodeValue='0';
+ $('go').hidden=false;$('pausa').hidden=true;$('fim').hidden=true;
+ $('est').textContent=s>10?'Pedal salvo: '+fmt(it.km,2)+' km em '+hms(s):'Toque em Começar';$('est').className='est';hist()}
+function hist(){let h=[];try{h=JSON.parse(localStorage.getItem('pedal_hist')||'[]')}catch(e){}
+ $('hist').innerHTML=h.length?'<h2>Últimos pedais</h2><ul>'+h.map(x=>'<li>'+x.d+'<span>'+fmt(x.km,2)+' km · '+hms(x.s)+'</span></li>').join('')+'</ul>':''}
+$('go').onclick=comecar;$('pausa').onclick=pausar;$('fim').onclick=terminar;hist();tela();
+}
+</script>
+</body></html>
