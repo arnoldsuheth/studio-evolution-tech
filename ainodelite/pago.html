@@ -88,6 +88,7 @@ async function confere(){
  if(!/^[0-9a-f-]{36}$/i.test(ref)){mostra('nao');return}
  try{const d=await fetch(F+'/status?ref='+ref).then(r=>r.json());
   if(d.status==='aprovada'&&d.codigo){aprovado(d);return}
+  if(['cancelada','devolvida','erro','desconhecida'].includes(d.status)&&tent>2){mostra('nao');return}
   if(q.get('f')==='1'&&tent>3){mostra('nao');return}
  }catch(_){}
  tent++;

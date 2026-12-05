@@ -100,6 +100,11 @@ async function aviso(req) {
   const pg = await r.json();
   const ref = pg.external_reference;
   if (!uuidOk(ref)) return resp({ ok: true });
+  if (['refunded', 'charged_back', 'cancelled'].includes(pg.status) || pg.status_detail === 'refunded') {
+    // devolvido ou contestado: a chave é pausada sozinha
+    await sql`select public.lite_venda_estornar(${ref}::uuid, ${String(pg.status)}, ${String(pg.id)})`;
+    return resp({ ok: true });
+  }
   if (pg.status !== 'approved' || pg.currency_id !== 'BRL') {
     await sql`update public.lite_vendas set mp_status=${String(pg.status || '').slice(0, 30)}, mp_pagamento=${String(pg.id)} where ref=${ref} and chave_id is null`;
     return resp({ ok: true });
