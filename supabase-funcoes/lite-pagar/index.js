@@ -2,6 +2,7 @@
 // /criar  -> cria a venda e o link de pagamento (Pix ou cartão)
 // /aviso  -> o Mercado Pago avisa aqui quando alguém paga; conferimos na API e criamos a chave
 // /renovar_admin -> o painel do dono cria um link para o cliente renovar
+// /pix    -> Pix pelo QR Code do dono, com desconto; o dono confirma no painel
 // /status -> a página "Pagamento aprovado" pergunta se a chave já saiu
 import postgres from 'npm:postgres@3.4.5';
 
@@ -201,6 +202,26 @@ async function avisoInfinite(req) {
   return resp({ ok: true });
 }
 
+// Pix pelo QR Code do dono (10% de desconto): a venda fica "pix_aguardando" até o dono conferir o banco e confirmar no painel
+const PIX = { mensal: 17.90, anual: 179.00 };
+async function pix(req) {
+  const b = await req.json().catch(() => ({}));
+  const plano = PIX[b.plano] ? b.plano : 'mensal';
+  const nome = limpa(b.nome, 80);
+  const whats = String(b.whats || '').replace(/\D/g, '').slice(0, 13);
+  const email = limpa(b.email, 120).toLowerCase();
+  const origem = limpa(b.origem, 40);
+  if (nome.length < 2) return resp({ ok: false, erro: 'Escreva o seu nome.' }, 400);
+  if (whats.length < 10) return resp({ ok: false, erro: 'Escreva o WhatsApp com DDD.' }, 400);
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return resp({ ok: false, erro: 'Confira o e-mail.' }, 400);
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
+  const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
+  if (lim.estourou) return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429);
+  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, status, mp_status)
+    values (${plano}, ${PIX[plano]}, ${PLANOS[plano].dias}, ${origem + ' (pix)'}, ${nome}, ${whats}, ${email || null}, 'pix_aguardando', 'pix') returning ref`;
+  return resp({ ok: true, ref: v.ref, valor: PIX[plano], codigo: String(v.ref).slice(0, 8).toUpperCase() });
+}
+
 async function aviso(req) {
   // o Mercado Pago manda o número do pagamento; nunca confiamos no aviso: buscamos o pagamento na API
   const u = new URL(req.url);
@@ -269,6 +290,7 @@ Deno.serve(async (req) => {
     if (rota === 'aviso_ip' && req.method === 'POST') return await avisoInfinite(req);
     if (rota === 'status' && req.method === 'GET') return await status(req);
     if (rota === 'criar' && req.method === 'POST') return await criar(req);
+    if (rota === 'pix' && req.method === 'POST') return await pix(req);
     if (rota === 'assinar' && req.method === 'POST') return await assinar(req);
     if (rota === 'renovar' && req.method === 'POST') return await renovar(req);
     if (rota === 'metodos' && req.method === 'GET') return await metodos();

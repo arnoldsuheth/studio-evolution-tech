@@ -191,6 +191,11 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 <style id="pgcss">
 .planos.pg .pl,.planos.pg .pl-gar{display:none}.pgf{display:none}.planos.pg .pgf{display:block}
 .pgmodo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.pgmodo button{text-align:left;padding:11px 12px;border-radius:12px;border:1.5px solid var(--linha);background:#fff;cursor:pointer;font:inherit;color:var(--tx)}.pgmodo button b{display:block;font-size:15px}.pgmodo button small{display:block;font-size:12.5px;color:var(--mute)}.pgmodo button.a{border-color:var(--lj);box-shadow:3px 3px 0 var(--lj)}
+.pgmodo.tres{grid-template-columns:1fr}.pgmodo.tres button{display:flex;align-items:center;gap:10px}.pgmodo.tres button div{flex:1}.pgmodo.tres button i{font-style:normal;font-weight:900;font-size:16px;white-space:nowrap}.pgmodo button .off{display:inline-block;background:var(--vd);color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.pxs{display:none}.planos.px .pxs{display:block}.planos.px .pgf,.planos.px .pl,.planos.px .pl-gar{display:none}.pxs p{margin:0 0 10px;font-size:15px;color:#3b4047}.pxs .pxv{font-size:30px;font-weight:900;margin:2px 0 8px}.pxs .pxqr{width:210px;max-width:70%;margin:6px auto 10px;background:#fff;padding:10px;border:1.5px solid var(--tx);border-radius:14px}.pxs .pxqr svg{display:block;width:100%;height:auto}
+.pxs .pxcc{display:flex;gap:8px}.pxs .pxcc input{flex:1;min-width:0;padding:12px;font-size:13px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;color:var(--tx)}.pxs .pxcc button{padding:0 14px;border-radius:12px;border:1.5px solid var(--tx);background:#fff;font-weight:800;cursor:pointer;color:var(--tx)}
+.pxs ol{margin:12px 0 4px;padding-left:20px;font-size:14.5px;color:#3b4047}.pxs ol li{margin:4px 0}.pxs .cta{width:100%;margin-top:12px}.pxs .pxst{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute);margin-top:10px}.pxs .pxst span{width:10px;height:10px;border-radius:50%;background:var(--lj);flex:none;animation:pxp 1.2s infinite}@keyframes pxp{50%{opacity:.25}}
+.pxs .pgv{background:0;border:0;color:var(--mute);font-size:14px;text-decoration:underline;margin-top:8px;cursor:pointer;padding:6px 0}
 .pgf p{margin:0 0 12px;font-size:15px;color:#3b4047}.pgf label{display:block;font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--mute);margin:10px 0 5px}
 .pgf input{width:100%;box-sizing:border-box;padding:15px 14px;font-size:17px;border:1.5px solid var(--tx);border-radius:12px;background:#fff;color:var(--tx)}
 .pgf input:focus{outline:3px solid #ff6a0055}.pgf .cta{width:100%;margin-top:16px}.pgf .cta[disabled]{opacity:.6}
@@ -292,20 +297,29 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 <div class="veu" id="veu"></div>
 <div class="planos" id="planos" role="dialog" aria-label="Escolha o seu plano"><div class="pega"></div>
  <div class="pl-top"><b>Escolha o seu plano</b><button id="fechaPl" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
- <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%28R%24%2019%2C90%20por%20m%C3%AAs%29."><span class="sel">MAIS ESCOLHIDO</span><div><small>MENSAL</small><b>R$ 19,90 <em>por mês</em></b><span>Menos de 70 centavos por dia. Cancele quando quiser, volte quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
- <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20anual%20%28R%24%20199%20por%20ano%29."><div><small>ANUAL</small><b>R$ 199 <em>por ano</em></b><span>Sai menos de R$ 17 por mês.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%28R%24%2019%2C90%20por%20m%C3%AAs%29."><span class="sel">MAIS ESCOLHIDO</span><div><small>MENSAL</small><b>R$ 19,90 <em>por mês</em></b><span>No Pix sai R$ 17,90. Cancele quando quiser, volte quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20anual%20%28R%24%20199%20por%20ano%29."><div><small>ANUAL</small><b>R$ 199 <em>por ano</em></b><span>No Pix sai R$ 179: menos de R$ 15 por mês.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20saber%20do%20plano%20empresa%20do%20AI%20Node%20Lite."><div><small>EMPRESA</small><b>R$ 297 <em>a partir de</em></b><span>Até 5 PCs da empresa no mesmo celular.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <div class="pl-gar"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia em todos os planos: não gostou, devolvemos tudo.</div>
  <form class="pgf" id="pgf" novalidate><p id="pgres">Plano mensal · R$ 19,90 por mês</p>
-  <div class="pgmodo" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="auto" class="a"><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></button><button type="button" data-m="pix"><b>Pix ou cartão</b><small>Paga 1 mês por vez.</small></button></div>
+  <div class="pgmodo tres" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="pix" class="a"><div><b>Pix<span class="off">10% OFF</span></b><small>Paga pelo app do seu banco.</small></div><i data-v="pix">R$ 17,90</i></button><button type="button" data-m="uma"><div><b>Cartão</b><small>Paga 1 vez. Renova quando quiser.</small></div><i data-v="cartao">R$ 19,90</i></button><button type="button" data-m="auto"><div><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></div><i>R$ 19,90</i></button></div>
   <label for="pgn">SEU NOME</label><input id="pgn" autocomplete="name" maxlength="80" required>
   <label for="pgw">SEU WHATSAPP (COM DDD)</label><input id="pgw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" required>
   <label for="pge" id="pgel">SEU E-MAIL</label><input id="pge" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120">
   <button class="cta" id="pgb" type="submit">Ir para o pagamento →</button><div class="pgerr" id="pgerr" role="status"></div>
-  <div class="pgok"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Pagamento seguro pelo Mercado Pago. Pix ou cartão.</div>
+  <div class="pgok"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>No Pix, 10% de desconto. No cartão, pagamento seguro pelo Mercado Pago.</div>
   <button type="button" class="pgv" id="pgv">Voltar aos planos</button></form>
+ <div class="pxs" id="pxs"><p>Pague pelo app do seu banco:</p><div class="pxv" id="pxv">R$ 17,90</div>
+  <div class="pxqr" id="pxqr" aria-label="QR Code do Pix"></div>
+  <p style="margin:0 0 6px;font-size:13.5px">Ou copie o código e cole no app do banco (Pix Copia e Cola):</p>
+  <div class="pxcc"><input id="pxcod" readonly aria-label="Código Pix Copia e Cola"><button type="button" id="pxcop">Copiar</button></div>
+  <ol><li>Pague o Pix no app do seu banco.</li><li>Toque no botão abaixo e mande o comprovante no WhatsApp.</li><li>Conferimos e a sua chave chega aqui e no seu WhatsApp.</li></ol>
+  <button class="cta" type="button" id="pxzap">Já paguei, enviar comprovante</button>
+  <div class="pxst"><span></span><b id="pxst">Esperando o Pix. Pode deixar esta página aberta.</b></div>
+  <button type="button" class="pgv" id="pxv2">Escolher outra forma de pagar</button></div>
 </div>
 
+<script src="qrcode.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
@@ -336,25 +350,43 @@ const abre=()=>{$('#planos').classList.add('v');$('#veu').classList.add('v')},fe
 $('#abrePl').onclick=abre;$('#verPl').onclick=e=>{e.preventDefault();abre()};$('#fechaPl').onclick=fecha;$('#veu').onclick=fecha;addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
 $$('a[href="#preco"]').forEach(a=>a.onclick=e=>{e.preventDefault();abre()});
 addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{passive:true});
-/* pagamento automático (Mercado Pago). Desligado até o Mercado Pago liberar a conta: ligar trocando PG_LIGADO para true. Para testar: ?mp=1 */
+/* pagamento: Pix pelo QR Code (10% de desconto, confirmado pelo dono no painel) ou cartão pelo Mercado Pago. Desligado: PG_LIGADO=false (o botão vai para o WhatsApp). Para testar: ?mp=1 */
 (function(){const PG_LIGADO=false;const ON=PG_LIGADO||new URLSearchParams(location.search).get('mp')==='1';if(!ON)return;
- const F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar';let plano='mensal';
+ const F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar',ZAP='5527999998911';
+ const PIXK={chave:'__PIX_CHAVE__',nome:'__PIX_NOME__',cidade:'__PIX_CIDADE__'};
+ const VAL={mensal:{pix:17.90,cartao:19.90},anual:{pix:179,cartao:199}};const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(',00','');
+ let plano='mensal',modo='pix',ref='',tm=0;
  const P=$('#planos'),T=P.querySelector('.pl-top b'),tit=T.textContent;
- let modo='auto';const pm=$('#pgmodo');pm.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;modo=x.dataset.m;pm.querySelectorAll('button').forEach(y=>y.classList.toggle('a',y===x));$('#pgel').textContent=modo==='auto'?'SEU E-MAIL':'SEU E-MAIL (OPCIONAL)'});
- const abrePg=p=>{plano=p;pm.hidden=p==='anual';if(p==='anual'&&modo==='auto')pm.querySelectorAll('button')[1].click();$('#pgres').textContent=p==='anual'?'Plano anual · R$ 199 por ano':'Plano mensal · R$ 19,90 por mês';T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
- const volta=()=>{P.classList.remove('pg');T.textContent=tit;$('#pgerr').textContent=''};
+ const pm=$('#pgmodo');const marca=m=>{modo=m;pm.querySelectorAll('button').forEach(y=>y.classList.toggle('a',y.dataset.m===m));$('#pgel').textContent=m==='auto'?'SEU E-MAIL':'SEU E-MAIL (OPCIONAL)';$('#pgb').textContent=m==='pix'?'Gerar o Pix de '+brl(VAL[plano].pix)+' →':'Ir para o pagamento →'};
+ pm.addEventListener('click',e=>{const x=e.target.closest('button');if(x)marca(x.dataset.m)});
+ const abrePg=p=>{plano=p;pm.querySelector('[data-m="auto"]').hidden=p==='anual';pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'Plano mensal · cancele quando quiser';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
+ const volta=()=>{P.classList.remove('pg','px');T.textContent=tit;$('#pgerr').textContent='';clearTimeout(tm)};
  $('#pgv').onclick=volta;$('#fechaPl').addEventListener('click',()=>setTimeout(volta,400));
+ $('#pxv2').onclick=()=>{clearTimeout(tm);P.classList.remove('px');T.textContent='Seus dados'};
  $$('a[href*="wa.me"]').forEach(a=>{const h=decodeURIComponent(a.href);const p=/anual/.test(h)?'anual':/empresa/.test(h)?null:/19,90/.test(h)?'mensal':null;if(!p)return;a.addEventListener('click',e=>{e.preventDefault();abrePg(p)})});
  $('#pgw').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>6?'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4):d.length>2?'('+d.slice(0,2)+') '+d.slice(2):d});
- $('#pgf').onsubmit=async e=>{e.preventDefault();const b=$('#pgb'),er=$('#pgerr');er.textContent='';
+ /* código Pix Copia e Cola (padrão do Banco Central) */
+ const tlv=(i,v)=>i+String(v.length).padStart(2,'0')+v,sa=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase();
+ const crc=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
+ const brcode=(v,tx)=>{const s=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',PIXK.chave))+tlv('52','0000')+tlv('53','986')+tlv('54',v.toFixed(2))+tlv('58','BR')+tlv('59',sa(PIXK.nome).slice(0,25))+tlv('60',sa(PIXK.cidade).slice(0,15))+tlv('62',tlv('05',tx))+'6304';return s+crc(s)};
+ const confere=async()=>{try{const d=await fetch(F+'/status?ref='+ref).then(r=>r.json());if(d.status==='aprovada'&&d.codigo){location.href='pago.html?ref='+ref;return}if(d.status==='pix_recusado'){$('#pxst').textContent='Não encontramos este Pix. Fale com a gente no WhatsApp.';return}}catch(_){}tm=setTimeout(confere,10000)};
+ const mostraPix=(j,nome)=>{const v=VAL[plano].pix,cod=j.codigo,pay=brcode(v,'AINL'+cod);$('#pxv').textContent=brl(v)+(plano==='anual'?' · 1 ano':' · 1 mês');
+  const qr=qrcode(0,'M');qr.addData(pay);qr.make();$('#pxqr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true});$('#pxcod').value=pay;
+  $('#pxcop').onclick=async()=>{try{await navigator.clipboard.writeText(pay);$('#pxcop').textContent='Copiado'}catch(_){$('#pxcod').select()}};
+  $('#pxzap').onclick=()=>window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent('Olá! Paguei o Pix do AI Node Lite ('+(plano==='anual'?'plano anual':'plano mensal')+', '+brl(v)+').\nCódigo da compra: '+cod+'\nNome: '+nome+'\nSegue o comprovante:'),'_blank');
+  T.textContent='Pagar com Pix';P.classList.add('px');P.scrollTop=0;clearTimeout(tm);tm=setTimeout(confere,10000)};
+ $('#pgf').onsubmit=async e=>{e.preventDefault();const b=$('#pgb'),er=$('#pgerr'),txt=b.textContent;er.textContent='';
   const nome=$('#pgn').value.trim(),whats=$('#pgw').value.replace(/\D/g,''),email=$('#pge').value.trim();
   if(nome.length<2){er.textContent='Escreva o seu nome.';return}if(whats.length<10){er.textContent='Escreva o WhatsApp com DDD.';return}
-  if(modo==='auto'&&plano!=='anual'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){er.textContent='Para pagar todo mês no cartão, escreva o seu e-mail.';return}
-  b.disabled=true;b.textContent='Abrindo o pagamento…';
-  try{const r=await fetch(F+(modo==='auto'&&plano!=='anual'?'/assinar':'/criar'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano,nome,whats:'55'+whats,email,origem:location.pathname.split('/').pop()})});const j=await r.json();
+  if(modo==='auto'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){er.textContent='Para pagar todo mês no cartão, escreva o seu e-mail.';return}
+  if(modo==='pix'&&PIXK.chave.startsWith('__')){er.textContent='O Pix está sendo ligado. Escolha o cartão ou fale com a gente no WhatsApp.';return}
+  b.disabled=true;b.textContent=modo==='pix'?'Gerando o Pix…':'Abrindo o pagamento…';
+  const rota=modo==='pix'?'/pix':modo==='auto'?'/assinar':'/criar';
+  try{const r=await fetch(F+rota,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano,nome,whats:'55'+whats,email,origem:location.pathname.split('/').pop()})});const j=await r.json();
+   if(j.ok&&modo==='pix'){ref=j.ref;try{localStorage.setItem('ainl_ref',j.ref)}catch(_){}mostraPix(j,nome);b.disabled=false;b.textContent=txt;return}
    if(j.ok&&j.url){try{localStorage.setItem('ainl_ref',j.ref)}catch(_){}location.href=j.url;return}er.textContent=j.erro||'Não deu certo. Tente de novo.'}
   catch(_){er.textContent='Sem internet? Tente de novo.'}
-  b.disabled=false;b.textContent='Ir para o pagamento →'};
+  b.disabled=false;b.textContent=txt};
 })();
 </script>
 </body></html>
