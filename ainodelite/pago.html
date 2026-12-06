@@ -47,7 +47,8 @@ p{color:#3b4047}p+p{margin-top:8px}
   <li><b class="n">2</b><p>Abra o link <b>no computador</b> (Windows) e siga os passos. Leva uns 5 minutos.</p></li>
   <li><b class="n">3</b><p>Quando pedir, digite a sua chave. Pronto: o seu PC passa a obedecer o celular.</p></li>
  </ol>
- <a class="bt p" id="zap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Mandar para o meu WhatsApp</a>
+ <a class="bt p" id="agenda" hidden target="_blank" rel="noopener">Marcar a instalação com a gente</a>
+ <a class="bt" id="zap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Mandar para o meu WhatsApp</a>
  <a class="bt" id="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>Mandar para o meu e-mail</a>
  <a class="bt" id="inst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>Já estou no computador: instalar agora</a>
  <div class="msg" id="msg" role="status"></div>
@@ -82,6 +83,7 @@ function aprovado(d){
  $('#zap').href='https://wa.me/'+(d.whats||'')+'?text='+encodeURIComponent(txt);
  $('#mail').href='mailto:'+(d.email||'')+'?subject='+encodeURIComponent('Sua chave do AI Node Lite')+'&body='+encodeURIComponent(txt);
  $('#inst').href=link;
+ if(d.inst){$('#agenda').hidden=false;$('#agenda').href='https://wa.me/5527999998911?text='+encodeURIComponent('Olá! Comprei o AI Node Lite com instalação com suporte.\nMinha chave: '+c+'\nQuero marcar a instalação.')}else{$('#zap').classList.add('p')}
  $('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(c);$('#msg').textContent='Chave copiada.'}catch(_){$('#msg').textContent='Segure a chave para copiar.'}};
  try{localStorage.removeItem('ainl_ref');localStorage.removeItem('ainl_pix')}catch(_){}
 }
