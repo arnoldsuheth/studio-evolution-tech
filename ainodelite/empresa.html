@@ -353,7 +353,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
 /* pagamento: Pix pelo QR Code (10% de desconto, confirmado pelo dono no painel) ou cartão pelo Mercado Pago. Desligado: PG_LIGADO=false (o botão vai para o WhatsApp). Para testar: ?mp=1 */
 (function(){const PG_LIGADO=true;const ON=PG_LIGADO||new URLSearchParams(location.search).get('mp')==='1';if(!ON)return;
  const F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar',ZAP='5527999998911';
- const PIXK={chave:'a4db3439-94a7-4bb1-9a73-d1dd50b31bf4',nome:'Studio Evolution Tech',cidade:'Vitoria'};
+ const PIXK={chave:'suhethgamer@gmail.com',nome:'Studio Evolution Tech',cidade:'Vitoria'};
  const VAL={mensal:{pix:17.90,cartao:19.90},anual:{pix:179,cartao:199}};const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(',00','');
  let plano='mensal',modo='pix',ref='',tm=0;
  const P=$('#planos'),T=P.querySelector('.pl-top b'),tit=T.textContent;
