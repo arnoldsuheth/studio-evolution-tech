@@ -77,7 +77,8 @@ html{background-color:#0c0d0f!important}
 .big{padding:14px 16px;margin-bottom:10px}.big small{font-size:13px;color:var(--mute)}.big .v{font:800 34px ui-monospace,Consolas,monospace;color:var(--lj);line-height:1.15;margin:2px 0}
 .big .cmp{font-size:13px;color:var(--vd)}.big .cmp.vm{color:var(--vm)}.big .meta{font-size:12px;color:var(--mute);margin-top:2px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}.g2 .card{padding:12px 14px}.g2 small{font-size:13px;color:var(--mute)}.g2 b{display:block;font-size:24px;line-height:1.2}.g2 i{font-style:normal;font-size:12px;color:var(--mute)}.g2 i.vd{color:var(--vd)}
-.alertas{display:grid;gap:8px}.al{display:flex;align-items:center;gap:12px;padding:12px 14px}.al .p{width:9px;height:9px;border-radius:50%;flex:none;background:var(--am)}.al .p.vm{background:var(--vm)}.al .p.vd{background:var(--vd)}
+.alertas{display:grid;gap:8px}.al{display:flex;align-items:center;gap:12px;padding:12px 14px}.al.pxal{flex-wrap:wrap}.al.pxal .t b{white-space:normal;overflow-wrap:anywhere}.al.pxal .t span{white-space:normal}.al.pxal .bts{display:flex;gap:8px;width:100%;padding-left:21px}.al.pxal .bts button{flex:1;padding:11px 12px;font-size:14px}.al.pxal .bts button.nao{background:transparent;border:1px solid var(--linha);color:var(--tx)}
+.al .p{width:9px;height:9px;border-radius:50%;flex:none;background:var(--am)}.al .p.vm{background:var(--vm)}.al .p.vd{background:var(--vd)}
 .al .t{min-width:0;flex:1}.al .t b{display:block;font-weight:600}.al .t span{font-size:12px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .al button{flex:none;padding:8px 12px;border-radius:10px;border:0;background:var(--lj);color:#1a1208;font-weight:800;font-size:13px;cursor:pointer}
 .busca{margin-bottom:10px;padding:12px 14px}
@@ -107,7 +108,7 @@ html{background-color:#0c0d0f!important}
 
   <div id="aInicio" class="aba">
    <div class="mes" id="iMes"></div>
-   <div class="card big"><small>Entrou no mês (Mercado Pago)</small><div class="v" id="iValor">R$ 0,00</div><div class="cmp" id="iCmp"></div><div class="barra"><i id="iBarra"></i></div><div class="meta" id="iMeta"></div></div>
+   <div class="card big"><small>Entrou no mês (Pix e cartão)</small><div class="v" id="iValor">R$ 0,00</div><div class="cmp" id="iCmp"></div><div class="barra"><i id="iBarra"></i></div><div class="meta" id="iMeta"></div></div>
    <div class="g2">
     <div class="card"><small>Clientes ativos</small><b id="iAtivos">0</b><i class="vd" id="iNovos"></i></div>
     <div class="card"><small>PCs ligados agora</small><b id="iLig">0</b><i id="iLigDe"></i></div>
@@ -236,7 +237,7 @@ function desInicio(){const hoje=dados.hoje,[a,m]=hoje.split('-').map(Number),vs=
  const inst=CL.filter(c=>c.chave&&!c.pcs.length&&!c.parado&&c.criado&&new Date(dados.agora)-new Date(c.criado)>864e5);if(inst.length)al.push({c:'',t:`${inst.length} cliente${inst.length>1?'s pagaram e não instalaram':' pagou e não instalou'}`,s:nomes(inst),b:'Ajudar',id:inst[0].id});
  const rec=vs.filter(v=>new Date(dados.agora)-new Date(v.aprovado_em)<2*864e5).slice(0,3);rec.forEach(v=>al.push({c:'vd',t:`${v.renovacao?'Renovou':v.assinatura?'Assinatura':'Venda nova'}: ${(v.cliente_nome||'cliente').split(' ')[0]} · ${real(v.valor)}`,s:quando(v.aprovado_em)+' · chave '+(v.renovacao?'renovada':'criada')+' sozinha'}));
  const pixs=(dados.vendas||[]).filter(v=>v.status==='pix_aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<7*864e5);
- const pixH=pixs.map((v,i)=>`<div class="card al"><span class="p"></span><div class="t"><b>${esc('Pix aguardando: '+(v.cliente_nome||'cliente')+' · '+real(v.valor))}</b><span>${esc('Código '+String(v.ref).slice(0,8).toUpperCase()+' · '+quando(v.criado_em)+' · confira no app do banco antes de confirmar')}</span></div><button data-px="${i}" data-a="confirmar">Confirmar</button><button data-px="${i}" data-a="recusar" style="margin-left:6px">Não entrou</button></div>`).join('');
+ const pixH=pixs.map((v,i)=>`<div class="card al pxal"><span class="p"></span><div class="t"><b>${esc('Pix aguardando: '+(v.cliente_nome||'cliente')+' · '+real(v.valor))}</b><span>${esc('Código '+String(v.ref).slice(0,8).toUpperCase()+' · '+quando(v.criado_em)+' · confira no app do banco antes de confirmar')}</span></div><div class="bts"><button data-px="${i}" data-a="confirmar">Confirmar: o Pix entrou</button><button class="nao" data-px="${i}" data-a="recusar">Não entrou</button></div></div>`).join('');
  $('#iAlertas').innerHTML=pixH+(al.length?al.map((x,i)=>`<div class="card al"><span class="p ${x.c}"></span><div class="t"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>${x.b?`<button data-al="${i}">${x.b}</button>`:''}</div>`).join(''):(pixH?'':'<div class="card vazio">Tudo em dia. Nada precisa de você agora.</div>'));
  $$('[data-px]').forEach(b=>b.onclick=()=>pixDecide(pixs[+b.dataset.px],b.dataset.a));
  $$('[data-al]').forEach(b=>b.onclick=()=>{const x=al[+b.dataset.al];if(x.id){fichaId=x.id;abre('aFicha');desFicha()}else{filtro=x.f;$$('#filtro button').forEach(y=>y.classList.toggle('a',y.dataset.f===x.f));desClientes();abre('aClientes')}});
