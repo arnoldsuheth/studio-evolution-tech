@@ -359,7 +359,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
  const P=$('#planos'),T=P.querySelector('.pl-top b'),tit=T.textContent;
  const pm=$('#pgmodo');const marca=m=>{modo=m;pm.querySelectorAll('button').forEach(y=>y.classList.toggle('a',y.dataset.m===m));$('#pgel').textContent=m==='auto'?'SEU E-MAIL':'SEU E-MAIL (OPCIONAL)';$('#pgb').textContent=m==='pix'?'Gerar o Pix de '+brl(VAL[plano].pix)+' →':'Ir para o pagamento →'};
  pm.addEventListener('click',e=>{const x=e.target.closest('button');if(x)marca(x.dataset.m)});
- const abrePg=p=>{plano=p;pm.querySelector('[data-m="auto"]').hidden=p==='anual';pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'Plano mensal · cancele quando quiser';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
+ const abrePg=p=>{plano=p;pm.querySelector('[data-m="auto"]').hidden=true;/* assinatura escondida: o Mercado Pago recusou (exige conta MP do cliente) */pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'Plano mensal · cancele quando quiser';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
  const volta=()=>{P.classList.remove('pg','px');T.textContent=tit;$('#pgerr').textContent='';clearTimeout(tm)};
  $('#pgv').onclick=volta;$('#fechaPl').addEventListener('click',()=>setTimeout(volta,400));
  $('#pxv2').onclick=()=>{clearTimeout(tm);P.classList.remove('px');T.textContent='Seus dados'};
