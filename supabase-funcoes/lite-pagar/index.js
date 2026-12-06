@@ -4,6 +4,7 @@
 // /renovar_admin -> o painel do dono cria um link para o cliente renovar
 // /pix    -> Pix pelo QR Code do dono, com desconto; o dono confirma no painel
 // /status -> a página "Pagamento aprovado" pergunta se a chave já saiu
+// v11: compra "com instalação" (inst:true soma R$ 49,90); checkout só no cartão (sem boleto), centavos diferentes no Pix, aviso de cobrança em dobro, /status mostra menos dados
 import postgres from 'npm:postgres@3.4.5';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL'), { prepare: false, max: 1, idle_timeout: 20, connect_timeout: 15 });
@@ -47,9 +48,10 @@ async function criar(req) {
   if (lim.estourou) return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429);
   const tk = token();
   if (!tk) return resp({ ok: false, erro: 'O pagamento automático ainda está sendo ligado. Fale com a gente no WhatsApp.' }, 503);
-  const p = PLANOS[plano];
+  const inst = comInst(b, plano);
+  const p = inst ? somaInst(PLANOS[plano]) : PLANOS[plano];
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, teste)
-    values (${plano}, ${p.valor}, ${p.dias}, ${origem}, ${nome}, ${whats}, ${email || null}, ${tk.startsWith('TEST-')}) returning ref, plano`;
+    values (${plano}, ${p.valor}, ${p.dias}, ${origem + (inst ? ' +instalacao' : '')}, ${nome}, ${whats}, ${email || null}, ${tk.startsWith('TEST-')}) returning ref, plano`;
   const url = ipHandle() ? await linkInfinite(v, p, nome, email, whats) : await preferencia(tk, v, p, nome, email);
   if (!url) { await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`; return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502); }
   return resp({ ok: true, ref: v.ref, url });
@@ -69,7 +71,8 @@ async function preferencia(tk, v, p, nome, email) {
     },
     auto_return: 'approved',
     statement_descriptor: 'AINODELITE',
-    payment_methods: { installments: 1 },
+    // só cartão: boleto e lotérica ficam de fora (o boleto demora dias e a página diz "cartão")
+    payment_methods: { installments: 1, excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }] },
   };
   const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
     method: 'POST',
@@ -206,6 +209,9 @@ async function avisoInfinite(req) {
 
 // Pix pelo QR Code do dono (10% de desconto): a venda fica "pix_aguardando" até o dono conferir o banco e confirmar no painel
 const PIX = { mensal: 17.90, anual: 179.00, suporte: 49.90 };
+const INST = 49.90; // instalação com suporte comprada junto com o plano
+const comInst = (b, plano) => b.inst === true && plano !== 'suporte';
+const somaInst = (p) => ({ ...p, valor: Math.round((p.valor + INST) * 100) / 100, titulo: p.titulo + ' + instalação com suporte' });
 async function pix(req) {
   const b = await req.json().catch(() => ({}));
   const plano = PIX[b.plano] ? b.plano : 'mensal';
@@ -219,9 +225,17 @@ async function pix(req) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
   const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
   if (lim.estourou) return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429);
+  // centavos diferentes para cada Pix esperando (17,90, 17,89, 17,88...): o dono acha quem pagou pelo valor no extrato.
+  // o cliente nunca paga mais que o preço anunciado, só alguns centavos a menos.
+  const inst = comInst(b, plano);
+  const usados = await sql`select valor from public.lite_vendas where status='pix_aguardando' and plano=${plano} and criado_em > now() - interval '30 days'`;
+  const ocup = new Set(usados.map((x) => Math.round(Number(x.valor) * 100)));
+  let centavos = Math.round((PIX[plano] + (inst ? INST : 0)) * 100);
+  for (let k = 0; k < 50; k++) { if (!ocup.has(centavos - k)) { centavos -= k; break; } }
+  const valor = centavos / 100;
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, status, mp_status)
-    values (${plano}, ${PIX[plano]}, ${PLANOS[plano].dias}, ${origem + ' (pix)'}, ${nome}, ${whats}, ${email || null}, 'pix_aguardando', 'pix') returning ref`;
-  return resp({ ok: true, ref: v.ref, valor: PIX[plano], codigo: String(v.ref).slice(0, 8).toUpperCase() });
+    values (${plano}, ${valor}, ${PLANOS[plano].dias}, ${origem + ' (pix)' + (inst ? ' +instalacao' : '')}, ${nome}, ${whats}, ${email || null}, 'pix_aguardando', 'pix') returning ref`;
+  return resp({ ok: true, ref: v.ref, valor, codigo: String(v.ref).slice(0, 8).toUpperCase() });
 }
 
 async function aviso(req) {
@@ -257,7 +271,18 @@ async function aviso(req) {
   const nome = [pg.payer?.first_name, pg.payer?.last_name].filter(Boolean).join(' ');
   const [res] = await sql`select public.lite_venda_aprovar(${ref}::uuid, ${String(pg.id)}, ${nome}, ${pg.payer?.email || ''}, ${Number(pg.transaction_amount) || 0}) as r`;
   if (!res.r?.ok) console.error('aprovar falhou', res.r?.erro || '');
+  if (res.r?.ja) await pagouDuasVezes(ref, pg);
   return resp({ ok: true });
+}
+
+// o cliente pagou de novo uma venda que já estava paga: registra a cobrança em dobro para o painel avisar o dono (devolver no Mercado Pago)
+async function pagouDuasVezes(ref, pg) {
+  const [v] = await sql`select plano, mp_pagamento, cliente_nome, cliente_whats, cliente_email, teste from public.lite_vendas where ref=${ref}`;
+  if (!v || v.mp_pagamento === String(pg.id)) return; // o mesmo pagamento avisado 2 vezes não é cobrança em dobro
+  await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, status, mp_status, mp_pagamento, teste)
+    values (${v.plano}, ${Number(pg.transaction_amount) || 0}, 0, ${'pago 2 vezes (venda ' + String(ref).slice(0, 8).toUpperCase() + ')'}, ${v.cliente_nome}, ${v.cliente_whats}, ${v.cliente_email}, 'pago_2x', 'approved', ${String(pg.id)}, ${v.teste})
+    on conflict (mp_pagamento) do nothing`;
+  console.error('cobranca em dobro', String(ref).slice(0, 8), String(pg.id));
 }
 
 // cada mensalidade da assinatura: confere na API e soma 30 dias na chave
@@ -281,7 +306,10 @@ async function status(req) {
   if (!uuidOk(ref)) return resp({ status: 'desconhecida' }, 400);
   const [r] = await sql`select public.lite_venda_status(${ref}::uuid) as s`;
   const s = r.s || {};
-  return resp({ status: s.status, plano: s.plano, codigo: s.codigo || null, vence_em: s.vence_em || null, nome: s.nome || '', whats: s.whats || '', email: s.email || '' });
+  // WhatsApp e e-mail do cliente só voltam nos 3 primeiros dias depois de aprovada (a página "Pagamento aprovado" usa para mandar a chave para ele mesmo)
+  const [a] = await sql`select aprovado_em > now() - interval '3 days' as novo, coalesce(origem,'') like '%+instalacao%' as inst from public.lite_vendas where ref=${ref}::uuid`;
+  const ve = !!a?.novo;
+  return resp({ status: s.status, plano: s.plano, inst: !!a?.inst, codigo: s.codigo || null, vence_em: s.vence_em || null, nome: String(s.nome || '').split(' ')[0], whats: ve ? s.whats || '' : '', email: ve ? s.email || '' : '' });
 }
 
 Deno.serve(async (req) => {

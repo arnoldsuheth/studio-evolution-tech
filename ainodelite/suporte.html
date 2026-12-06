@@ -29,23 +29,25 @@ input{width:100%;padding:14px;font-size:17px;border:1.5px solid var(--linha);bor
  <h1>Instalação com suporte</h1>
  <p>Uma pessoa do Studio instala o AI Node Lite junto com você, pelo WhatsApp, até o app funcionar no seu celular.</p>
  <div class="card"><div class="preco">R$ 49,90 <small>pago uma vez</small></div>
-  <ul><li>A gente te guia passo a passo, com calma.</li><li>Só termina quando o app estiver funcionando.</li><li>Depois do pagamento, o botão do WhatsApp aparece aqui.</li></ul></div>
+  <ul><li>A gente te guia passo a passo, com calma.</li><li>Só termina quando o app estiver funcionando.</li><li>Depois do pagamento, o botão do WhatsApp aparece aqui.</li><li>Desistiu antes da instalação? Em até 7 dias, devolvemos tudo.</li></ul></div>
  <form id="f" novalidate>
   <label for="n">SEU NOME</label><input id="n" autocomplete="name" maxlength="80">
   <label for="w">SEU WHATSAPP (COM DDD)</label><input id="w" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999">
   <div class="modo" id="modo"><button type="button" data-m="pix" class="a"><div><b>Pix</b><small>Paga pelo app do seu banco.</small></div><b>R$ 49,90</b></button><button type="button" data-m="cartao"><div><b>Cartão</b><small>Pelo Mercado Pago.</small></div><b>R$ 49,90</b></button></div>
+  <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font:400 14px/1.4 Inter,system-ui,-apple-system,&quot;Segoe UI&quot;,Arial,sans-serif;letter-spacing:0;color:var(--tx);cursor:pointer"><input type="checkbox" id="aceite" style="width:22px;height:22px;flex:none;margin:0;accent-color:#ff6a00"><span>Li e aceito os <a href="termos.html" style="color:inherit">Termos de uso</a> e a <a href="privacidade.html" style="color:inherit">Política de privacidade</a></span></label>
   <button class="btn" id="b" type="submit">Continuar para o pagamento</button><div class="erro" id="er" role="status"></div>
  </form>
  <a class="voltar" id="volta1" href="instalar.html">Voltar e instalar sozinho (grátis)</a>
 </section>
 
 <section id="t2" hidden>
- <h1>Pague com Pix</h1><p>Pague R$ 49,90 pelo app do seu banco:</p>
+ <h1>Pague com Pix</h1><p>Pague <b id="vpix">R$ 49,90</b> pelo app do seu banco:</p>
  <div class="qr" id="qr"></div>
  <p style="font-size:13.5px">Ou copie o código e cole no app do banco (Pix Copia e Cola):</p>
  <div class="cc"><input id="cod" readonly aria-label="Código Pix"><button type="button" id="cop">Copiar</button></div>
  <a class="btn" id="zapPix" href="#" target="_blank">Já paguei, enviar comprovante</a>
- <div class="esp"><span></span><b id="est">Assim que o pagamento for confirmado, o botão do WhatsApp aparece aqui.</b></div>
+ <p id="nota2" style="font-size:13px;margin:6px 0 0" hidden>Pague exatamente este valor. Os centavos a menos ajudam a gente a achar o seu Pix.</p>
+ <div class="esp"><span></span><b id="est">Conferimos no banco, em geral em até 1 hora (das 8h às 22h). Assim que confirmar, o botão do WhatsApp aparece aqui.</b></div>
 </section>
 
 <section id="t3" hidden>
@@ -77,17 +79,26 @@ input{width:100%;padding:14px;font-size:17px;border:1.5px solid var(--linha);bor
    if(!$('t4').hidden&&['erro','cancelada'].includes(d.status)){tela('t4');$('msg4').textContent='O pagamento não foi concluído.';return}}catch(_){}
   setTimeout(()=>confere(tent+1),tent<20?4000:10000)};
  $('f').onsubmit=async e=>{e.preventDefault();const b=$('b'),er=$('er');er.textContent='';nome=$('n').value.trim();const whats=$('w').value.replace(/\D/g,'');
-  if(nome.length<2){er.textContent='Escreva o seu nome.';return}if(whats.length<10){er.textContent='Escreva o WhatsApp com DDD.';return}
+  if(nome.length<2){er.textContent='Escreva o seu nome.';return}if(whats.length<10){er.textContent='Escreva o WhatsApp com DDD.';return}if(!$('aceite').checked){er.textContent='Marque o quadradinho dos Termos para continuar.';return}
   b.disabled=true;b.textContent='Abrindo o pagamento…';
   try{const j=await fetch(F+(modo==='pix'?'/pix':'/criar'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano:'suporte',nome,whats:'55'+whats,origem:'suporte'+(chave?' '+chave:'')})}).then(r=>r.json());
    if(!j.ok){er.textContent=j.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Continuar para o pagamento';return}
-   ref=j.ref;cod=String(ref).slice(0,8).toUpperCase();try{localStorage.setItem('ainl_sup',ref)}catch(_){}
+   ref=j.ref;cod=String(ref).slice(0,8).toUpperCase();
    if(modo==='cartao'){location.href=j.url;return}
-   const pay=brcode(VAL);const qr=qrcode(0,'M');qr.addData(pay);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true});$('cod').value=pay;
-   $('cop').onclick=async()=>{try{await navigator.clipboard.writeText(pay);$('cop').textContent='Copiado'}catch(_){$('cod').select()}};
-   $('zapPix').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(zapTxt()+'\nSegue o comprovante:');
-   tela('t2');scrollTo(0,0);setTimeout(confere,4000)}
+   try{localStorage.setItem('ainl_sup',JSON.stringify({ref,valor:j.valor,nome,chave,t:Date.now()}))}catch(_){}
+   mostraPix(Number(j.valor)||VAL)}
   catch(_){er.textContent='Sem internet? Tente de novo.';b.disabled=false;b.textContent='Continuar para o pagamento'}};
+ /* tela do Pix (QR Code e Copia e Cola) */
+ function mostraPix(v){const pay=brcode(v);const qr=qrcode(0,'M');qr.addData(pay);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true});$('cod').value=pay;
+  $('vpix').textContent='R$ '+v.toFixed(2).replace('.',',');$('nota2').hidden=v===VAL;
+  $('cop').onclick=async()=>{try{await navigator.clipboard.writeText(pay);$('cop').textContent='Copiado'}catch(_){$('cod').select()}};
+  $('zapPix').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(zapTxt()+'\nValor: R$ '+v.toFixed(2).replace('.',',')+'\nSegue o comprovante:');
+  tela('t2');scrollTo(0,0);setTimeout(confere,4000)}
+ /* voltou depois de fechar a página no meio do Pix: mostra o mesmo Pix (ou o botão do WhatsApp, se já foi confirmado) */
+ if(!ref){let s=null;try{s=JSON.parse(localStorage.getItem('ainl_sup')||'null')}catch(_){}
+  if(s&&s.ref&&Date.now()-s.t<2*864e5){(async()=>{try{const d=await fetch(F+'/status?ref='+s.ref).then(r=>r.json());
+   if(d.status!=='aprovada'&&d.status!=='pix_aguardando')return;
+   ref=s.ref;cod=ref.slice(0,8).toUpperCase();nome=s.nome||'';if(d.status==='aprovada'){liberado();return}mostraPix(Number(s.valor)||VAL)}catch(_){}})()}}
  /* volta do Mercado Pago (cartão): suporte.html?ref=... */
  if(/^[0-9a-f-]{36}$/i.test(ref)){cod=ref.slice(0,8).toUpperCase();tela('t4');$('msg4').textContent=q.get('f')==='1'?'O pagamento não foi concluído. Você pode tentar de novo.':'Conferindo o seu pagamento…';if(q.get('f')!=='1')confere()}
 })();

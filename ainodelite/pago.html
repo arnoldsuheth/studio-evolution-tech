@@ -32,7 +32,7 @@ p{color:#3b4047}p+p{margin-top:8px}
  <div class="roda" aria-hidden="true"></div>
  <div class="mono" style="text-align:center">CONFERINDO O PAGAMENTO</div>
  <h1 style="text-align:center">Só um instante…</h1>
- <p style="text-align:center" id="espT">Estamos esperando a confirmação do Mercado Pago. No Pix, costuma levar menos de 1 minuto. Não feche esta página.</p>
+ <p style="text-align:center" id="espT">Estamos esperando a confirmação do pagamento. Costuma levar menos de 1 minuto. Pode deixar esta página aberta.</p>
 </section>
 
 <!-- pagamento aprovado -->
@@ -58,7 +58,7 @@ p{color:#3b4047}p+p{margin-top:8px}
  <div class="mono">PAGAMENTO NÃO CONCLUÍDO</div>
  <h1>O pagamento não foi aprovado.</h1>
  <p>Nenhum valor foi cobrado. Você pode tentar de novo, com Pix ou outro cartão.</p>
- <a class="bt p" href="vendas-teste.html#preco">Tentar de novo</a>
+ <a class="bt p" id="denovo" href="familia.html#preco">Tentar de novo</a>
 </section>
 
 <p class="ajuda">Ficou com dúvida? Veja as <a href="duvidas.html">dúvidas frequentes</a>.</p>
@@ -83,12 +83,13 @@ function aprovado(d){
  $('#mail').href='mailto:'+(d.email||'')+'?subject='+encodeURIComponent('Sua chave do AI Node Lite')+'&body='+encodeURIComponent(txt);
  $('#inst').href=link;
  $('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(c);$('#msg').textContent='Chave copiada.'}catch(_){$('#msg').textContent='Segure a chave para copiar.'}};
- try{localStorage.removeItem('ainl_ref')}catch(_){}
+ try{localStorage.removeItem('ainl_ref');localStorage.removeItem('ainl_pix')}catch(_){}
 }
 async function confere(){
  if(!/^[0-9a-f-]{36}$/i.test(ref)){mostra('nao');return}
  try{const d=await fetch(F+'/status?ref='+ref).then(r=>r.json());
   if(d.status==='aprovada'&&d.codigo){aprovado(d);return}
+  if(d.status==='pix_recusado'){mostra('nao');$('#nao h1').textContent='Não encontramos o seu Pix.';$('#nao p').textContent='Se você já pagou, fale com a gente no WhatsApp e mande o comprovante. A gente resolve.';try{localStorage.removeItem('ainl_pix')}catch(_){}return}
   if(['cancelada','devolvida','erro','desconhecida'].includes(d.status)&&tent>2){mostra('nao');return}
   if(q.get('f')==='1'&&tent>3){mostra('nao');return}
  }catch(_){}
@@ -96,6 +97,8 @@ async function confere(){
  if(tent===40)$('#espT').textContent='Está demorando mais que o normal. Se você já pagou, fique tranquilo: a chave chega aqui. Se preferir, fale com a gente no WhatsApp.';
  setTimeout(confere,tent<20?3000:8000);
 }
+/* "Tentar de novo" volta para a página do anúncio de onde o cliente veio */
+try{const o=localStorage.getItem('ainl_origem')||'';if(/^[a-z]+\.html$/.test(o))$('#denovo').href=o+'#preco'}catch(_){}
 confere();
 </script>
 </body></html>

@@ -27,6 +27,7 @@ summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-si
 .smart{background:linear-gradient(160deg,#0d4f5c,#1d8a9a 60%,#34b3c2);color:#fff;padding:14px}.smart h4{font-size:17px;font-weight:400;margin-bottom:6px}.smart p{font-size:12px;line-height:1.4;color:#fff}
 .smart dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:10px;font-size:12px}.smart dd{word-break:break-all;margin:0}.smart .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.smart .bt span{padding:5px 10px;background:#fff;color:#111;font-size:12px;font-weight:600}.smart .bt .x{outline:3px solid #ffd400;outline-offset:2px}
 .chr{background:#2b2d31;color:#e8eaed;padding:12px;font-size:13px}.chr .lin{display:flex;align-items:center;gap:10px;background:#3c3f44;border-radius:10px;padding:9px 11px}.chr .lin b{display:block;font-weight:600;word-break:break-all}.chr .lin small{color:#bdc1c6}.chr .lin i{margin-left:auto;font-style:normal;font-size:20px;outline:3px solid #ffd400;outline-offset:2px;border-radius:4px;padding:0 6px}
+.chr.edg{background:#f3f3f3;color:#1b1b1b}.chr.edg .lin,.chr.edg .bx{background:#fff;border:1px solid #e0e0e0}.chr.edg .lin small{color:#5f5f5f}.chr.edg .bx .bts span{border-color:#c4c4c4;color:#1b1b1b}.chr.edg .bx .bts .x{border-color:#0067c0;color:#0067c0}
 .chr .seta{text-align:center;color:var(--lj);margin:5px 0}.chr .bx{background:#3c3f44;border-radius:10px;padding:10px}.chr .bx p{color:#bdc1c6;font-size:12px;margin-bottom:8px}.chr .bx .bts{display:flex;justify-content:flex-end;gap:8px}.chr .bx .bts span{padding:5px 10px;border-radius:99px;border:1px solid #5f6368;font-size:12px}.chr .bx .bts .x{border-color:#8ab4f8;color:#8ab4f8;outline:3px solid #ffd400;outline-offset:2px}
 .pronto{background:#10291c;border:1px solid #1f6b43;border-radius:18px;padding:14px;margin:4px 0 14px;font-size:15px;color:#c9f0da}.pronto b{color:#fff}
 .ajuda{display:block;text-align:center;border:1.5px solid var(--linha);color:#e3e5e8;font-weight:800;border-radius:14px;padding:13px;text-decoration:none;margin-bottom:12px}
@@ -54,11 +55,18 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:22px}foot
 <section class="st"><i>2</i><div>
  <h2>Abra o arquivo</h2>
  <p>Abra a pasta <b>Downloads</b> e dê dois cliques em <b class="lj nome" id="nm1">AI-Node-Lite.exe</b>. Não mude o nome dele.</p>
- <details><summary>Apareceu um aviso na tela? É normal</summary><div class="dt">
-  <p>O computador mostra esses avisos com <b>todo programa novo</b>, porque ele ainda não conhece o AI Node Lite. É só seguir assim:</p>
-  <h3>Aviso do Chrome (na lista de downloads)</h3>
+ <details><summary>O computador pediu para confirmar? Veja como seguir</summary><div class="dt">
+  <p>O computador pede essa confirmação com <b>todo programa novo e pequeno</b>, que ele ainda não conhece. Não quer dizer que tem algum problema. É só seguir assim:</p>
+  <div id="avChrome">
+  <h3>Se você usa o Google Chrome</h3>
   <p>Clique na setinha <b class="lj">›</b> e depois em <b class="lj">Baixar arquivo suspeito</b>.</p>
   <div class="win chr"><div class="lin"><div><b class="nome nm">AI-Node-Lite.exe</b><small>Download suspeito bloqueado</small></div><i>›</i></div><div class="seta">depois</div><div class="bx"><p>Este arquivo pode ser perigoso.</p><div class="bts"><span>Excluir do histórico</span><span class="x">Baixar arquivo suspeito</span></div></div></div>
+  </div>
+  <div id="avEdge">
+  <h3>Se você usa o Microsoft Edge (o "e" azul)</h3>
+  <p>Na lista de downloads, passe o mouse no arquivo, clique nos <b class="lj">três pontinhos ⋯</b> e depois em <b class="lj">Manter</b>. Se aparecer outra janela, clique em <b class="lj">Mostrar mais</b> e depois em <b class="lj">Manter mesmo assim</b>.</p>
+  <div class="win chr edg"><div class="lin"><div><b class="nome nm">AI-Node-Lite.exe</b><small>não é baixado com frequência. Verifique se você confia nele antes de abrir.</small></div><i>⋯</i></div><div class="seta">depois</div><div class="bx"><div class="bts"><span>Excluir</span><span class="x">Manter</span></div></div></div>
+  </div>
   <h3>Tela azul do Windows</h3>
   <p>Clique em <b class="lj">Mais informações</b> e depois em <b class="lj">Executar assim mesmo</b>.</p>
   <div class="win smart"><h4>O Windows protegeu o computador</h4><p>O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido fosse iniciado. A execução deste aplicativo pode colocar o computador em risco.</p><dl><dt>Aplicativo:</dt><dd class="nm">AI-Node-Lite.exe</dd><dt>Fornecedor:</dt><dd>Fornecedor desconhecido</dd></dl><div class="bt"><span class="x">Executar assim mesmo</span><span>Não executar</span></div></div>
@@ -75,7 +83,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:22px}foot
 <div class="pronto"><b>Pronto!</b> O app abre no celular já ligado ao seu computador. Agora é só tocar nos botões.</div>
 
 <a class="ajuda" href="duvidas.html">Travou em algum passo? Veja as dúvidas</a>
-<a class="sup" id="sup" href="suporte.html"><div><b>Prefere que a gente instale com você?</b><small>Instalação com suporte pelo WhatsApp</small></div><em>R$ 49,90 ›</em></a>
+<a class="sup" id="sup" href="suporte.html"><div><b>Prefere que a gente instale junto com você?</b><small>A gente faz a instalação com você, passo a passo, pelo WhatsApp</small></div><em>R$ 49,90 ›</em></a>
 
 <footer>AI Node Lite · Studio Evolution Tech<br><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></footer>
 </main>
@@ -88,6 +96,8 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:22px}foot
  /* Li e aceito: só baixa com o quadradinho marcado (e com a chave) */
  c.onchange=()=>{b.classList.toggle('desl',!c.checked||!ok);if(c.checked)f.hidden=true};
  b.onclick=e=>{if(!c.checked||!ok){e.preventDefault();f.textContent=!ok?'Digite a sua chave acima antes de baixar.':'Marque o quadradinho acima para baixar.';f.hidden=false}};
+ /* mostra só o aviso do navegador que a pessoa está usando (Edge ou Chrome); nos outros, mostra os dois */
+ const ua=navigator.userAgent;if(/Edg\//.test(ua))$('avChrome').hidden=true;else if(/Chrome\//.test(ua))$('avEdge').hidden=true;
  /* No celular: avisa que é para abrir no computador */
  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){$('noCel').hidden=false;const t='Link para instalar o AI Node Lite no computador:\n'+location.href;$('celZap').href='https://wa.me/?text='+encodeURIComponent(t);
   $('celCop').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('celCop').textContent='Copiado'}catch(_){}}}
