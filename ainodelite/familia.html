@@ -205,6 +205,9 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 .pgf .pginst{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px;border:1.5px dashed var(--lj);border-radius:12px;cursor:pointer;font:400 14px/1.4 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;color:var(--tx);background:#fff}
 .pgf .pginst input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--lj)}.pgf .pginst b{display:block;font-size:15px;color:var(--tx)}.pgf .pginst small{display:block;color:var(--mute);font-size:13.5px}
 </style>
+<!-- Meta Pixel (contador de visitas e vendas) -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1709959923896966');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1709959923896966&ev=PageView&noscript=1"/></noscript>
 </head><body>
 
 <header class="top"><div class="w"><a class="fab" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener" aria-label="Studio Evolution Tech"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><span class="nm">Studio Evolution <em>Tech</em></span></a><i class="div"></i><span class="prod"><img src="icone-192.png" alt=""><b>AI Node <span>Lite</span></b></span><a class="mini" href="#preco">Ver planos</a></div></header>
@@ -362,7 +365,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
  const pm=$('#pgmodo');const marca=m=>{modo=m;pm.querySelectorAll('button').forEach(y=>y.classList.toggle('a',y.dataset.m===m));$('#pgel').textContent=m==='auto'?'SEU E-MAIL':'SEU E-MAIL (OPCIONAL)';pm.querySelector('[data-v="pix"]').textContent=brl(VAL[plano].pix+ext());pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[plano].cartao+ext());$('#pgb').textContent=m==='pix'?'Gerar o Pix de '+brl(VAL[plano].pix+ext())+' →':'Ir para o pagamento →'};
  $('#pginst').onchange=()=>marca(modo);
  pm.addEventListener('click',e=>{const x=e.target.closest('button');if(x)marca(x.dataset.m)});
- const abrePg=p=>{plano=p;pm.querySelector('[data-m="auto"]').hidden=true;/* assinatura escondida: o Mercado Pago recusou (exige conta MP do cliente) */pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'30 dias · sem cobrança automática';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
+ const abrePg=p=>{plano=p;try{fbq('track','InitiateCheckout',{content_name:'familia',currency:'BRL',value:VAL[p].cartao})}catch(_){};pm.querySelector('[data-m="auto"]').hidden=true;/* assinatura escondida: o Mercado Pago recusou (exige conta MP do cliente) */pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'30 dias · sem cobrança automática';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
  const volta=()=>{P.classList.remove('pg','px');T.textContent=tit;$('#pgerr').textContent='';clearTimeout(tm)};
  $('#pgv').onclick=volta;$('#fechaPl').addEventListener('click',()=>setTimeout(volta,400));
  $('#pxv2').onclick=()=>{clearTimeout(tm);try{localStorage.removeItem('ainl_pix')}catch(_){}P.classList.remove('px');T.textContent='Seus dados'};
@@ -387,7 +390,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
   const rota=modo==='pix'?'/pix':modo==='auto'?'/assinar':'/criar';
   try{const r=await fetch(F+rota,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano,nome,whats:'55'+whats,email,inst:$('#pginst').checked,origem:location.pathname.split('/').pop()})});const j=await r.json();
    try{localStorage.setItem('ainl_origem',location.pathname.split('/').pop())}catch(_){}
-   if(j.ok&&modo==='pix'){ref=j.ref;try{localStorage.setItem('ainl_ref',j.ref);localStorage.setItem('ainl_pix',JSON.stringify({ref:j.ref,plano,valor:j.valor,codigo:j.codigo,nome,inst:$('#pginst').checked,t:Date.now()}))}catch(_){}mostraPix(j,nome);b.disabled=false;b.textContent=txt;return}
+   if(j.ok&&modo==='pix'){ref=j.ref;try{fbq('track','AddPaymentInfo',{currency:'BRL',value:Number(j.valor)||VAL[plano].pix})}catch(_){};try{localStorage.setItem('ainl_ref',j.ref);localStorage.setItem('ainl_pix',JSON.stringify({ref:j.ref,plano,valor:j.valor,codigo:j.codigo,nome,inst:$('#pginst').checked,t:Date.now()}))}catch(_){}mostraPix(j,nome);b.disabled=false;b.textContent=txt;return}
    if(j.ok&&j.url){try{localStorage.setItem('ainl_ref',j.ref)}catch(_){}location.href=j.url;return}er.textContent=j.erro||'Não deu certo. Tente de novo.'}
   catch(_){er.textContent='Sem internet? Tente de novo.'}
   b.disabled=false;b.textContent=txt};
