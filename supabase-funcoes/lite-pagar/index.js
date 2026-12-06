@@ -12,6 +12,7 @@ const FUNC = 'https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar';
 const PLANOS = {
   mensal: { valor: 19.90, dias: 30, titulo: 'AI Node Lite · 1 mês' },
   anual: { valor: 199.00, dias: 365, titulo: 'AI Node Lite · 1 ano' },
+  suporte: { valor: 49.90, dias: 0, titulo: 'AI Node Lite · Instalação com suporte' },
 };
 const cors = {
   'Access-Control-Allow-Origin': SITE,
@@ -55,15 +56,16 @@ async function criar(req) {
 }
 
 async function preferencia(tk, v, p, nome, email) {
+  const volta = v.plano === 'suporte' ? 'suporte.html' : 'pago.html';
   const pref = {
     items: [{ id: 'ainodelite-' + v.plano, title: p.titulo, quantity: 1, unit_price: p.valor, currency_id: 'BRL' }],
     payer: { name: nome, ...(email ? { email } : {}) },
     external_reference: v.ref,
     notification_url: FUNC + '/aviso',
     back_urls: {
-      success: SITE + '/ainodelite/pago.html?ref=' + v.ref,
-      pending: SITE + '/ainodelite/pago.html?ref=' + v.ref,
-      failure: SITE + '/ainodelite/pago.html?ref=' + v.ref + '&f=1',
+      success: SITE + '/ainodelite/' + volta + '?ref=' + v.ref,
+      pending: SITE + '/ainodelite/' + volta + '?ref=' + v.ref,
+      failure: SITE + '/ainodelite/' + volta + '?ref=' + v.ref + '&f=1',
     },
     auto_return: 'approved',
     statement_descriptor: 'AINODELITE',
@@ -120,7 +122,7 @@ async function assinar(req) {
 // Renovar pelo app do cliente (Pix ou cartão, uma vez): soma os dias na mesma chave
 async function renovar(req) {
   const b = await req.json().catch(() => ({}));
-  const plano = PLANOS[b.plano] ? b.plano : 'mensal';
+  const plano = PLANOS[b.plano] && b.plano !== 'suporte' ? b.plano : 'mensal';
   if (!uuidOk(b.cel) || typeof b.segredo !== 'string' || b.segredo.length < 16) return resp({ ok: false, erro: 'Abra pelo app.' }, 400);
   const [pc] = await sql`select public.lite_cel_pc(${b.cel}::uuid, ${b.segredo}) as id`;
   if (!pc?.id) return resp({ ok: false, erro: 'Este celular não está ligado a um PC.' }, 403);
@@ -141,7 +143,7 @@ async function renovar(req) {
 // Painel do dono: gera um link de pagamento que soma dias na chave do cliente
 async function renovarAdmin(req) {
   const b = await req.json().catch(() => ({}));
-  const plano = PLANOS[b.plano] ? b.plano : 'mensal';
+  const plano = PLANOS[b.plano] && b.plano !== 'suporte' ? b.plano : 'mensal';
   if (!uuidOk(b.chave) || typeof b.senha !== 'string' || !b.senha) return resp({ ok: false, erro: 'Dados incompletos.' }, 400);
   let ok = false;
   try { [{ ok }] = await sql`select public.lite_admin_ok(${b.senha}) as ok`; } catch (_) { return resp({ ok: false, erro: 'Muitas tentativas. Espere 15 minutos.' }, 429); }
@@ -203,7 +205,7 @@ async function avisoInfinite(req) {
 }
 
 // Pix pelo QR Code do dono (10% de desconto): a venda fica "pix_aguardando" até o dono conferir o banco e confirmar no painel
-const PIX = { mensal: 17.90, anual: 179.00 };
+const PIX = { mensal: 17.90, anual: 179.00, suporte: 49.90 };
 async function pix(req) {
   const b = await req.json().catch(() => ({}));
   const plano = PIX[b.plano] ? b.plano : 'mensal';

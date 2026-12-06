@@ -1,0 +1,94 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
+<link rel="icon" href="icone-32.png"><title>Instalação com suporte · AI Node Lite</title>
+<style>
+:root{--fundo:#121316;--card:#1d1f24;--linha:#2c2f36;--tx:#f2f3f5;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fundo);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:22px 18px 40px}
+main{max-width:520px;margin:0 auto}.lg{font-weight:900;font-size:22px}.lg b{color:var(--lj)}.sub{font:700 10px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--lj);margin:2px 0 16px}
+h1{font-size:25px;line-height:1.2;margin-bottom:6px}p{color:#c3c7cd}.lj{color:var(--lj)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:16px 14px;margin:14px 0}
+ul{padding-left:20px;color:#c3c7cd;font-size:15px}ul li{margin:4px 0}
+.preco{font-size:30px;font-weight:900;margin:2px 0}.preco small{font-size:14px;color:var(--mute);font-weight:600}
+label{display:block;font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--mute);margin:12px 0 5px}
+input{width:100%;padding:14px;font-size:17px;border:1.5px solid var(--linha);border-radius:12px;background:#111;color:#fff}
+.modo{display:grid;gap:8px;margin-top:12px}.modo button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:12px;border:1.5px solid var(--linha);background:#16181c;color:var(--tx);font:inherit;cursor:pointer}.modo button div{flex:1}.modo button b{display:block}.modo button small{color:var(--mute);font-size:13px}.modo button.a{border-color:var(--lj);box-shadow:3px 3px 0 var(--lj)}
+.btn{display:block;width:100%;text-align:center;background:var(--lj);color:#1a1208;font-weight:900;font-size:17px;border-radius:14px;padding:15px;margin-top:14px;border:0;cursor:pointer;text-decoration:none}.btn[disabled]{opacity:.6}
+.erro{color:#ff6b6b;font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+.qr{width:170px;max-width:60%;margin:10px auto;background:#fff;padding:10px;border-radius:14px}.qr svg{display:block;width:100%;height:auto}
+.cc{display:flex;gap:8px;margin-top:8px}.cc input{font-size:13px;padding:11px}.cc button{border:1.5px solid var(--tx);background:transparent;color:var(--tx);border-radius:12px;padding:0 14px;font-weight:800;cursor:pointer}
+.esp{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-top:12px}.esp span{width:10px;height:10px;border-radius:50%;background:var(--lj);flex:none;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+.ok{background:#10291c;border:1px solid #1f6b43;border-radius:18px;padding:16px 14px;margin:14px 0;color:#c9f0da}.ok h2{color:#fff;font-size:20px;margin-bottom:4px}
+.voltar{display:block;text-align:center;color:var(--mute);font-size:14px;margin-top:14px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="lg">AI Node <b>Lite</b></div><div class="sub">STUDIO EVOLUTION TECH</div>
+
+<section id="t1">
+ <h1>Instalação com suporte</h1>
+ <p>Uma pessoa do Studio instala o AI Node Lite junto com você, pelo WhatsApp, até o app funcionar no seu celular.</p>
+ <div class="card"><div class="preco">R$ 49,90 <small>pago uma vez</small></div>
+  <ul><li>A gente te guia passo a passo, com calma.</li><li>Só termina quando o app estiver funcionando.</li><li>Depois do pagamento, o botão do WhatsApp aparece aqui.</li></ul></div>
+ <form id="f" novalidate>
+  <label for="n">SEU NOME</label><input id="n" autocomplete="name" maxlength="80">
+  <label for="w">SEU WHATSAPP (COM DDD)</label><input id="w" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999">
+  <div class="modo" id="modo"><button type="button" data-m="pix" class="a"><div><b>Pix</b><small>Paga pelo app do seu banco.</small></div><b>R$ 49,90</b></button><button type="button" data-m="cartao"><div><b>Cartão</b><small>Pelo Mercado Pago.</small></div><b>R$ 49,90</b></button></div>
+  <button class="btn" id="b" type="submit">Continuar para o pagamento</button><div class="erro" id="er" role="status"></div>
+ </form>
+ <a class="voltar" id="volta1" href="instalar.html">Voltar e instalar sozinho (grátis)</a>
+</section>
+
+<section id="t2" hidden>
+ <h1>Pague com Pix</h1><p>Pague R$ 49,90 pelo app do seu banco:</p>
+ <div class="qr" id="qr"></div>
+ <p style="font-size:13.5px">Ou copie o código e cole no app do banco (Pix Copia e Cola):</p>
+ <div class="cc"><input id="cod" readonly aria-label="Código Pix"><button type="button" id="cop">Copiar</button></div>
+ <a class="btn" id="zapPix" href="#" target="_blank">Já paguei, enviar comprovante</a>
+ <div class="esp"><span></span><b id="est">Assim que o pagamento for confirmado, o botão do WhatsApp aparece aqui.</b></div>
+</section>
+
+<section id="t3" hidden>
+ <div class="ok"><h2>Pagamento confirmado!</h2><p style="color:#c9f0da">Agora é só chamar a gente. Já deixamos a mensagem pronta.</p></div>
+ <a class="btn" id="zapOk" href="#" target="_blank">Falar com o suporte no WhatsApp</a>
+ <p style="margin-top:12px;font-size:14px">Deixe o computador ligado e perto de você na hora da instalação.</p>
+</section>
+
+<section id="t4" hidden><div class="card"><p id="msg4">Carregando…</p></div><a class="voltar" href="suporte.html">Tentar de novo</a></section>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(()=>{const $=s=>document.getElementById(s),F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar',ZAP='5527999998911',VAL=49.90;
+ const PIXK={chave:'suhethgamer@gmail.com',nome:'Studio Evolution Tech',cidade:'Vitoria'};
+ const q=new URLSearchParams(location.search),chave=(q.get('chave')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,14);
+ if(chave)$('volta1').href='instalar.html?chave='+encodeURIComponent(chave);
+ let modo='pix',ref=q.get('ref')||'',cod='',nome='';
+ const tela=n=>['t1','t2','t3','t4'].forEach(t=>$(t).hidden=t!==n);
+ const zapTxt=()=>'Olá! Paguei a instalação com suporte do AI Node Lite.\nCódigo da compra: '+cod+(nome?'\nNome: '+nome:'')+(chave?'\nMinha chave: '+chave:'');
+ $('modo').onclick=e=>{const x=e.target.closest('button');if(!x)return;modo=x.dataset.m;[...$('modo').children].forEach(y=>y.classList.toggle('a',y===x))};
+ $('w').oninput=e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length>6?'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4):d.length>2?'('+d.slice(0,2)+') '+d.slice(2):d};
+ const tlv=(i,v)=>i+String(v.length).padStart(2,'0')+v,sa=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').toUpperCase();
+ const crc=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
+ const brcode=v=>{const s=tlv('00','01')+tlv('26',tlv('00','br.gov.bcb.pix')+tlv('01',PIXK.chave))+tlv('52','0000')+tlv('53','986')+tlv('54',v.toFixed(2))+tlv('58','BR')+tlv('59',sa(PIXK.nome).slice(0,25))+tlv('60',sa(PIXK.cidade).slice(0,15))+tlv('62',tlv('05','***'))+'6304';return s+crc(s)};
+ const liberado=()=>{tela('t3');$('zapOk').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(zapTxt().replace('Paguei a instalação','Paguei e quero agendar a instalação'))};
+ const confere=async(tent=0)=>{try{const d=await fetch(F+'/status?ref='+ref).then(r=>r.json());if(d.nome&&!nome)nome=d.nome;
+   if(d.status==='aprovada'){liberado();return}
+   if(d.status==='pix_recusado'){$('est').textContent='Não encontramos este Pix. Fale com a gente pelo botão acima.';return}
+   if(!$('t4').hidden&&['erro','cancelada'].includes(d.status)){tela('t4');$('msg4').textContent='O pagamento não foi concluído.';return}}catch(_){}
+  setTimeout(()=>confere(tent+1),tent<20?4000:10000)};
+ $('f').onsubmit=async e=>{e.preventDefault();const b=$('b'),er=$('er');er.textContent='';nome=$('n').value.trim();const whats=$('w').value.replace(/\D/g,'');
+  if(nome.length<2){er.textContent='Escreva o seu nome.';return}if(whats.length<10){er.textContent='Escreva o WhatsApp com DDD.';return}
+  b.disabled=true;b.textContent='Abrindo o pagamento…';
+  try{const j=await fetch(F+(modo==='pix'?'/pix':'/criar'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({plano:'suporte',nome,whats:'55'+whats,origem:'suporte'+(chave?' '+chave:'')})}).then(r=>r.json());
+   if(!j.ok){er.textContent=j.erro||'Não deu certo. Tente de novo.';b.disabled=false;b.textContent='Continuar para o pagamento';return}
+   ref=j.ref;cod=String(ref).slice(0,8).toUpperCase();try{localStorage.setItem('ainl_sup',ref)}catch(_){}
+   if(modo==='cartao'){location.href=j.url;return}
+   const pay=brcode(VAL);const qr=qrcode(0,'M');qr.addData(pay);qr.make();$('qr').innerHTML=qr.createSvgTag({cellSize:6,margin:0,scalable:true});$('cod').value=pay;
+   $('cop').onclick=async()=>{try{await navigator.clipboard.writeText(pay);$('cop').textContent='Copiado'}catch(_){$('cod').select()}};
+   $('zapPix').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(zapTxt()+'\nSegue o comprovante:');
+   tela('t2');scrollTo(0,0);setTimeout(confere,4000)}
+  catch(_){er.textContent='Sem internet? Tente de novo.';b.disabled=false;b.textContent='Continuar para o pagamento'}};
+ /* volta do Mercado Pago (cartão): suporte.html?ref=... */
+ if(/^[0-9a-f-]{36}$/i.test(ref)){cod=ref.slice(0,8).toUpperCase();tela('t4');$('msg4').textContent=q.get('f')==='1'?'O pagamento não foi concluído. Você pode tentar de novo.':'Conferindo o seu pagamento…';if(q.get('f')!=='1')confere()}
+})();
+</script></body></html>

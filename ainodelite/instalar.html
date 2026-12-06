@@ -1,168 +1,95 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141518"><meta name="robots" content="noindex">
 <link rel="icon" href="icone-32.png"><title>Como instalar o AI Node Lite</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html{background-color:#0c0d0f}
-:root{--card:#1d1f24;--linha:#2c2f36;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c}
-html,body{height:100%;background:radial-gradient(ellipse at 50% -10%,#34373e,#141518 55%,#0c0d0f) fixed;color:#f2f2f2;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
-.trilho{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.sl{flex:0 0 100%;height:100%;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 22px 120px;display:flex;flex-direction:column;align-items:center}
-.in{width:100%;max-width:460px}
-.lg{font:900 26px system-ui;background:linear-gradient(180deg,#fff,#9aa0a8);-webkit-background-clip:text;background-clip:text;color:transparent}.lg em{font-style:normal;-webkit-text-fill-color:var(--lj);color:var(--lj)}
-.mono{font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:var(--lj);text-transform:uppercase}
-.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--lj);color:#1a1208;font-weight:900;margin-bottom:10px}
-h1{font-size:30px;line-height:1.15;margin:16px 0 10px}h2{font-size:22px;line-height:1.2;margin-bottom:8px}
-p{color:#c9cdd3}p+p{margin-top:8px}b.lj{color:var(--lj)}
-.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:14px 16px;margin-top:16px}
-.lista li{margin:6px 0 6px 18px;color:#c9cdd3}
-.btn{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;text-decoration:none}
-.aceite{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px;border-radius:14px;border:1px solid var(--linha);background:var(--card);cursor:pointer;font-size:14px;line-height:1.4;text-align:left}.aceite a{color:#ff8a2a}
-.aceite input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:2px solid #5a5f68;cursor:pointer}
-.aceite input:checked{border-color:#ff8a2a;background:#ff8a2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231a1208' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/17px no-repeat}
-.btn.desl{opacity:.45!important}.falta{margin-top:8px;font-size:13px;color:#ff8a8a;text-align:center}
-.btn2{display:block;text-align:center;margin-top:10px;padding:13px;border-radius:14px;font-weight:700;border:1px solid var(--linha);background:var(--card);color:#f2f2f2;text-decoration:none}
-.cel{display:block;width:42%;max-width:160px;margin:18px auto 0;border-radius:22px;border:6px solid #000;box-shadow:0 20px 40px -18px #000}
-/* janelas de mentira, para o cliente reconhecer o que vai ver */
-.win{margin-top:16px;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -16px #000;font-family:'Segoe UI',system-ui,sans-serif}
-.azul{background:#0067b8;color:#fff;padding:18px 18px 14px}.azul h3{font-size:19px;font-weight:600;margin-bottom:8px}.azul p{color:#fff;font-size:13px}
-.azul u{display:inline-block;margin-top:10px;font-size:13px;outline:2px solid #ffd400;outline-offset:3px;border-radius:2px}
-.azul .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.azul .bt span{padding:6px 14px;border:1px solid #fff;font-size:12px}.azul .bt .x{outline:2px solid #ffd400;outline-offset:2px}
-.smart{background:linear-gradient(160deg,#0d4f5c,#1d8a9a 60%,#34b3c2);color:#fff;padding:18px 18px 16px}.smart h3{font-size:20px;font-weight:400;margin-bottom:8px}.smart p{font-size:12.5px;line-height:1.4;color:#fff}
-.smart dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:12px;font-size:12.5px}.smart dd{word-break:break-all}
-.smart .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:26px}.smart .bt span{padding:6px 12px;background:#fff;color:#111;font-size:12px;font-weight:600}.smart .bt .x{outline:3px solid #ffd400;outline-offset:2px}
-.chr{background:#2b2d31;color:#e8eaed;padding:14px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px}.chr .lin{display:flex;align-items:center;gap:10px;background:#3c3f44;border-radius:10px;padding:10px 12px}.chr .lin b{display:block;font-weight:600;word-break:break-all}.chr .lin small{color:#bdc1c6}.chr .lin i{margin-left:auto;font-style:normal;font-size:20px;outline:3px solid #ffd400;outline-offset:2px;border-radius:4px;padding:0 6px}
-.chr .seta{text-align:center;color:var(--lj);font-size:18px;margin:6px 0}.chr .bx{background:#3c3f44;border-radius:10px;padding:12px}.chr .bx p{color:#bdc1c6;font-size:12px;margin-bottom:10px}.chr .bx .bts{display:flex;justify-content:flex-end;gap:8px}.chr .bx .bts span{padding:6px 12px;border-radius:99px;border:1px solid #5f6368;font-size:12px}.chr .bx .bts .x{border-color:#8ab4f8;color:#8ab4f8;outline:3px solid #ffd400;outline-offset:2px}
-.cinza{background:#f3f3f3;color:#111;padding:14px 16px;font-size:13px}.cinza .ti{font-weight:600;margin-bottom:8px}.cinza .cx{background:#fff;border:1px solid #888;padding:6px 8px;margin:6px 0 12px}.cinza .bt{text-align:right}.cinza .bt span{display:inline-block;padding:4px 18px;border:1px solid #0067b8;background:#e5f1fb;margin-left:6px}
-.escura{background:#141518;padding:18px;text-align:center}.escura .t{font-weight:800;color:#fff}.escura .m{font:9px ui-monospace,monospace;letter-spacing:.2em;color:var(--lj);margin:3px 0 12px}.escura .c{font:800 34px Consolas,ui-monospace,monospace;color:var(--lj);letter-spacing:.08em}.escura small{display:block;color:var(--mute);font-size:11px;margin-top:8px}
-.pasta{display:flex;align-items:center;gap:10px;background:#fff;color:#111;padding:10px 12px;font-size:13px;border-bottom:1px solid #eee}.pasta i{width:22px;height:18px;border-radius:3px;background:#f6c344;flex:none}.pasta i.bat{background:#4a4f57}.pasta.sel{background:#cce8ff}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.g2 div{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:10px;font-size:12px;color:#c9cdd3}.g2 b{display:block;color:#fff;font-size:13px}
-.ok{display:inline-block;color:var(--vd);font-weight:800}
-/* navegação */
-nav{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0c0d0f 40%);display:flex;align-items:center;gap:12px;justify-content:center}
-nav button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
-#ant{background:var(--card);color:#f2f2f2;border:1px solid var(--linha)}#prox{background:var(--lj);color:#1a1208;min-width:130px}
-#pts{display:flex;gap:6px}#pts i{width:7px;height:7px;border-radius:9px;background:#444;transition:.3s}#pts i.a{width:20px;background:var(--lj)}
-button:disabled{opacity:.35}
-.fx{opacity:0;transform:translateY(14px);transition:.5s}.on .fx{opacity:1;transform:none}.on .fx:nth-child(2){transition-delay:.08s}.on .fx:nth-child(3){transition-delay:.16s}.on .fx:nth-child(4){transition-delay:.24s}.on .fx:nth-child(5){transition-delay:.32s}.on .fx:nth-child(6){transition-delay:.4s}
-@media(min-width:900px){.sl{justify-content:center}.in{max-width:520px}}
-html{background-color:#0c0d0f!important}
-</style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style><style id="travou">.trav{margin-top:16px;border:1px solid #ff8a2a;border-radius:14px;background:#1d1f24;overflow:hidden}.trav summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:800;color:#ff8a2a;display:flex;align-items:center;gap:8px}.trav summary::-webkit-details-marker{display:none}.trav summary::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid #ff8a2a;border-radius:50%;font-size:12px}.trav a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid #2c2f36;color:#f2f2f2;text-decoration:none;font-size:14px;font-weight:600}.trav a span{color:#ff8a2a}.trav a.tz{color:#ff8a2a}</style></head><body>
-<div class="trilho" id="tr">
+:root{--fundo:#121316;--card:#1d1f24;--linha:#2c2f36;--tx:#f2f3f5;--mute:#9aa0a8;--lj:#ff8a2a;--vd:#2ad07c}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fundo);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:22px 18px 40px}
+main{max-width:520px;margin:0 auto}
+.lg{font-weight:900;font-size:22px}.lg b{color:var(--lj)}.sub{font:700 10px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--lj);margin:2px 0 16px}
+h1{font-size:25px;line-height:1.2;margin-bottom:6px}.lead{color:#c3c7cd;margin-bottom:12px}
+.conf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}.conf span{font-size:12.5px;border:1px solid var(--linha);border-radius:99px;padding:4px 10px;color:#d4d7dc}.conf span::before{content:"✓ ";color:var(--vd);font-weight:900}
+.st{display:flex;gap:12px;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:16px 14px;margin-bottom:12px}
+.st>i{flex:none;width:32px;height:32px;border-radius:10px;background:var(--lj);color:#1a1208;font-style:normal;font-weight:900;font-size:17px;display:grid;place-items:center}
+.st>div{min-width:0;flex:1}.st h2{font-size:18px;line-height:1.25;margin-bottom:4px}.st p{color:#c3c7cd;font-size:15px}
+.lj{color:var(--lj)}.nome{word-break:break-all}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c3c7cd;margin:12px 0 4px;cursor:pointer}.ck input{width:22px;height:22px;accent-color:var(--lj);flex:none;margin-top:1px}.ck a{color:var(--lj)}
+.btn{display:block;text-align:center;background:var(--lj);color:#1a1208;font-weight:900;font-size:17px;border-radius:14px;padding:15px;margin-top:10px;text-decoration:none;border:0;width:100%;cursor:pointer}
+.btn.desl{opacity:.45}.falta{color:#ff6b6b;font-size:13.5px;font-weight:700;margin-top:6px}
+.nota{font-size:13.5px;color:var(--mute);margin-top:8px}
+.cel{background:#2a1d10;border:1px solid #6b3f12;border-radius:14px;padding:12px;margin-top:12px;font-size:14px;color:#f1d3b3}.cel b{color:#fff}
+.cel .bts{display:flex;gap:8px;margin-top:10px}.cel .bts a,.cel .bts button{flex:1;text-align:center;padding:10px 8px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid var(--lj);background:transparent;color:var(--lj)}.cel .bts a{background:var(--lj);color:#1a1208}
+details{margin-top:12px;border:1px dashed #454a54;border-radius:14px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-size:14.5px;color:#e3e5e8}summary::-webkit-details-marker{display:none}summary::before{content:"+ ";color:var(--lj);font-weight:900}details[open] summary::before{content:"− "}
+.dt{padding:0 14px 14px;font-size:14px;color:#c3c7cd}.dt h3{font-size:15px;color:#fff;margin:12px 0 4px}
+.win{margin-top:8px;border-radius:10px;overflow:hidden;font-family:'Segoe UI',system-ui,sans-serif}
+.smart{background:linear-gradient(160deg,#0d4f5c,#1d8a9a 60%,#34b3c2);color:#fff;padding:14px}.smart h4{font-size:17px;font-weight:400;margin-bottom:6px}.smart p{font-size:12px;line-height:1.4;color:#fff}
+.smart dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:10px;font-size:12px}.smart dd{word-break:break-all;margin:0}.smart .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.smart .bt span{padding:5px 10px;background:#fff;color:#111;font-size:12px;font-weight:600}.smart .bt .x{outline:3px solid #ffd400;outline-offset:2px}
+.chr{background:#2b2d31;color:#e8eaed;padding:12px;font-size:13px}.chr .lin{display:flex;align-items:center;gap:10px;background:#3c3f44;border-radius:10px;padding:9px 11px}.chr .lin b{display:block;font-weight:600;word-break:break-all}.chr .lin small{color:#bdc1c6}.chr .lin i{margin-left:auto;font-style:normal;font-size:20px;outline:3px solid #ffd400;outline-offset:2px;border-radius:4px;padding:0 6px}
+.chr .seta{text-align:center;color:var(--lj);margin:5px 0}.chr .bx{background:#3c3f44;border-radius:10px;padding:10px}.chr .bx p{color:#bdc1c6;font-size:12px;margin-bottom:8px}.chr .bx .bts{display:flex;justify-content:flex-end;gap:8px}.chr .bx .bts span{padding:5px 10px;border-radius:99px;border:1px solid #5f6368;font-size:12px}.chr .bx .bts .x{border-color:#8ab4f8;color:#8ab4f8;outline:3px solid #ffd400;outline-offset:2px}
+.pronto{background:#10291c;border:1px solid #1f6b43;border-radius:18px;padding:14px;margin:4px 0 14px;font-size:15px;color:#c9f0da}.pronto b{color:#fff}
+.ajuda{display:block;text-align:center;border:1.5px solid var(--linha);color:#e3e5e8;font-weight:800;border-radius:14px;padding:13px;text-decoration:none;margin-bottom:12px}
+.sup{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:13px 14px;text-decoration:none;color:var(--tx)}.sup div{flex:1}.sup b{display:block;font-size:15px}.sup small{color:var(--mute);font-size:13px}.sup em{font-style:normal;color:var(--lj);font-weight:900;white-space:nowrap}
+.chave{display:flex;gap:8px;margin-top:10px}.chave input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1.5px solid var(--linha);background:#111;color:#fff;font-size:16px;text-transform:uppercase}.chave button{border:0;border-radius:12px;background:var(--lj);font-weight:900;padding:0 14px;cursor:pointer}
+footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:22px}footer a{color:var(--mute)}
+</style></head><body><main>
+<div class="lg">AI Node <b>Lite</b></div><div class="sub">STUDIO EVOLUTION TECH</div>
+<h1>Instale em 3 passos</h1>
+<p class="lead">Leva uns 5 minutos. Faça no <b>computador</b>, com o celular do lado.</p>
+<div class="conf"><span>Garantia de 7 dias</span><span>Nada é apagado sem você mandar</span><span>Cancele quando quiser</span></div>
 
-<section class="sl"><div class="in">
- <div class="fx"><div class="lg">AI Node <em>Lite</em></div><div class="mono">Pensa. Conecta. Executa.</div></div>
- <h1 class="fx">Seu PC organizado pela palma da mão.</h1>
- <p class="fx">Você toca num botão no celular e o seu computador se limpa, se organiza e faz o check-up sozinho, de onde você estiver.</p>
- <div class="card fx"><b>Você vai precisar de:</b><ul class="lista"><li>Um PC com Windows ligado na internet</li><li>Seu celular</li><li>A chave de licença que chegou no seu WhatsApp</li><li>Uns 5 minutos</li></ul></div>
- <p class="fx" style="margin-top:14px;color:var(--mute);font-size:13px">Toque em <b class="lj">Começar</b> e siga os passos.</p>
+<section class="st"><i>1</i><div>
+ <h2>Baixe o programa</h2>
+ <p>Toque no botão abaixo. O arquivo é pequeno e baixa na hora.</p>
+ <div class="cel" id="noCel" hidden>Você abriu no <b>celular</b>. O programa é instalado no <b>computador</b>. Mande este link para você e abra lá:
+  <div class="bts"><a id="celZap" href="#">Mandar no meu WhatsApp</a><button id="celCop" type="button">Copiar o link</button></div></div>
+ <label class="ck"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="termos.html">Termos de uso</a> e a <a href="privacidade.html">Política de privacidade</a></span></label>
+ <a class="btn desl" id="bBaixar" href="AI-Node-Lite.exe" download>Baixar o AI Node Lite</a>
+ <p class="falta" id="falta" hidden>Marque o quadradinho acima para baixar.</p>
+ <p class="nota" id="temChave">A sua chave <b class="lj" id="ch1"></b> já vai junto. Você não precisa digitar nada.</p>
+ <div id="semChave" hidden><p class="nota">Digite a chave que chegou no seu WhatsApp:</p><div class="chave"><input id="chIn" placeholder="AINL-XXXX-XXXX" maxlength="14" autocomplete="off"><button id="chOk" type="button">OK</button></div></div>
 </div></section>
 
-<section class="sl"><div class="in">
- <span class="num fx">1</span><h2 class="fx">No PC: baixe o instalador</h2>
- <p class="fx">Abra este link <b>no computador</b> e toque no botão abaixo. O arquivo é pequeno e baixa na hora.</p>
- <label class="aceite fx"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="termos.html" target="_blank">Termos de uso</a> e a <a href="privacidade.html" target="_blank">Política de privacidade</a></span></label>
- <a class="btn fx desl" id="bBaixar" href="AI-Node-Lite-instalador.zip" download>Baixar o instalador</a><p class="falta" id="falta" hidden>Marque o quadradinho acima para baixar.</p>
- <p class="fx" style="margin-top:10px;font-size:13px;color:var(--mute)">Recebeu este link no celular? Abra o <b>WhatsApp Web</b> no computador e clique no link por lá.</p>
- <div class="card fx"><p>Depois abra a pasta <b>Downloads</b>, clique com o botão direito em <b>AI-Node-Lite-instalador</b> e escolha <b class="lj">Extrair tudo</b> &gt; <b>Extrair</b>.</p></div>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#abrir-no-pc">Recebi o link no celular<span>›</span></a><a href="duvidas.html#precisa">O que eu preciso para instalar?<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">2</span><h2 class="fx">Abra o instalador</h2>
- <p class="fx">Na pasta que abriu, entre em <b>AI Node Lite</b> e dê dois cliques em <b class="lj">Instalar AI Node Lite</b>.</p>
- <div class="win fx"><div class="pasta"><i></i>acoes.ps1</div><div class="pasta"><i></i>ai-node-lite.ps1</div><div class="pasta"><i></i>comum.ps1</div><div class="pasta sel"><i class="bat"></i><b>Instalar AI Node Lite</b></div></div>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#antivirus">O antivírus apagou o arquivo<span>›</span></a><a href="duvidas.html#nao-abriu">Cliquei e não abriu nada<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">3</span><h2 class="fx">Se aparecer a tela azul</h2>
- <p class="fx">O Windows mostra este aviso em todo programa novo. Clique em <b class="lj">Mais informações</b> e depois em <b class="lj">Executar assim mesmo</b>.</p>
- <div class="win fx"><div class="azul"><h3>O Windows protegeu o computador</h3><p>O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido fosse iniciado.</p><u>Mais informações</u><div class="bt"><span class="x">Executar assim mesmo</span><span>Não executar</span></div></div></div>
- <p class="fx" style="margin-top:14px;font-size:13px">Pode ficar tranquilo: o AI Node Lite nunca apaga nada de vez, nunca mexe no Windows e só faz o que você pedir pelo celular.</p>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#tela-azul">Não aparece "Executar assim mesmo"<span>›</span></a><a href="duvidas.html#antivirus">O antivírus bloqueou<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">4</span><h2 class="fx">Dê um nome ao seu PC</h2>
- <p class="fx">É o nome que vai aparecer no app. Pode ser "PC de Casa", "PC da Loja"... Depois clique em <b>OK</b>.</p>
- <div class="win fx"><div class="cinza"><div class="ti">AI Node Lite</div>Que nome este PC vai ter no app?<div class="cx">PC de Casa</div><div class="bt"><span>OK</span><span>Cancelar</span></div></div></div>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#nome-pc">Que nome eu dou para o PC?<span>›</span></a><a href="duvidas.html#nao-abriu">A janela do nome não apareceu<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">5</span><h2 class="fx">Anote o código</h2>
- <p class="fx">Vai aparecer uma janela com um <b class="lj">código de 6 números</b>. Deixe ela aberta: você vai digitar esse código no celular. Ele vale 10 minutos.</p>
- <div class="win fx"><div class="escura"><div class="t">AI Node Lite</div><div class="m">PENSA. CONECTA. EXECUTA.</div><small style="margin:0 0 6px">Código para ligar o celular</small><div class="c">482 915</div><small>No celular, abra o app AI Node Lite e digite este código.</small></div></div>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#codigo-venceu">O código de 6 números venceu<span>›</span></a><a href="duvidas.html#nao-abriu">A janela do código não apareceu<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">6</span><h2 class="fx">No celular: abra o app</h2>
- <p class="fx">Toque no botão abaixo <b>no celular</b>. Depois coloque o app na tela inicial:</p>
- <div class="g2 fx"><div><b>iPhone (Safari)</b>Compartilhar &gt; Adicionar à Tela de Início</div><div><b>Android (Chrome)</b>3 pontinhos &gt; Instalar app</div></div>
- <a class="btn fx" href="./">Abrir o app AI Node Lite</a>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#tela-inicial">Como deixo o app na tela do celular?<span>›</span></a><a href="duvidas.html#dois-celulares">Posso usar em mais de um celular?<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">7</span><h2 class="fx">Digite o código</h2>
- <p class="fx">No app, digite os 6 números que estão na tela do PC. A janela do PC vai mudar para <span class="ok">Ligado!</span></p>
- <img class="cel fx" src="tela-ligar.jpg" alt="Tela do app pedindo o código de 6 números">
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#codigo-errado">O app diz "código errado"<span>›</span></a><a href="duvidas.html#codigo-venceu">O código venceu<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">8</span><h2 class="fx">Ative sua chave</h2>
- <p class="fx">No app, vai aparecer <b class="lj">Ative sua chave de licença</b>. Digite a chave que chegou no seu WhatsApp, no formato <b>AINL-XXXX-XXXX</b>, e toque em <b>Ativar</b>.</p>
- <div class="win fx"><div class="escura" style="text-align:left"><div class="t" style="color:var(--lj)">Ative sua chave de licença</div><small style="margin:4px 0 10px">Ela chegou no seu WhatsApp quando você contratou.</small><div style="display:flex;gap:8px"><div style="flex:1;padding:10px;border:1px solid #2c2f36;border-radius:10px;font:700 15px Consolas,monospace;color:#f2f2f2;letter-spacing:.06em">AINL-7K2P-9QXM</div><div style="padding:10px 14px;border-radius:10px;background:var(--lj);color:#1a1208;font-weight:800">Ativar</div></div></div></div>
- <p class="fx" style="margin-top:14px;font-size:13px">Cada chave vale para o número de PCs do seu plano e até a data que você pagou.</p>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#chave-invalida">O app diz "chave inválida"<span>›</span></a><a href="duvidas.html#perdi-chave">Perdi a minha chave<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <span class="num fx">9</span><h2 class="fx">Pronto! É só tocar</h2>
- <p class="fx">Toque num botão e o PC faz sozinho. O resultado aparece em <b class="lj">Pedidos</b>.</p>
- <img class="cel fx" src="tela-inicio.jpg" alt="Tela inicial do app com os botões">
- <div class="card fx"><ul class="lista"><li>Antes de mexer em algo, o app pergunta.</li><li>Arrumou e não gostou? Toque em <b>Desfazer</b>.</li><li>O PC precisa estar ligado. Se estiver desligado, o pedido espera.</li><li>Toda vez que o Windows liga, o AI Node Lite liga junto.</li></ul></div>
-<details class="trav"><summary>Travou aqui?</summary><a href="duvidas.html#esperando">O botão fica "esperando o PC"<span>›</span></a><a href="duvidas.html#desfazer">Arrumei e não gostei<span>›</span></a><a class="tz" href="duvidas.html">Ver todas as dúvidas<span>›</span></a></details></div></section>
-
-<section class="sl"><div class="in">
- <div class="fx"><div class="lg">AI Node <em>Lite</em></div><div class="mono">Studio Evolution Tech</div></div>
- <h2 class="fx" style="margin-top:18px">Precisa de ajuda?</h2>
- <p class="fx">Fale com a gente pelo WhatsApp. A gente pode até instalar com você pela <b>Assistência Rápida</b> do Windows.</p>
- <a class="btn fx" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20AI%20Node%20Lite.">Chamar no WhatsApp</a>
- <div class="card fx"><b>Para tirar do PC</b><p style="margin-top:6px;font-size:13px">No app: <b>Desligar este celular do PC</b>. No PC: Menu Iniciar &gt; AI Node Lite &gt; <b>Desinstalar AI Node Lite</b>.</p></div>
+<section class="st"><i>2</i><div>
+ <h2>Abra o arquivo</h2>
+ <p>Abra a pasta <b>Downloads</b> e dê dois cliques em <b class="lj nome" id="nm1">AI-Node-Lite.exe</b>. Não mude o nome dele.</p>
+ <details><summary>Apareceu um aviso na tela? É normal</summary><div class="dt">
+  <p>O computador mostra esses avisos com <b>todo programa novo</b>, porque ele ainda não conhece o AI Node Lite. É só seguir assim:</p>
+  <h3>Aviso do Chrome (na lista de downloads)</h3>
+  <p>Clique na setinha <b class="lj">›</b> e depois em <b class="lj">Baixar arquivo suspeito</b>.</p>
+  <div class="win chr"><div class="lin"><div><b class="nome nm">AI-Node-Lite.exe</b><small>Download suspeito bloqueado</small></div><i>›</i></div><div class="seta">depois</div><div class="bx"><p>Este arquivo pode ser perigoso.</p><div class="bts"><span>Excluir do histórico</span><span class="x">Baixar arquivo suspeito</span></div></div></div>
+  <h3>Tela azul do Windows</h3>
+  <p>Clique em <b class="lj">Mais informações</b> e depois em <b class="lj">Executar assim mesmo</b>.</p>
+  <div class="win smart"><h4>O Windows protegeu o computador</h4><p>O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido fosse iniciado. A execução deste aplicativo pode colocar o computador em risco.</p><dl><dt>Aplicativo:</dt><dd class="nm">AI-Node-Lite.exe</dd><dt>Fornecedor:</dt><dd>Fornecedor desconhecido</dd></dl><div class="bt"><span class="x">Executar assim mesmo</span><span>Não executar</span></div></div>
+  <p style="margin-top:10px">Pode ficar tranquilo: o AI Node Lite não apaga nada sem você mandar, e tudo o que ele arruma dá para desfazer pelo app.</p>
+ </div></details>
 </div></section>
 
-</div>
-<nav><button id="ant" aria-label="Voltar">‹</button><div id="pts"></div><button id="prox">Começar</button></nav>
+<section class="st"><i>3</i><div>
+ <h2>Ligue o celular ao computador</h2>
+ <p>Em alguns segundos, abre sozinha no computador uma página com um <b>código quadrado (QR Code)</b>. Aponte a câmera do celular para ele.</p>
+ <p class="nota">Sem câmera? Na mesma página tem um código de 6 números para digitar no app.</p>
+</div></section>
+
+<div class="pronto"><b>Pronto!</b> O app abre no celular já ligado ao seu computador. Agora é só tocar nos botões.</div>
+
+<a class="ajuda" href="duvidas.html">Travou em algum passo? Veja as dúvidas</a>
+<a class="sup" id="sup" href="suporte.html"><div><b>Prefere que a gente instale com você?</b><small>Instalação com suporte pelo WhatsApp</small></div><em>R$ 49,90 ›</em></a>
+
+<footer>AI Node Lite · Studio Evolution Tech<br><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></footer>
+</main>
 <script>
-/* Link com a chave (instalar.html?chave=AINL-XXXX-XXXX): baixa o instalador novo de 1 arquivo, com a chave no nome.
-   O instalador ativa a chave sozinho e abre o QR Code. Sem chave, a página continua como antes. */
-(()=>{const ch=(new URLSearchParams(location.search).get('chave')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
- if(!/^AINL-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ch))return;
- const tr=document.getElementById('tr'),S=[...tr.children],nome='AI-Node-Lite-'+ch+'.exe';
- const b=document.getElementById('bBaixar');b.href='AI-Node-Lite.exe';b.setAttribute('download',nome);
- S[1].querySelector('.card').innerHTML=`<p>A sua chave <b class="lj">${ch}</b> já vai dentro do instalador. Não precisa digitar nada.</p>`;
- S[2].querySelector('.in').innerHTML=`<span class="num fx">2</span><h2 class="fx">Abra o instalador</h2><p class="fx">Na pasta <b>Downloads</b>, dê dois cliques em <b class="lj">${nome}</b>. Não mude o nome do arquivo.</p>`;
- const novo=(h)=>{const x=document.createElement('section');x.className='sl';x.innerHTML='<div class="in">'+h+'</div>';return x};
- /* Telas iguais às que aparecem de verdade no PC (Chrome e Windows) */
- const chrome=novo(`<span class="num fx">2</span><h2 class="fx">Se o Chrome disser "Download suspeito bloqueado"</h2><p class="fx">O Chrome mostra isso em todo programa novo. Clique na setinha <b class="lj">›</b> e depois em <b class="lj">Baixar arquivo suspeito</b>.</p>
- <div class="win fx chr"><div class="lin"><div><b>${nome}</b><small>Download suspeito bloqueado</small></div><i>›</i></div><div class="seta">depois</div><div class="bx"><p>Este arquivo pode ser perigoso.</p><div class="bts"><span>Excluir do histórico</span><span class="x">Baixar arquivo suspeito</span></div></div></div>
- <p class="fx" style="margin-top:12px;font-size:13px;color:var(--mute)">Não apareceu? Ótimo, pode pular este passo.</p>`);
- S[3].querySelector('.in').innerHTML=`<span class="num fx">4</span><h2 class="fx">Se aparecer a tela "O Windows protegeu o computador"</h2><p class="fx">O Windows mostra este aviso em todo programa novo. Clique em <b class="lj">Executar assim mesmo</b>. Se no lugar aparecer só <b>Mais informações</b>, clique nele primeiro.</p>
- <div class="win fx smart"><h3>O Windows protegeu o computador</h3><p>O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido fosse iniciado. A execução deste aplicativo pode colocar o computador em risco.</p><dl><dt>Aplicativo:</dt><dd>${nome}</dd><dt>Fornecedor:</dt><dd>Fornecedor desconhecido</dd></dl><div class="bt"><span class="x">Executar assim mesmo</span><span>Não executar</span></div></div>
- <p class="fx" style="margin-top:12px;font-size:13px">Pode ficar tranquilo: o AI Node Lite nunca apaga nada de vez e só faz o que você pedir pelo celular. Depois disso não aparece mais nenhuma janela.</p>`;
- const qr=novo(`<span class="num fx">4</span><h2 class="fx">Aponte a câmera para o QR Code</h2><p class="fx">Não aparece nenhuma janela de instalação: em alguns segundos abre sozinha no navegador do PC uma página com um <b class="lj">QR Code</b>. Aponte a câmera do celular para ele: o app abre já ligado ao PC e com a chave ativa.</p><div class="card fx"><p>Sem câmera? Na mesma página tem um código de 6 números. Abra o app no celular e digite.</p></div><a class="btn fx" href="./">Abrir o app AI Node Lite</a>`);
- [4,5,6,7,8].forEach(k=>S[k].remove());S[1].after(chrome);S[3].after(qr);
- [...tr.children].forEach((x,i)=>{const n=x.querySelector('.num');if(n)n.textContent=String(i)});   // numera os passos na ordem
+(()=>{const $=s=>document.getElementById(s);
+ const q=new URLSearchParams(location.search),ch=(q.get('chave')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+ const ok=/^AINL-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ch),b=$('bBaixar'),c=$('aceite'),f=$('falta');
+ if(ok){const nome='AI-Node-Lite-'+ch+'.exe';b.setAttribute('download',nome);$('ch1').textContent=ch;$('nm1').textContent=nome;document.querySelectorAll('.nm').forEach(x=>x.textContent=nome);$('sup').href='suporte.html?chave='+encodeURIComponent(ch)}
+ else{$('temChave').hidden=true;$('semChave').hidden=false;$('chOk').onclick=()=>{const v=$('chIn').value.trim().toUpperCase();if(/^AINL-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v))location.search='?chave='+v;else $('chIn').style.borderColor='#ff6b6b'}}
+ /* Li e aceito: só baixa com o quadradinho marcado (e com a chave) */
+ c.onchange=()=>{b.classList.toggle('desl',!c.checked||!ok);if(c.checked)f.hidden=true};
+ b.onclick=e=>{if(!c.checked||!ok){e.preventDefault();f.textContent=!ok?'Digite a sua chave acima antes de baixar.':'Marque o quadradinho acima para baixar.';f.hidden=false}};
+ /* No celular: avisa que é para abrir no computador */
+ if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){$('noCel').hidden=false;const t='Link para instalar o AI Node Lite no computador:\n'+location.href;$('celZap').href='https://wa.me/?text='+encodeURIComponent(t);
+  $('celCop').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('celCop').textContent='Copiado'}catch(_){}}}
 })();
-/* Troca de passo: botões, setas do teclado e arrastar o dedo */
-const tr=document.getElementById('tr'),sls=[...tr.children],pts=document.getElementById('pts'),ant=document.getElementById('ant'),prox=document.getElementById('prox');
-let i=0;pts.innerHTML=sls.map(()=>'<i></i>').join('');
-function vai(n){i=Math.max(0,Math.min(sls.length-1,n));tr.style.transform=`translateX(${-i*100}%)`;
- sls.forEach((s,k)=>s.classList.toggle('on',k===i));[...pts.children].forEach((p,k)=>p.classList.toggle('a',k===i));
- ant.disabled=i===0;prox.textContent=i===0?'Começar':i===sls.length-1?'Voltar ao início':'Próximo';sls[i].scrollTop=0}
-ant.onclick=()=>vai(i-1);prox.onclick=()=>vai(i===sls.length-1?0:i+1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')vai(i+1);if(e.key==='ArrowLeft')vai(i-1)});
-let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)vai(i+(d<0?1:-1));x0=null});
-vai(0);
-</script><script>/* Li e aceito: o botão de baixar só funciona com o quadradinho marcado */
-(()=>{const c=document.getElementById('aceite'),b=document.getElementById('bBaixar'),f=document.getElementById('falta');
-c.onchange=()=>{b.classList.toggle('desl',!c.checked);if(c.checked)f.hidden=true};
-b.onclick=e=>{if(!c.checked){e.preventDefault();f.hidden=false}}})();</script>
-</body></html>
+</script></body></html>
