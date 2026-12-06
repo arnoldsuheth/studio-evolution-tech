@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:22px}foot
  <label class="ck"><input type="checkbox" id="aceite"><span>Li e aceito os <a href="termos.html">Termos de uso</a> e a <a href="privacidade.html">Política de privacidade</a></span></label>
  <a class="btn desl" id="bBaixar" href="AI-Node-Lite.exe" download>Baixar o AI Node Lite</a>
  <p class="falta" id="falta" hidden>Marque o quadradinho acima para baixar.</p>
- <p class="nota" id="temChave">A sua chave <b class="lj" id="ch1"></b> já vai junto. Você não precisa digitar nada.</p>
+ <p class="nota" id="temChave">A sua chave <b class="lj" id="ch1"></b> já vai dentro do programa. Você não precisa digitar nada.</p>
  <div id="semChave" hidden><p class="nota">Digite a chave que chegou no seu WhatsApp:</p><div class="chave"><input id="chIn" placeholder="AINL-XXXX-XXXX" maxlength="14" autocomplete="off"><button id="chOk" type="button">OK</button></div></div>
 </div></section>
 
@@ -83,7 +83,7 @@ footer{text-align:center;color:var(--mute);font-size:12.5px;margin-top:22px}foot
 (()=>{const $=s=>document.getElementById(s);
  const q=new URLSearchParams(location.search),ch=(q.get('chave')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
  const ok=/^AINL-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ch),b=$('bBaixar'),c=$('aceite'),f=$('falta');
- if(ok){const nome='AI-Node-Lite-'+ch+'.exe';b.setAttribute('download',nome);$('ch1').textContent=ch;$('nm1').textContent=nome;document.querySelectorAll('.nm').forEach(x=>x.textContent=nome);$('sup').href='suporte.html?chave='+encodeURIComponent(ch)}
+ if(ok){const nome='AI-Node-Lite-'+ch+'.exe',vis='AINL-••••-'+ch.slice(-4),nomeVis='AI-Node-Lite-'+vis+'.exe';/* a chave aparece escondida na tela; o arquivo baixado leva a chave inteira */b.setAttribute('download',nome);$('ch1').textContent=vis;$('nm1').textContent=nomeVis;document.querySelectorAll('.nm').forEach(x=>x.textContent=nomeVis);$('sup').href='suporte.html?chave='+encodeURIComponent(ch)}
  else{$('temChave').hidden=true;$('semChave').hidden=false;$('chOk').onclick=()=>{const v=$('chIn').value.trim().toUpperCase();if(/^AINL-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(v))location.search='?chave='+v;else $('chIn').style.borderColor='#ff6b6b'}}
  /* Li e aceito: só baixa com o quadradinho marcado (e com a chave) */
  c.onchange=()=>{b.classList.toggle('desl',!c.checked||!ok);if(c.checked)f.hidden=true};
