@@ -54,7 +54,7 @@ h4{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.14em;margin:
 .entrada input{display:block;width:100%;margin-top:12px;padding:13px 14px;border-radius:12px;border:1px solid var(--linha);background:#141518;outline:none}.entrada input:focus{border-color:var(--lj)}
 .msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--vm);text-align:center}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-120px);transition:transform .25s;z-index:20;padding:10px 16px;border-radius:99px;background:var(--lj);color:#1a1208;font-weight:700;font-size:13px;max-width:92vw;text-align:center}#toast.v{transform:translate(-50%,0)}
-@media(min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.resumo b{font-size:30px}.form .g{grid-template-columns:repeat(2,minmax(0,1fr))}.form .g .todo{grid-column:1/-1}.abas{max-width:520px}}
+@media(min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.resumo b{font-size:30px}.form .g{grid-template-columns:repeat(2,minmax(0,1fr))}.form .g .todo{grid-column:1/-1}.abas{max-width:680px}}
 @media(min-width:1100px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}#aPlano .lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html{background-color:#0c0d0f!important}
 /* entrada: olho e lembrar */
@@ -93,6 +93,10 @@ html{background-color:#0c0d0f!important}
 .pcbox{margin-top:8px}.pcbox .bts{margin-top:8px}
 .vd2{padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.vd2 h3{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vd2 .s1{font-size:12px;color:var(--mute)}.vd2 .vl{font:800 15px ui-monospace,Consolas,monospace;text-align:right}
 @media(min-width:760px){.g2{grid-template-columns:repeat(4,minmax(0,1fr))}#aFicha{max-width:560px}}
+.fun{padding:12px 14px;margin-bottom:10px}.fun h5{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:800}
+.fl{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.fl .bb{height:10px;background:#2a2d33;border-radius:99px;overflow:hidden}.fl .bb i{display:block;height:100%;background:var(--lj);border-radius:99px}.fl b{text-align:right;font-size:13px}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb th{color:var(--mute);font-weight:700;text-align:right;padding:6px 4px;border-bottom:1px solid var(--linha)}.tb th:first-child,.tb td:first-child{text-align:left}.tb td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--linha)}.tb tr.z td{color:#5d626b}
+.avisoM{font-size:12.5px;color:var(--mute);padding:10px 14px;margin-bottom:10px}
 </style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel do Studio</div></div>
  <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
@@ -104,7 +108,7 @@ html{background-color:#0c0d0f!important}
   <input type="text" name="username" value="painel-ai-node-lite" autocomplete="username" hidden><div class="olho"><input type="password" id="s0" name="password" placeholder="Senha" autocomplete="current-password"><button type="button" id="bOlho" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><label class="lembra"><input type="checkbox" id="cLembra"> Lembrar neste aparelho</label><button class="btn" id="bEntrar">Entrar</button><div class="msg" id="mL"></div></section>
 
  <section id="painel" hidden>
-  <nav class="abas"><button data-aba="aInicio" class="a">Início</button><button data-aba="aClientes">Clientes</button><button data-aba="aVendas">Vendas</button><button data-aba="aChaves">Chaves</button><button data-aba="aPlano">Plano</button></nav>
+  <nav class="abas"><button data-aba="aInicio" class="a">Início</button><button data-aba="aClientes">Clientes</button><button data-aba="aVendas">Vendas</button><button data-aba="aAnuncios">Anúncios</button><button data-aba="aChaves">Chaves</button><button data-aba="aPlano">Plano</button></nav>
 
   <div id="aInicio" class="aba">
    <div class="mes" id="iMes"></div>
@@ -132,6 +136,15 @@ html{background-color:#0c0d0f!important}
    <div class="lista" id="vLista"></div>
   </div>
 
+
+  <div id="aAnuncios" class="aba" hidden>
+   <div class="seg filtro" id="anP"><button data-d="7" class="a">7 dias</button><button data-d="30">30 dias</button><button data-d="365">Tudo</button></div>
+   <div class="g2"><div class="card"><small>Visitas na página</small><b id="anVis">0</b><i id="anVisA"></i></div><div class="card"><small>Clicaram em comprar</small><b id="anCom">0</b><i id="anComP"></i></div><div class="card"><small>Geraram o Pix</small><b id="anPix">0</b><i id="anPixP"></i></div><div class="card"><small>Vendas</small><b id="anVen">0</b><i id="anRec"></i></div><div class="card"><small>Gasto no anúncio</small><b id="anGas">-</b><i id="anImp"></i></div><div class="card"><small>Custo por venda</small><b id="anCpv">-</b><i id="anLuc"></i></div></div>
+   <div class="card avisoM" id="anMeta" hidden>O gasto e os cliques da Meta entram aqui sozinhos quando a ligação com a Meta for feita.</div>
+   <div class="card fun"><h5>Caminho até a venda</h5><div id="anFun"></div></div>
+   <div class="card fun"><h5>Dia a dia</h5><div style="overflow-x:auto"><table class="tb"><thead><tr><th>Dia</th><th>Visitas</th><th>Comprar</th><th>Pix</th><th>Vendas</th><th>Gasto</th></tr></thead><tbody id="anDias"></tbody></table></div></div>
+   <div class="card fun"><h5>De onde vieram</h5><div id="anCamp"></div></div>
+  </div>
   <div id="aChaves" class="aba" hidden>
    <div class="card form"><b>Nova chave</b>
     <div class="g" style="margin-top:12px">
@@ -379,4 +392,19 @@ $('#bCriar').onclick=async()=>{const a=$('#s1').value,b=$('#s2').value;if(a!==b)
  try{const r=await rpc('lite_admin_criar',{p_senha:a});if(!r.ok){$('#mC').textContent=r.erro;return}aviso('Senha criada!');entrar(a)}catch(e){$('#mC').textContent='Sem conexão.'}};
 $('#bAtual').onclick=()=>{carrega();lePlano()};$('#bSair').onclick=()=>{sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';clearInterval(timer);mostra('login');$('#s0').value=''};
 (async()=>{if(senha)return entrar(senha);try{mostra(await rpc('lite_admin_tem_senha')?'login':'criar')}catch(e){mostra('login');$('#mL').textContent='Sem conexão.'}})();
+
+/* aba Anúncios: contador próprio das páginas + gasto da Meta */
+let anDias=7;
+const brA=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pct=(a,b)=>b?Math.round(a*100/b)+'%':'-';
+async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_senha:senha,p_dias:anDias});if(!r||!r.ok)return;const D=r.dias||[];const t=k=>D.reduce((s,x)=>s+Number(x[k]||0),0);
+ const vis=t('visitas'),visA=t('visitas_anuncio'),com=t('comprar'),pix=t('pix'),ven=t('vendas'),rec=t('receita'),gas=t('gasto'),imp=t('impressoes');
+ $('#anVis').textContent=vis;$('#anVisA').textContent=visA+' pelo anúncio';$('#anCom').textContent=com;$('#anComP').textContent=pct(com,vis)+' das visitas';$('#anPix').textContent=pix;$('#anPixP').textContent=pct(pix,com)+' de quem clicou';$('#anVen').textContent=ven;$('#anRec').textContent=brA(rec);
+ $('#anMeta').hidden=!!r.meta_ligada;$('#anGas').textContent=r.meta_ligada?brA(gas):'-';$('#anImp').textContent=r.meta_ligada?imp.toLocaleString('pt-BR')+' viram':'falta ligar a Meta';$('#anCpv').textContent=r.meta_ligada&&ven?brA(gas/ven):'-';$('#anLuc').textContent=r.meta_ligada?(rec-gas>=0?'Lucro ':'Prejuízo ')+brA(Math.abs(rec-gas)):'';
+ const mx=Math.max(vis,1);$('#anFun').innerHTML=[['Visitaram',vis],['Clicaram em comprar',com],['Geraram o Pix',pix],['Pagaram',ven]].map(([n,v])=>'<div class="fl"><span>'+n+'</span><div class="bb"><i style="width:'+Math.max(v?3:0,Math.round(v*100/mx))+'%"></i></div><b>'+v+'</b></div>').join('');
+ $('#anDias').innerHTML=D.map(x=>{const z=!(+x.visitas||+x.vendas||+x.gasto);const d=String(x.dia).slice(8,10)+'/'+String(x.dia).slice(5,7);return '<tr'+(z?' class="z"':'')+'><td>'+d+'</td><td>'+x.visitas+'</td><td>'+x.comprar+'</td><td>'+x.pix+'</td><td>'+x.vendas+'</td><td>'+(r.meta_ligada?brA(x.gasto):'-')+'</td></tr>'}).join('');
+ const C=r.campanhas||[];const nome=c=>c==='familia'?'Anúncio Família':c==='sem campanha'?'Sem anúncio (direto, bio, outros)':c;$('#anCamp').innerHTML=C.length?C.map(c=>'<div class="fl"><span>'+nome(String(c.campanha)).replace(/[<>&]/g,'')+'</span><div class="bb"><i style="width:'+Math.round(c.visitas*100/Math.max(C[0].visitas,1))+'%"></i></div><b>'+c.visitas+'</b></div>').join(''):'<div class="vazio">Ainda sem visitas registradas.</div>';
+}catch(e){}}
+$$('#anP button').forEach(b=>b.onclick=()=>{$$('#anP button').forEach(x=>x.classList.toggle('a',x===b));anDias=+b.dataset.d;carregaAnuncios()});
+$$('[data-aba="aAnuncios"]').forEach(b=>b.addEventListener('click',carregaAnuncios));
 </script></body></html>
