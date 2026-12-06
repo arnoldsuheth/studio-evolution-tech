@@ -351,9 +351,9 @@ $('#abrePl').onclick=abre;$('#verPl').onclick=e=>{e.preventDefault();abre()};$('
 $$('a[href="#preco"]').forEach(a=>a.onclick=e=>{e.preventDefault();abre()});
 addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{passive:true});
 /* pagamento: Pix pelo QR Code (10% de desconto, confirmado pelo dono no painel) ou cartão pelo Mercado Pago. Desligado: PG_LIGADO=false (o botão vai para o WhatsApp). Para testar: ?mp=1 */
-(function(){const PG_LIGADO=false;const ON=PG_LIGADO||new URLSearchParams(location.search).get('mp')==='1';if(!ON)return;
+(function(){const PG_LIGADO=true;const ON=PG_LIGADO||new URLSearchParams(location.search).get('mp')==='1';if(!ON)return;
  const F='https://mgqwzaizkllkqqqbbcna.supabase.co/functions/v1/lite-pagar',ZAP='5527999998911';
- const PIXK={chave:'__PIX_CHAVE__',nome:'__PIX_NOME__',cidade:'__PIX_CIDADE__'};
+ const PIXK={chave:'+5527999998911',nome:'Studio Evolution Tech',cidade:'Vitoria'};
  const VAL={mensal:{pix:17.90,cartao:19.90},anual:{pix:179,cartao:199}};const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(',00','');
  let plano='mensal',modo='pix',ref='',tm=0;
  const P=$('#planos'),T=P.querySelector('.pl-top b'),tit=T.textContent;
