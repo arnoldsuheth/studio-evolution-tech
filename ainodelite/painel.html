@@ -97,6 +97,7 @@ html{background-color:#0c0d0f!important}
 .fl{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.fl .bb{height:10px;background:#2a2d33;border-radius:99px;overflow:hidden}.fl .bb i{display:block;height:100%;background:var(--lj);border-radius:99px}.fl b{text-align:right;font-size:13px}
 .tb{width:100%;border-collapse:collapse;font-size:13px}.tb th{color:var(--mute);font-weight:700;text-align:right;padding:6px 4px;border-bottom:1px solid var(--linha)}.tb th:first-child,.tb td:first-child{text-align:left}.tb td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--linha)}.tb tr.z td{color:#5d626b}
 .avisoM{font-size:12.5px;color:var(--mute);padding:10px 14px;margin-bottom:10px}
+.tAn{width:100%;border-collapse:collapse;font-size:13px}.tAn th,.tAn td{padding:7px 5px;text-align:center;border-bottom:1px solid rgba(127,127,127,.18);white-space:nowrap}.tAn th:first-child,.tAn td:first-child{text-align:left}.tAn tr.z td{opacity:.45}.anHora{margin-top:8px;font-size:11px;opacity:.6}@media(max-width:520px){.tAn .uv{display:none}.tAn{font-size:12px}.tAn th,.tAn td{padding:7px 3px}}
 </style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel do Studio</div></div>
  <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
@@ -143,7 +144,7 @@ html{background-color:#0c0d0f!important}
    <div class="card avisoM" id="anMeta" hidden>O gasto e os cliques da Meta entram aqui sozinhos quando a ligação com a Meta for feita.</div>
    <div class="card fun"><h5>Caminho até a venda</h5><div id="anFun"></div></div>
    <div class="card fun"><h5>Dia a dia</h5><div style="overflow-x:auto"><table class="tb"><thead><tr><th>Dia</th><th>Visitas</th><th>Comprar</th><th>Pix</th><th>Vendas</th><th>Gasto</th></tr></thead><tbody id="anDias"></tbody></table></div></div>
-   <div class="card fun"><h5>De onde vieram</h5><div id="anCamp"></div></div>
+   <div class="card fun"><h5>Resultado por anúncio</h5><div id="anCamp"></div></div>
   </div>
   <div id="aChaves" class="aba" hidden>
    <div class="card form"><b>Nova chave</b>
@@ -403,10 +404,14 @@ async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_sen
  $('#anMeta').hidden=!!r.meta_ligada;$('#anGas').textContent=r.meta_ligada?brA(gas):'-';$('#anImp').textContent=r.meta_ligada?imp.toLocaleString('pt-BR')+' viram':'falta ligar a Meta';$('#anCpv').textContent=r.meta_ligada&&ven?brA(gas/ven):'-';$('#anLuc').textContent=r.meta_ligada?(rec-gas>=0?'Lucro ':'Prejuízo ')+brA(Math.abs(rec-gas)):'';
  const mx=Math.max(vis,1);$('#anFun').innerHTML=[['Visitaram',vis],['Clicaram em comprar',com],['Geraram o Pix',pix],['Pagaram',ven]].map(([n,v])=>'<div class="fl"><span>'+n+'</span><div class="bb"><i style="width:'+Math.max(v?3:0,Math.round(v*100/mx))+'%"></i></div><b>'+v+'</b></div>').join('');
  $('#anDias').innerHTML=D.map(x=>{const z=!(+x.visitas||+x.vendas||+x.gasto);const d=String(x.dia).slice(8,10)+'/'+String(x.dia).slice(5,7);return '<tr'+(z?' class="z"':'')+'><td>'+d+'</td><td>'+x.visitas+'</td><td>'+x.comprar+'</td><td>'+x.pix+'</td><td>'+x.vendas+'</td><td>'+(r.meta_ligada?brA(x.gasto):'-')+'</td></tr>'}).join('');
- const C=r.campanhas||[];const nome=c=>c==='familia'?'Anúncio Família':c==='sem campanha'?'Sem anúncio (direto, bio, outros)':c;$('#anCamp').innerHTML=C.length?C.map(c=>'<div class="fl"><span>'+nome(String(c.campanha)).replace(/[<>&]/g,'')+'</span><div class="bb"><i style="width:'+Math.round(c.visitas*100/Math.max(C[0].visitas,1))+'%"></i></div><b>'+c.visitas+'</b></div>').join(''):'<div class="vazio">Ainda sem visitas registradas.</div>';
+ const C=r.campanhas||[];const grp=c=>{c=String(c||'').toLowerCase();if(/teste/.test(c))return null;if(/estudante/.test(c))return 'Estudante';if(/mei|trabalho/.test(c))return 'MEI';if(/celular/.test(c))return 'Celular + PC';if(/familia|^1202/.test(c))return 'Família';return 'Bio / direto'};
+ const G={};['Família','Celular + PC','MEI','Estudante','Bio / direto'].forEach(k=>G[k]={v:0,c:0,p:0,s:0,u:''});C.forEach(c=>{const k=grp(c.campanha);if(!k)return;const g=G[k];g.v+=+c.visitas||0;g.c+=+c.comprar||0;g.p+=+c.pix||0;g.s+=+c.vendas||0;if(c.ultima&&c.ultima>g.u)g.u=c.ultima});
+ const hh=u=>{if(!u)return '-';const d=new Date(u);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
+ $('#anCamp').innerHTML='<table class="tAn"><thead><tr><th>Anúncio</th><th>Visitas</th><th>Comprar</th><th>Pix</th><th>Pagos</th><th class="uv">Última visita</th></tr></thead><tbody>'+Object.entries(G).map(([k,g])=>'<tr'+(g.v?'':' class="z"')+'><td>'+k+'</td><td>'+g.v+'</td><td>'+g.c+'</td><td>'+g.p+'</td><td>'+g.s+'</td><td class="uv">'+hh(g.u)+'</td></tr>').join('')+'</tbody></table><div class="anHora">Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · atualiza sozinho a cada 1 minuto</div>';
 }catch(e){}}
 $$('#anP button').forEach(b=>b.onclick=()=>{$$('#anP button').forEach(x=>x.classList.toggle('a',x===b));anDias=+b.dataset.d;carregaAnuncios()});
 $$('[data-aba="aAnuncios"]').forEach(b=>b.addEventListener('click',carregaAnuncios));
+setInterval(()=>{if(senha&&!document.hidden)carregaAnuncios()},60000);
 
 /* Atualizar: recarrega tudo, inclusive a aba Anúncios, e mostra que atualizou */
 let atualizando=false;
