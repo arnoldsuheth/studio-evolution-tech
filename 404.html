@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Studio Evolution Tech</title>
+<script>
+/* Página de "não encontrado": em vez de mostrar erro, leva a pessoa para a página certa.
+   Quem vem de anúncio (fbclid/utm) ou de um link do AI Node Lite vai para a página de venda Família. */
+(function(){
+  var q=new URLSearchParams(location.search), p=location.pathname.toLowerCase();
+  var anuncio=q.get('fbclid')||q.get('utm_source')||/ainode|lite|familia|fam/.test(p)||/instagram|facebook/.test(document.referrer);
+  if(anuncio){
+    if(!q.get('utm_source')){q.set('utm_source','instagram');q.set('utm_medium','anuncio');q.set('utm_campaign','reel-familia')}
+    q.set('de404',p.slice(0,60));
+    location.replace('/ainodelite/familia.html?'+q.toString());
+  }else{
+    location.replace('/');
+  }
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px 16px;color:#222}a{color:#e8661b}</style>
+</head><body>
+<p>Abrindo a página...</p>
+<p><a href="/ainodelite/familia.html">Toque aqui se não abrir</a></p>
+</body></html>
