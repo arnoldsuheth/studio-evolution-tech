@@ -390,7 +390,7 @@ $('#bOlho').onclick=()=>{const i=$('#s0'),v=i.type==='password';i.type=v?'text':
 $('#bEntrar').onclick=()=>entrar($('#s0').value);$('#s0').onkeydown=e=>{if(e.key==='Enter')entrar($('#s0').value)};
 $('#bCriar').onclick=async()=>{const a=$('#s1').value,b=$('#s2').value;if(a!==b){$('#mC').textContent='As duas senhas estão diferentes.';return}
  try{const r=await rpc('lite_admin_criar',{p_senha:a});if(!r.ok){$('#mC').textContent=r.erro;return}aviso('Senha criada!');entrar(a)}catch(e){$('#mC').textContent='Sem conexão.'}};
-$('#bAtual').onclick=()=>{carrega();lePlano()};$('#bSair').onclick=()=>{sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';clearInterval(timer);mostra('login');$('#s0').value=''};
+$('#bAtual').onclick=()=>atualizaTudo();$('#bSair').onclick=()=>{sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';clearInterval(timer);mostra('login');$('#s0').value=''};
 (async()=>{if(senha)return entrar(senha);try{mostra(await rpc('lite_admin_tem_senha')?'login':'criar')}catch(e){mostra('login');$('#mL').textContent='Sem conexão.'}})();
 
 /* aba Anúncios: contador próprio das páginas + gasto da Meta */
@@ -407,4 +407,15 @@ async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_sen
 }catch(e){}}
 $$('#anP button').forEach(b=>b.onclick=()=>{$$('#anP button').forEach(x=>x.classList.toggle('a',x===b));anDias=+b.dataset.d;carregaAnuncios()});
 $$('[data-aba="aAnuncios"]').forEach(b=>b.addEventListener('click',carregaAnuncios));
+
+/* Atualizar: recarrega tudo, inclusive a aba Anúncios, e mostra que atualizou */
+let atualizando=false;
+async function atualizaTudo(){if(atualizando||!senha)return;atualizando=true;const b=$('#bAtual');b.textContent='Atualizando...';b.disabled=true;
+ try{await Promise.all([carrega(),Promise.resolve(lePlano()),carregaAnuncios()])}catch(e){}
+ b.textContent='Atualizar';b.disabled=false;atualizando=false;aviso('Atualizado agora.')}
+/* puxar a tela para baixo para atualizar (celular) */
+(function(){let y0=null,dy=0;const ind=document.createElement('div');ind.id='puxa';ind.textContent='Solte para atualizar';ind.style.cssText='position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);background:var(--lj);color:#1a1208;font-weight:800;font-size:13px;padding:7px 14px;border-radius:99px;z-index:50;transition:transform .15s;pointer-events:none';document.body.appendChild(ind);
+ addEventListener('touchstart',e=>{if(scrollY<=0&&!$('#painel').hidden&&!document.querySelector('.modal:not([hidden])'))y0=e.touches[0].clientY;else y0=null;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){const v=Math.min(dy,120);ind.style.transform='translate(-50%,'+(v-60)+'px)';ind.textContent=dy>90?'Solte para atualizar':'Puxe para atualizar'}},{passive:true});
+ addEventListener('touchend',()=>{if(y0!=null&&dy>90)atualizaTudo();ind.style.transform='translate(-50%,-60px)';y0=null;dy=0},{passive:true});})();
 </script></body></html>
