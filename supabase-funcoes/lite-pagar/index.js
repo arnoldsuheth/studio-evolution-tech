@@ -4,6 +4,7 @@
 // /renovar_admin -> o painel do dono cria um link para o cliente renovar
 // /pix    -> Pix pelo QR Code do dono, com desconto; o dono confirma no painel
 // /status -> a página "Pagamento aprovado" pergunta se a chave já saiu
+// v12: WhatsApp opcional no /criar e no /pix; páginas de teste (origem com "teste") marcam a venda como teste
 // v11: compra "com instalação" (inst:true soma R$ 49,90); checkout só no cartão (sem boleto), centavos diferentes no Pix, aviso de cobrança em dobro, /status mostra menos dados
 import postgres from 'npm:postgres@3.4.5';
 
@@ -41,7 +42,7 @@ async function criar(req) {
   const email = limpa(b.email, 120).toLowerCase();
   const origem = limpa(b.origem, 40);
   if (nome.length < 2) return resp({ ok: false, erro: 'Escreva o seu nome.' }, 400);
-  if (whats.length < 10) return resp({ ok: false, erro: 'Escreva o WhatsApp com DDD.' }, 400);
+  if (whats && whats.length < 10) return resp({ ok: false, erro: 'Confira o WhatsApp com DDD.' }, 400); // v12: WhatsApp opcional (o cliente manda no comprovante)
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return resp({ ok: false, erro: 'Confira o e-mail.' }, 400);
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
   const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
@@ -51,7 +52,7 @@ async function criar(req) {
   const inst = comInst(b, plano);
   const p = inst ? somaInst(PLANOS[plano]) : PLANOS[plano];
   const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, teste)
-    values (${plano}, ${p.valor}, ${p.dias}, ${origem + (inst ? ' +instalacao' : '')}, ${nome}, ${whats}, ${email || null}, ${tk.startsWith('TEST-')}) returning ref, plano`;
+    values (${plano}, ${p.valor}, ${p.dias}, ${origem + (inst ? ' +instalacao' : '')}, ${nome}, ${whats || null}, ${email || null}, ${tk.startsWith('TEST-') || /teste/.test(origem)}) returning ref, plano`;
   const url = ipHandle() ? await linkInfinite(v, p, nome, email, whats) : await preferencia(tk, v, p, nome, email);
   if (!url) { await sql`update public.lite_vendas set status='erro' where ref=${v.ref}`; return resp({ ok: false, erro: 'Não consegui abrir o pagamento. Tente de novo em 1 minuto.' }, 502); }
   return resp({ ok: true, ref: v.ref, url });
@@ -220,7 +221,7 @@ async function pix(req) {
   const email = limpa(b.email, 120).toLowerCase();
   const origem = limpa(b.origem, 40);
   if (nome.length < 2) return resp({ ok: false, erro: 'Escreva o seu nome.' }, 400);
-  if (whats.length < 10) return resp({ ok: false, erro: 'Escreva o WhatsApp com DDD.' }, 400);
+  if (whats && whats.length < 10) return resp({ ok: false, erro: 'Confira o WhatsApp com DDD.' }, 400); // v12: WhatsApp opcional (o cliente manda no comprovante)
   if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return resp({ ok: false, erro: 'Confira o e-mail.' }, 400);
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] || 'x';
   const [lim] = await sql`select public.lite_limite(${'pagar:' + (await hash(ip)).slice(0, 24)}, 6, interval '15 minutes') as estourou`;
@@ -233,8 +234,8 @@ async function pix(req) {
   let centavos = Math.round((PIX[plano] + (inst ? INST : 0)) * 100);
   for (let k = 0; k < 50; k++) { if (!ocup.has(centavos - k)) { centavos -= k; break; } }
   const valor = centavos / 100;
-  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, status, mp_status)
-    values (${plano}, ${valor}, ${PLANOS[plano].dias}, ${origem + ' (pix)' + (inst ? ' +instalacao' : '')}, ${nome}, ${whats}, ${email || null}, 'pix_aguardando', 'pix') returning ref`;
+  const [v] = await sql`insert into public.lite_vendas(plano, valor, dias, origem, cliente_nome, cliente_whats, cliente_email, status, mp_status, teste)
+    values (${plano}, ${valor}, ${PLANOS[plano].dias}, ${origem + ' (pix)' + (inst ? ' +instalacao' : '')}, ${nome}, ${whats || null}, ${email || null}, 'pix_aguardando', 'pix', ${/teste/.test(origem)}) returning ref`;
   return resp({ ok: true, ref: v.ref, valor, codigo: String(v.ref).slice(0, 8).toUpperCase() });
 }
 
