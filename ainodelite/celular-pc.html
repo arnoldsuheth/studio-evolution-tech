@@ -402,4 +402,5 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>140)},{pa
    $('#pginst').checked=!!s.inst;abrePg(s.plano==='anual'?'anual':'mensal');ref=s.ref;mostraPix(s,s.nome||'')}catch(_){}})();
 })();
 </script>
+<script>/* link da mensagem de recuperacao (?pagar=1): abre direto o pagamento */if(/[?&]pagar=1/.test(location.search))addEventListener('load',()=>setTimeout(()=>{try{window.__pg30&&window.__pg30()}catch(e){}},300));</script>
 </body></html>
