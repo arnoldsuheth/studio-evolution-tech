@@ -305,7 +305,8 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
  <form class="pgf" id="pgf" novalidate><p id="pgres">30 dias · não renova sozinho</p>
   <div class="pgmodo tres" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="pix" class="a"><div><b>Pix<span class="off">10% OFF</span></b><small>Paga pelo app do seu banco.</small></div><i data-v="pix">R$ 17,90</i></button><button type="button" data-m="uma"><div><b>Cartão</b><small>Paga 1 vez. Renova quando quiser.</small></div><i data-v="cartao">R$ 19,90</i></button><button type="button" data-m="auto"><div><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></div><i>R$ 19,90</i></button></div>
   <label for="pgn">COMO VOCÊ SE CHAMA?</label><input id="pgn" autocomplete="name" maxlength="80" required>
-  <div hidden><label for="pgw">SEU WHATSAPP (COM DDD)</label><input id="pgw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" required>
+  <label for="pgw">SEU WHATSAPP (A CHAVE CHEGA POR LÁ)</label><input id="pgw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" required>
+  <div hidden>
   <label for="pge" id="pgel">SEU E-MAIL</label><input id="pge" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120">
   <label class="pginst" for="pginst"><input type="checkbox" id="pginst"><span><b>Quero que instalem junto comigo (+ R$ 49,90)</b><small>A gente instala com você pelo WhatsApp, passo a passo, até funcionar.</small></span></label></div><ol class="pgpassos"><li><b>Paga</b>no app do seu banco</li><li><b>Recebe a chave</b>no WhatsApp</li><li><b>Liga o PC</b>e usa pelo celular</li></ol>
   <button class="cta" id="pgb" type="submit">Ir para o pagamento →</button><div class="pgerr" id="pgerr" role="status"></div><a class="pgajuda" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20AI%20Node%20Lite." target="_blank" rel="noopener">Ficou com dúvida? Fale com a gente no WhatsApp</a>
@@ -381,7 +382,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>140)},{pa
   T.textContent='Pagar com Pix';P.classList.add('px');P.scrollTop=0;clearTimeout(tm);tm=setTimeout(confere,10000)};
  $('#pgf').onsubmit=async e=>{e.preventDefault();const b=$('#pgb'),er=$('#pgerr'),txt=b.textContent;er.textContent='';
   const nome=$('#pgn').value.trim(),whats=$('#pgw').value.replace(/\D/g,''),email=$('#pge').value.trim();
-  if(nome.length<2){er.textContent='Escreva o seu nome.';return}
+  if(nome.length<2){er.textContent='Escreva o seu nome.';return}if(whats.length<10){er.textContent='Escreva o WhatsApp com DDD.';return}
   if(modo==='auto'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){er.textContent='Para pagar todo mês no cartão, escreva o seu e-mail.';return}
   if(modo==='pix'&&PIXK.chave.startsWith('__')){er.textContent='O Pix está sendo ligado. Escolha o cartão ou fale com a gente no WhatsApp.';return}
   b.disabled=true;b.textContent=modo==='pix'?'Gerando o Pix…':'Abrindo o pagamento…';
