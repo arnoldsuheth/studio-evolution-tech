@@ -132,7 +132,7 @@ html{background-color:#0c0d0f!important}
   <div id="aClientes" class="aba" hidden>
    <div class="card form" id="convite" style="margin-bottom:12px"><b>Convidar para 1 mês grátis</b><span style="display:block;color:var(--mute);font-size:13px;margin-top:4px">Para conhecidos testarem e darem opinião. Quem topar: aba Chaves, Nova chave, período Mensal.</span>
     <div class="g" style="margin-top:12px"><div><label>Nome</label><input class="campo" id="cvNome" maxlength="60" placeholder="Ex.: Regiane"></div><div><label>WhatsApp</label><input class="campo" id="cvFone" inputmode="tel" placeholder="Ex.: 27 99999-0000"></div></div>
-    <button class="btn zap" id="cvEnviar" style="margin-top:12px">Enviar convite no WhatsApp</button></div>
+    <button class="btn zap" id="cvEnviar" style="margin-top:12px">1. Enviar a mensagem no WhatsApp</button><button class="btn" id="cvVideo" style="margin-top:8px">2. Enviar o vídeo de 13 segundos</button><span style="display:block;color:var(--mute);font-size:12px;margin-top:6px">No passo 2 abre o compartilhar do celular: escolha o WhatsApp e a mesma pessoa.</span></div>
    <input class="campo busca" id="cBusca" placeholder="Buscar cliente..." autocomplete="off">
    <div class="seg filtro" id="filtro"><button data-f="todos" class="a">Todos<b id="fT">0</b></button><button data-f="ligados">Ligados<b id="fL">0</b></button><button data-f="vencendo">Vencendo<b id="fV">0</b></button><button data-f="pausados">Pausados<b id="fP">0</b></button></div>
    <div class="lista" id="lista"></div>
@@ -458,6 +458,11 @@ async function atualizaTudo(){if(atualizando||!senha)return;atualizando=true;con
  addEventListener('touchend',()=>{if(y0!=null&&dy>90)atualizaTudo();ind.style.transform='translate(-50%,-60px)';y0=null;dy=0},{passive:true});})();
 
 /* convite de 1 mes gratis para conhecidos (abre o WhatsApp com a mensagem pronta) */
+/* video do convite: baixa antes e manda pelo compartilhar do celular (o link do WhatsApp so aceita texto) */
+let cvArq=null;fetch('convite-video.mp4').then(r=>r.blob()).then(b=>{cvArq=new File([b],'AI-Node-Lite-1-mes-gratis.mp4',{type:'video/mp4'})}).catch(()=>{});
+document.addEventListener('click',async e=>{if(!e.target||e.target.id!=='cvVideo')return;
+ if(cvArq&&navigator.canShare&&navigator.canShare({files:[cvArq]})){try{await navigator.share({files:[cvArq]})}catch(x){}}
+ else{location.href='convite-video.mp4'}});
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='cvEnviar'){const n=$('#cvNome').value.trim().split(' ')[0],f=$('#cvFone').value.replace(/\D/g,'');if(!n){aviso('Escreva o nome.');return}if(f.length<10){aviso('Escreva o WhatsApp com DDD.');return}
-zap(f,`Oi, ${n}! Tudo bem? Aqui é o Arnold.\n\nLancei um app novo, o AI Node Lite: pelo celular você manda o seu computador organizar fotos e arquivos e trancar a tela com 1 toque, de onde estiver.\n\nEstou escolhendo 10 pessoas de confiança para usar 1 mês grátis e me dizer com sinceridade o que acharam. Você topa ser uma delas?\n\nSó precisa ter um computador com Windows. Se topar, me responde "quero" que eu te ajudo a instalar, leva uns 5 minutos.`);$('#cvNome').value='';$('#cvFone').value=''}});
+const hh=new Date().getHours(),sd=hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite';zap(f,`${sd}, ${n}! Tudo bem? Aqui é o Arnold.\n\nLancei um app novo, o AI Node Lite: pelo celular você manda o seu computador organizar fotos e arquivos e trancar a tela com 1 toque, de onde estiver.\n\nEstou escolhendo 10 pessoas de confiança para usar 1 mês grátis e me dizer com sinceridade o que acharam. Você topa ser uma delas?\n\nSó precisa ter um computador com Windows. Se topar, me responde "quero" que eu te ajudo a instalar, leva uns 5 minutos.`);$('#cvNome').value='';$('#cvFone').value=''}});
 </script></body></html>
