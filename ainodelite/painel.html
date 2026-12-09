@@ -420,7 +420,7 @@ let anDias=7;
 const brA=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pct=(a,b)=>b?Math.round(a*100/b)+'%':'-';
 async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_senha:senha,p_dias:anDias});if(!r||!r.ok)return;const D=r.dias||[];const t=k=>D.reduce((s,x)=>s+Number(x[k]||0),0);
- const CONF_META='09/12 às 11:06';$('#cMeta').textContent=CONF_META;{const h=new Date();$('#cUpd').textContent='Números atualizados às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
+ const CONF_META='09/12 às 20:15';$('#cMeta').textContent=CONF_META;{const h=new Date();$('#cUpd').textContent='Números atualizados às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
  const CI='2026-12-09',CF='2026-12-14',ini=new Date(2026,11,9,11,6),fim=new Date(2026,11,14,11,6),ag=new Date();const CD2=D.filter(x=>String(x.dia)>=CI&&String(x.dia)<=CF);const ct=k=>CD2.reduce((s,x)=>s+Number(x[k]||0),0);
  const dn=Math.min(5,Math.max(1,Math.floor((ag-ini)/864e5)+1)),acabou=ag>=fim;$('#cDd').innerHTML=[1,2,3,4,5].map(i=>'<i'+(i<=dn?' class="f"':'')+'></i>').join('');
  $('#cDia').textContent=acabou?'Terminou':'Dia '+dn+' de 5 · '+(5-dn?'faltam '+(5-dn)+(5-dn>1?' dias':' dia'):'último dia');$('#cSt').textContent=acabou?'Terminou':'No ar';$('#cSt').classList.toggle('f',acabou);
