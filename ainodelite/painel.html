@@ -420,7 +420,7 @@ let anDias=7;
 const brA=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pct=(a,b)=>b?Math.round(a*100/b)+'%':'-';
 async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_senha:senha,p_dias:anDias});if(!r||!r.ok)return;const D=r.dias||[];const t=k=>D.reduce((s,x)=>s+Number(x[k]||0),0);
- const CONF_META='09/12 às 21:45';$('#cMeta').textContent=CONF_META;
+ const CONF_META='09/12 às 22:02';$('#cMeta').textContent=CONF_META;
 {const h=new Date();$('#cUpd').textContent='Números atualizados às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
  const CI='2026-12-09',CF='2026-12-14',ini=new Date(2026,11,9,11,6),fim=new Date(2026,11,14,11,6),ag=new Date();const CD2=D.filter(x=>String(x.dia)>=CI&&String(x.dia)<=CF);const ct=k=>CD2.reduce((s,x)=>s+Number(x[k]||0),0);
  const dn=Math.min(5,Math.max(1,Math.floor((ag-ini)/864e5)+1)),acabou=ag>=fim;$('#cDd').innerHTML=[1,2,3,4,5].map(i=>'<i'+(i<=dn?' class="f"':'')+'></i>').join('');
@@ -472,7 +472,7 @@ const CONF_SALDO={valor:61.47,quando:'09/12 às 21:45',acaba:'12/12',gasto:'uns 
 const CAMPS=[
  {n:'Vendas: 4 Reels',tipo:'Campanha de vendas',st:'No ar',de:'09/12',ate:'14/12',orc:'R$ 75 no total',gasto:5.96,alc:196,cli:6,res:'2 começaram a compra',cpr:'R$ 2,98 por compra iniciada'},
  {n:'Reel "Celular cheio? PC aberto"',tipo:'Impulsionamento',st:'No ar',de:'07/12',ate:'10/12',orc:'termina amanhã',gasto:34.41,alc:8196,cli:119,res:'119 cliques no link',cpr:'R$ 0,29 por clique'},
- {n:'Reel "LIMPAR PC" (5 sinais)',tipo:'Impulsionamento',st:'Recusado',de:'09/12',ate:'12/12',orc:'R$ 10 por dia',gasto:0,alc:0,cli:0,res:'parado: a Meta recusou',cpr:'pedir revisão'}];
+ {n:'Reel "LIMPAR PC" (5 sinais)',tipo:'Impulsionamento',st:'Recusado',de:'09/12',ate:'12/12',orc:'R$ 10 por dia',gasto:0,alc:0,cli:0,res:'recusado de novo na revisão (regra anti-spam da Meta)',cpr:'trocar o anúncio'}];
 function desenhaCamps(){const R=v=>'R$ '+v.toFixed(2).replace('.',','),N=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
  $('#campOut').innerHTML=CAMPS.slice(1).map(c=>`<div class="card camp mini"><div class="top"><h4>${c.n}</h4><span class="st ${c.st==='No ar'?'':'f'} ${c.st==='Recusado'?'rc':''}">${c.st}</span></div><div class="sub">${c.tipo} · ${c.de} a ${c.ate} · ${c.orc}</div><div class="k"><div><b>${N(c.alc)}</b><span>vezes visto</span></div><div><b>${N(c.cli)}</b><span>cliques</span></div><div><b>${c.gasto?R(c.gasto):'-'}</b><span>gasto</span></div></div><div class="px">${c.res} · <b>${c.cpr}</b></div></div>`).join('');
  const g=CAMPS.reduce((a,c)=>a+c.gasto,0),cl=CAMPS.reduce((a,c)=>a+c.cli,0),vis=CAMPS.reduce((a,c)=>a+c.alc,0);
