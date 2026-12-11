@@ -425,7 +425,7 @@ let anDias=7;
 const brA=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pct=(a,b)=>b?Math.round(a*100/b)+'%':'-';
 async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_senha:senha,p_dias:anDias});if(!r||!r.ok)return;const D=r.dias||[];const t=k=>D.reduce((s,x)=>s+Number(x[k]||0),0);
- const CONF_META='11/12 às 10:00';$('#cMeta').textContent=CONF_META;
+ const CONF_META='11/12 às 18:00';$('#cMeta').textContent=CONF_META;
 {const h=new Date();$('#cUpd').textContent='Números atualizados às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
  const CI='2026-12-09',CF='2026-12-14',ini=new Date(2026,11,9,11,6),fim=new Date(2026,11,14,11,6),ag=new Date();const CD2=D.filter(x=>String(x.dia)>=CI&&String(x.dia)<=CF);const ct=k=>CD2.reduce((s,x)=>s+Number(x[k]||0),0);
  const dn=Math.min(5,Math.max(1,Math.floor((ag-ini)/864e5)+1)),acabou=ag>=fim;$('#cDd').innerHTML=[1,2,3,4,5].map(i=>'<i'+(i<=dn?' class="f"':'')+'></i>').join('');
@@ -473,7 +473,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='cvEnviar'){con
 const hh=new Date().getHours(),sd=hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite';zap(f,`${sd}, ${n}! Tudo bem? Aqui é do Studio Evolution Tech.\n\nLancei um app novo, o AI Node Lite: pelo celular você manda o seu computador organizar fotos e arquivos e trancar a tela com 1 toque, de onde estiver.\n\nEstou escolhendo 10 pessoas de confiança para usar 1 mês grátis e me dizer com sinceridade o que acharam. Você topa ser uma delas?\n\nSó precisa ter um computador com Windows. Se topar, me responde "quero" que eu te ajudo a instalar, leva uns 5 minutos.`);$('#cvNome').value='';$('#cvFone').value=''}});
 </script><script>
 /* 09/12/2026: todas as campanhas ativas + resumo geral. Números copiados da Meta: atualizar junto com CONF_META. */
-const CONF_SALDO={valor:85.05,quando:'09/12 às 22:58 (Pix de R$ 30 pago às 22:40)',acaba:'12/12',gasto:'uns R$ 42 amanhã (vendas + Celular cheio, que termina + Reel novo) e depois uns R$ 28 por dia, com impostos',credito:'13/12'};
+const CONF_SALDO={valor:40.20,quando:'11/12 às 18:00',acaba:'13/12',gasto:'uns R$ 20 a R$ 25 por dia (Reel LIMPAR PC R$ 10 por dia + o resto da campanha de vendas até 14/12)',credito:'13/12'};
 const CAMPS=[
  {n:'Vendas: 4 Reels',tipo:'Campanha de vendas',st:'No ar',de:'09/12',ate:'14/12',orc:'R$ 75 no total',gasto:30.60,alc:542,cli:6,res:'6 começaram a compra',cpr:'R$ 5,10 por compra iniciada'},
  {n:'Reel "Celular cheio? PC aberto"',tipo:'Impulsionamento',st:'Terminou',de:'07/12',ate:'10/12',orc:'terminou em 10/12',gasto:38.76,alc:9536,cli:134,res:'134 cliques no link',cpr:'R$ 0,29 por clique'},
