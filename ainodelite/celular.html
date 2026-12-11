@@ -405,4 +405,49 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
    $('#pginst').checked=!!s.inst;abrePg(s.plano==='anual'?'anual':'mensal');ref=s.ref;mostraPix(s,s.nome||'')}catch(_){}})();
 })();
 </script>
+<style>
+/* captar quem desiste: card que aparece ao fechar a tela de pagamento */
+.ld{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(17,18,20,.45)}
+.ld.v{display:flex}
+.ld>div{width:100%;max-width:460px;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 26px;box-sizing:border-box}
+.ld b.t{display:block;font-size:20px;line-height:1.25;color:var(--tx)}
+.ld p{margin:6px 0 14px;color:var(--mute);font-size:15px}
+.ld input{width:100%;box-sizing:border-box;padding:15px 14px;font-size:17px;border:1.5px solid var(--tx);border-radius:12px;background:#fff;color:var(--tx)}
+.ld .cta{width:100%;margin-top:12px}
+.ld .no{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--mute);font-size:15px;padding:10px;cursor:pointer}
+.ld .ok{display:none;text-align:center}.ld.feito .ok{display:block}.ld.feito .fm{display:none}
+</style>
+<div class="ld" id="ld" role="dialog" aria-label="Receber o link no WhatsApp"><div>
+ <div class="fm"><b class="t">Quer ver com calma depois?</b><p>A gente manda o link no seu WhatsApp. Sem compromisso.</p>
+ <input id="ldw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" aria-label="Seu WhatsApp com DDD">
+ <button class="cta" type="button" id="ldm">Mandar no meu WhatsApp</button><button class="no" type="button" id="ldn">Agora não</button></div>
+ <div class="ok"><b class="t">Pronto!</b><p>Em breve a gente te chama no WhatsApp.</p><button class="no" type="button" id="ldf">Fechar</button></div>
+</div></div>
+<script>
+/* Captar quem desiste (11/12/2026, escolha A + B do Arnold):
+   A) salva nome e WhatsApp enquanto a pessoa digita, sem esperar o "Gerar o Pix";
+   B) se ela fechar a tela de pagamento sem deixar o WhatsApp, pergunta se quer receber o link. */
+(function(){
+ const $=s=>document.querySelector(s);
+ const U='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/lite_interesse',K='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc';
+ let salvo='',tm=0;
+ const vis=()=>{try{return localStorage.getItem('ainl_vis')||''}catch(_){return ''}};
+ const utm=()=>{try{return JSON.parse(localStorage.getItem('ainl_utm')||'null')||{}}catch(_){return {}}};
+ const fmt=v=>{let d=v.replace(/\D/g,'').slice(0,11);return d.length>6?'('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4):d.length>2?'('+d.slice(0,2)+') '+d.slice(2):d};
+ const salva=(nome,w,jeito)=>{w=w.replace(/\D/g,'');if(w.length<10||w===salvo)return;salvo=w;const u=utm();
+  try{window.__lead&&window.__lead({nome,w,jeito})}catch(_){}
+  try{fetch(U,{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({p_nome:(nome||'').slice(0,80),p_whats:'55'+w,p_visitante:vis(),p_origem:u.o||'',p_campanha:u.c||'',p_pagina:location.pathname.split('/').pop(),p_jeito:jeito})}).catch(()=>{})}catch(_){}};
+ /* A: enquanto digita */
+ const olha=()=>{clearTimeout(tm);tm=setTimeout(()=>salva($('#pgn').value.trim(),$('#pgw').value,'digitou'),1200)};
+ $('#pgn').addEventListener('input',olha);$('#pgw').addEventListener('input',olha);$('#pgw').addEventListener('blur',()=>{clearTimeout(tm);salva($('#pgn').value.trim(),$('#pgw').value,'digitou')});
+ /* B: ao fechar sem deixar o WhatsApp */
+ const P=$('#planos'),L=$('#ld');let perguntou=false;
+ const fechou=()=>{const estavaPagando=P.classList.contains('pg')&&!P.classList.contains('px');if(!estavaPagando||salvo||perguntou)return;perguntou=true;setTimeout(()=>{L.classList.add('v');setTimeout(()=>$('#ldw').focus(),200)},450)};
+ $('#fechaPl').addEventListener('click',fechou,true);$('#veu').addEventListener('click',fechou,true);
+ $('#ldw').addEventListener('input',e=>e.target.value=fmt(e.target.value));
+ $('#ldm').onclick=()=>{const w=$('#ldw').value.replace(/\D/g,'');if(w.length<10){$('#ldw').focus();$('#ldw').style.borderColor='var(--vm)';return}salva($('#pgn').value.trim(),w,'ao_fechar');L.classList.add('feito')};
+ $('#ldn').onclick=$('#ldf').onclick=()=>L.classList.remove('v');
+ L.addEventListener('click',e=>{if(e.target===L)L.classList.remove('v')});
+})();
+</script>
 </body></html>
