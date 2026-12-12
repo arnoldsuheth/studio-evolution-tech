@@ -59,7 +59,7 @@ main, header, footer { position: relative; z-index: 2; }
 @keyframes varrer { from { background-position: -50% 0; } to { background-position: 150% 0; } }
 .topo .container { display: flex; align-items: center; gap: 24px; height: 72px; }
 .menu { display: flex; gap: 28px; margin-left: auto; }
-.menu a { color: var(--cinza); text-decoration: none; font-size: 14px; position: relative; padding: 6px 0; transition: color .25s; }
+.menu a { color: var(--cinza); text-decoration: none; font-size: 14px; position: relative; padding: 11px 0; transition: color .25s; }
 .menu a::before { content: "//"; font-family: var(--mono); color: var(--ciano); opacity: 0; margin-right: 4px; transition: opacity .25s; }
 .menu a:hover { color: #FFFFFF; }
 .menu a:hover::before { opacity: 1; }
@@ -82,14 +82,13 @@ main, header, footer { position: relative; z-index: 2; }
 .botao svg { width: 18px; height: 18px; }
 .botao .seta { transition: transform .3s; }
 .botao:hover .seta { transform: translateX(4px); }
-.topo .botao { padding: 11px 18px; font-size: 13px; }
+.topo .botao { padding: 11px 18px; font-size: 13px; gap: 0; min-height: 44px; }
 
-/* ===== WHATSAPP FLUTUANTE ===== */
-.whats { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--verde); color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(37, 211, 102, .5); }
-.whats svg { width: 30px; height: 30px; }
-.whats::before, .whats::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--verde); animation: onda 2.4s ease-out infinite; }
-.whats::after { animation-delay: 1.2s; }
-@keyframes onda { from { transform: scale(1); opacity: .8; } to { transform: scale(1.8); opacity: 0; } }
+/* ===== CONTATO FLUTUANTE (texto, sem ícone) ===== */
+.whats { position: fixed; right: 16px; bottom: 16px; z-index: 60; min-height: 44px; padding: 0 16px; border-radius: 999px; background: linear-gradient(120deg, var(--ciano), var(--azul2)); color: #04112B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 0 8px 24px rgba(34, 211, 238, .35); transition: transform .3s, opacity .3s; }
+.whats.some { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (min-width: 761px) { .whats { right: 24px; bottom: 24px; } }
+.whats:hover { box-shadow: 0 0 30px rgba(34, 211, 238, .6); }
 
 /* ===== SEÇÕES ===== */
 section { padding: 110px 0; position: relative; }
@@ -116,12 +115,15 @@ h2 .grad, h1 .grad { background: linear-gradient(90deg, var(--ciano), var(--azul
 .rodape a { color: #FFFFFF; text-decoration: none; }
 .rodape a:hover { color: var(--ciano); }
 .redes { display: flex; gap: 18px; }
+.redes a { display: inline-flex; align-items: center; min-height: 44px; }
+.marca { min-height: 44px; }
 
 /* ===== CELULAR ===== */
 @media (max-width: 760px) {
     .menu { display: none; }
     section { padding: 80px 0; }
     .topo .botao span { display: none; }
+    .topo .botao { margin-left: auto; }
     .cursor-luz { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

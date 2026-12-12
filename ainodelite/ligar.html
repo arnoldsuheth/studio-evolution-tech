@@ -20,6 +20,8 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
 .vale{margin-top:14px;font-size:13px;color:var(--mute)}
 .etapas{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.etapas span{font-size:12px;padding:5px 10px;border-radius:99px;background:#2ad07c22;color:var(--vd)}.etapas span.f{background:#ff8a2a22;color:var(--lj)}
 .erro{color:#ff8a8a}
+.ok.erro{color:#ff8a8a;font-weight:700}
+#qr.vazio{width:auto;height:auto;background:none;padding:14px 16px;border:1px solid var(--linha);color:var(--txt);font-size:16px;line-height:1.4}
 .outro{margin-top:14px;background:none;border:1px solid var(--linha);color:var(--txt);font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;cursor:pointer}.outro:hover{border-color:var(--lj);color:var(--lj)}
 .ligou{margin-top:14px;color:var(--vd);font-weight:700;font-size:17px}
 </style>
@@ -43,7 +45,7 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
 (()=>{const q=new URLSearchParams(location.search),c=(q.get('c')||'').replace(/\D/g,'');
  if(q.get('i')!=='1'){document.querySelector('h1').innerHTML='Ligar um <span>celular</span>';document.getElementById('ok').textContent='Use o código abaixo no celular';document.querySelector('.etapas').remove()}
  else if(q.get('k')!=='1'){document.getElementById('ok').textContent='Instalado. A chave você digita no app.';document.getElementById('ok').classList.add('sem');document.getElementById('eChave').remove()}
- if(c.length!==6){document.getElementById('cod').textContent='erro';document.getElementById('cod').classList.add('erro');document.getElementById('qr').textContent='Abra Ligar um celular no menu Iniciar.';return}
+ if(c.length!==6){const ok=document.getElementById('ok');ok.textContent='Não encontramos o código';ok.classList.remove('sem');ok.classList.add('erro');const qr=document.getElementById('qr');qr.classList.add('vazio');qr.textContent='Para gerar um código novo, abra Ligar um celular no menu Iniciar do computador.';document.querySelector('.cod').hidden=true;document.querySelector('.passo').hidden=true;document.getElementById('vale').hidden=true;const et=document.querySelector('.etapas');if(et)et.remove();return}
  let atual='';
  function mostra(c){if(c===atual)return;atual=c;document.getElementById('cod').textContent=c.slice(0,3)+' '+c.slice(3);
   const link=new URL('./?codigo='+c,location.href).href;   // o app abre e liga sozinho com este código

@@ -58,7 +58,8 @@
         .partes b { color: #FFFFFF; }
         .mensal { font-size: 14px; font-weight: 700; color: var(--ciano); }
         .enviar { background: var(--verde); color: #FFFFFF; width: 100%; padding: 15px; font-size: 15px; box-shadow: 0 0 26px rgba(37, 211, 102, .45); }
-        .copiar { background: transparent; color: #FFFFFF; border: 1.5px solid rgba(255, 255, 255, .3); width: 100%; padding: 11px; font-size: 13px; }
+        .copiar { background: transparent; color: #FFFFFF; border: 1.5px solid rgba(255, 255, 255, .3); width: 100%; padding: 11px; font-size: 13px; min-height: 44px; }
+        /* toques de no mínimo 44 px */
         .aviso { font-size: 12.5px; color: var(--claro); text-align: center; margin: 0; min-height: 1em; }
         #texto-copia { width: 100%; font: 12px monospace; border-radius: 10px; }
 
@@ -93,7 +94,7 @@
         <div class="container">
             <span class="etiqueta">Orçamento grátis</span>
             <h1>Monte o site do seu negócio</h1>
-            <p style="color:var(--cinza);max-width:620px;margin:0">Escolha o site, marque o que quiser a mais e veja o valor na hora. No final, toque no botão verde: o orçamento chega pra gente no WhatsApp.</p>
+            <p style="color:var(--cinza);max-width:620px;margin:0">Escolha o site, marque o que quiser a mais e veja o valor na mesma tela. No final, toque no botão verde: o orçamento chega pra gente no WhatsApp.</p>
 
             <div class="grade">
                 <form id="form" novalidate>
@@ -108,7 +109,7 @@
                     </div>
                     <div class="bloco">
                         <h2><span>3/4</span>Manutenção mensal</h2>
-                        <p class="nota">Fidelidade de 6 meses. Domínio .com.br conforme disponibilidade no Registro.br. 🎁 No Premium, a criação do Site Catálogo está incluída.</p>
+                        <p class="nota">Fidelidade de 6 meses. Domínio .com.br conforme disponibilidade no Registro.br. No Premium, a criação do Site Catálogo está incluída.</p>
                         <div class="lista" id="planos"></div>
                     </div>
                     <div class="bloco"><p class="nota">Os 7 dias de assistência da Marca Completa seguem os limites do Plus: até 4 alterações simples e 10 trocas de produtos ou fotos durante o período, sem relatório mensal antecipado. Começam na entrega aprovada. Não renovam automaticamente nem se acumulam com outras ofertas. A contratação mensal e sua data inicial são combinadas separadamente.</p></div><div class="bloco">
@@ -203,7 +204,7 @@
             const total = precoSite + ads.reduce((s, a) => s + a[1], 0);
 
             document.getElementById('linhas').innerHTML =
-                `<div class="linha"><span>Site ${pac.nome}</span><span>${catalogoGratis ? 'GRÁTIS 🎁' : real(pac.preco)}</span></div>` +
+                `<div class="linha"><span>${pac.nome}</span><span>${catalogoGratis ? 'GRÁTIS' : real(pac.preco)}</span></div>` +
                 (ads.length ? ads.map(a => `<div class="linha"><span>${a[0]}</span><span>+ ${real(a[1])}</span></div>`).join('')
                     : '<div class="linha"><span>Sem adicionais</span><span></span></div>');
             document.getElementById('total').textContent = real(total);

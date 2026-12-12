@@ -140,8 +140,8 @@ summary{padding:16px 18px;font-size:17.5px;font-weight:800;cursor:pointer;list-s
 details p{padding:0 18px 16px;color:#3b4047}
 .fim{text-align:center;padding:50px 22px 46px;border:1.5px solid var(--tx);border-radius:28px;margin:10px 0 30px;background:#fff;box-shadow:8px 8px 0 var(--tx)}
 .fim h2{font-size:34px;font-weight:900;line-height:1.08}.fim p{color:#3b4047;margin-top:12px;font-size:18px}
-.feito{display:flex;align-items:center;gap:14px;margin:0 auto 20px;max-width:520px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--tx);box-shadow:5px 5px 0 var(--tx);text-decoration:none}
-.feito svg{width:44px;height:44px;flex:none}.feito small{display:block;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}.feito b{font-size:19px}.feito span{color:#3b4047;font-size:14px}
+a.feito{display:flex;align-items:center;gap:14px;margin:0 auto 20px;max-width:520px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--tx);box-shadow:5px 5px 0 var(--tx);text-decoration:none}
+a.feito svg{width:44px;height:44px;flex:none}a.feito small{display:block;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}a.feito b{font-size:19px}a.feito span{color:#3b4047;font-size:14px}
 footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}footer a{margin:0 6px}
 .fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:#111214f2;color:#fff;box-shadow:0 14px 30px -10px #0008;transform:translateY(150%);transition:transform .35s}
 .fixo.v{transform:none}.fixo span{font-size:14px;color:#c9ccd1;line-height:1.2}.fixo span b{display:block;color:#fff;font-size:16px}.fixo a{margin-left:auto;padding:13px 16px;border-radius:13px;background:var(--lj);color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}
@@ -274,16 +274,16 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 <section id="preco" style="padding-top:0"><div class="w">
  <div class="tag">QUANTO CUSTA</div>
  <h2 class="g">Menos que <mark>um lanche</mark>.</h2>
- <div class="pr rv"><div class="nm">PLANO ÚNICO</div><div class="vl">R$ 19,90 <small>por 30 dias</small></div><div class="de">Menos de 70 centavos por dia</div>
-  <ul><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Todas as funções no mesmo app</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Um preço só, sem surpresa</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Sem cobrança automática. Renove quando quiser</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Não cobra sozinho: perto de vencer, o app te avisa</li></ul>
-  <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20(R%24%2019%2C90%20por%20m%C3%AAs).">Quero começar por R$ 19,90 →</a></div>
- <p class="outros">Também tem plano anual (R$ 199 por ano) e plano para empresa. <a href="#" id="verPl">Ver todos os planos</a></p>
+ <div class="pr rv"><div class="nm">PLANO ÚNICO</div><div class="vl">R$&nbsp;19,90 <small>por 30 dias</small></div><div class="de">Menos de 70 centavos por dia</div>
+  <ul><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Todas as funções no mesmo app</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Um preço só, sem surpresa</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Sem renovação automática</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Renove e ative quando quiser: perto de vencer, o app te avisa</li></ul>
+  <a class="cta" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20(R%24%2019%2C90%20por%20m%C3%AAs).">Quero começar por R$&nbsp;19,90&nbsp;→</a></div>
+ <a href="#" id="verPl" hidden></a>
 </div></section>
 
 <section style="padding-top:0"><div class="w">
  <h2 class="g">Dúvidas</h2>
  <details><summary>Pode apagar alguma coisa importante?</summary><p>Não sem você ver. O app mostra a lista antes, e o que sai vai para a Lixeira. A arrumação tem botão Desfazer.</p></details>
- <details><summary>Preciso entender de computador?</summary><p>Não. Você instala pelo link em uns 5 minutos e usa pelo celular, com botões. Se preferir, a gente instala junto com você pelo WhatsApp (R$ 49,90).</p></details>
+ <details><summary>Preciso entender de computador?</summary><p>Não. Você instala pelo link em uns 5 minutos e usa pelo celular, com botões. Se preferir, a gente instala junto com você pelo WhatsApp (R$&nbsp;49,90).</p></details>
  <details><summary>Funciona em qual PC e celular?</summary><p>Windows 10 e 11. Celular Android ou iPhone.</p></details>
  <details><summary>Minhas fotos vão para algum lugar estranho?</summary><p>Não. A cópia vai para o seu próprio Google Drive, na sua conta. Ninguém mais vê.</p></details>
  <p style="margin-top:14px"><a href="duvidas.html" style="color:var(--lj);font-weight:800">Ver todas as dúvidas →</a></p>
@@ -299,23 +299,21 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 
 <a class="feito" href="https://www.studioevolutiontech.com.br" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 64 64"><rect fill="#1E3A8A" height="20" rx="3.5" width="13" x="6" y="38"/><rect fill="#3B82F6" height="32" rx="3.5" width="13" x="25.5" y="26"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg><div><small>PRODUTO CRIADO POR</small><b>Studio Evolution Tech</b><br><span>Sites, apps e sistemas · studioevolutiontech.com.br</span></div></a>
 <footer>AI Node Lite · Studio Evolution Tech<br><a href="termos.html">Termos de uso</a>·<a href="privacidade.html">Privacidade</a>·<a href="termos.html#devolucao">Política de devolução</a></footer>
-<div class="fixo" id="fixo"><span><small>por 30 dias · menos de R$ 0,70/dia</small><b class="vd">R$ 19,90</b></span><button id="abrePl">Quero resolver</button><small class="sf2"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Sem cobrança automática. Renove quando quiser.</small></div>
+<div class="fixo" id="fixo"><span><small>por 30 dias · menos de R$&nbsp;0,70/dia</small><b class="vd">R$&nbsp;19,90</b></span><button id="abrePl">Quero resolver</button><small class="sf2"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Sem renovação automática. Renove e ative quando quiser.</small></div>
 <div class="veu" id="veu"></div>
 <div class="planos" id="planos" role="dialog" aria-label="Escolha o seu plano"><div class="pega"></div>
  <div class="pl-top"><b>Escolha o seu plano</b><button id="fechaPl" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
- <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%28R%24%2019%2C90%20por%20m%C3%AAs%29."><span class="sel">MAIS ESCOLHIDO</span><div><small>30 DIAS</small><b>R$ 19,90 <em>por 30 dias</em></b><span>No Pix sai R$ 17,90. Sem cobrança automática. Renove quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
- <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20anual%20%28R%24%20199%20por%20ano%29."><div><small>ANUAL</small><b>R$ 199 <em>por ano</em></b><span>No Pix sai R$ 179: menos de R$ 15 por mês.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
- <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20saber%20do%20plano%20empresa%20do%20AI%20Node%20Lite%20(R%24%2089%2C90%20por%20m%C3%AAs%2C%20at%C3%A9%205%20PCs)."><div><small>EMPRESA</small><b>R$ 89,90 <em>por 30 dias</em></b><span>Até 5 PCs da empresa no mesmo celular.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
- <form class="pgf" id="pgf" novalidate><p id="pgres">30 dias · sem cobrança automática</p>
-  <div class="pgmodo tres" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="pix" class="a"><div><b>Pix<span class="off">10% OFF</span></b><small>Paga pelo app do seu banco.</small></div><i data-v="pix">R$ 17,90</i></button><button type="button" data-m="uma"><div><b>Cartão</b><small>Paga 1 vez. Renova quando quiser.</small></div><i data-v="cartao">R$ 19,90</i></button><button type="button" data-m="auto"><div><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></div><i>R$ 19,90</i></button></div>
+ <a class="pl dest" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20o%20AI%20Node%20Lite%20no%20plano%20mensal%20%28R%24%2019%2C90%20por%20m%C3%AAs%29."><span class="sel">PLANO ÚNICO</span><div><small>30 DIAS</small><b>R$&nbsp;19,90 <em>por 30 dias</em></b><span>No Pix sai R$&nbsp;17,90. Sem renovação automática. Renove e ative quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <form class="pgf" id="pgf" novalidate><p id="pgres">30 dias · sem renovação automática</p>
+  <div class="pgmodo tres" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="pix" class="a"><div><b>Pix<span class="off">10% OFF</span></b><small>Paga pelo app do seu banco.</small></div><i data-v="pix">R$&nbsp;17,90</i></button><button type="button" data-m="uma"><div><b>Cartão</b><small>Paga 1 vez. Renova quando quiser.</small></div><i data-v="cartao">R$&nbsp;19,90</i></button><button type="button" data-m="auto"><div><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></div><i>R$&nbsp;19,90</i></button></div>
   <label for="pgn">SEU NOME</label><input id="pgn" autocomplete="name" maxlength="80" required>
   <label for="pgw">SEU WHATSAPP (COM DDD)</label><input id="pgw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" required>
   <label for="pge" id="pgel">SEU E-MAIL</label><input id="pge" type="email" inputmode="email" autocomplete="email" autocapitalize="off" maxlength="120">
-  <label class="pginst" for="pginst"><input type="checkbox" id="pginst"><span><b>Quero que instalem junto comigo (+ R$ 49,90)</b><small>A gente instala com você pelo WhatsApp, passo a passo, até funcionar.</small></span></label>
+  <label class="pginst" for="pginst"><input type="checkbox" id="pginst"><span><b>Quero que instalem junto comigo (+&nbsp;R$&nbsp;49,90)</b><small>A gente instala com você pelo WhatsApp, passo a passo, até funcionar.</small></span></label>
   <button class="cta" id="pgb" type="submit">Ir para o pagamento →</button><div class="pgerr" id="pgerr" role="status"></div>
   <div class="pgok"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>No Pix, 10% de desconto. No cartão, pagamento seguro pelo Mercado Pago.</div>
-  <button type="button" class="pgv" id="pgv">Voltar aos planos</button></form>
- <div class="pxs" id="pxs"><p>Pague pelo app do seu banco:</p><div class="pxv" id="pxv">R$ 17,90</div><p id="pxnota" style="font-size:13px;margin:-2px 0 8px" hidden>Pague exatamente este valor. Os centavos a menos ajudam a gente a achar o seu Pix.</p>
+  <button type="button" class="pgv" id="pgv">Voltar</button></form>
+ <div class="pxs" id="pxs"><p>Pague pelo app do seu banco:</p><div class="pxv" id="pxv">R$&nbsp;17,90</div><p id="pxnota" style="font-size:13px;margin:-2px 0 8px" hidden>Pague exatamente este valor. Os centavos a menos ajudam a gente a achar o seu Pix.</p>
   <div class="pxqr" id="pxqr" aria-label="QR Code do Pix"></div>
   <p style="margin:0 0 6px;font-size:13.5px">Ou copie o código e cole no app do banco (Pix Copia e Cola):</p>
   <div class="pxcc"><input id="pxcod" readonly aria-label="Código Pix Copia e Cola"><button type="button" id="pxcop">Copiar</button></div>
@@ -366,7 +364,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
  const pm=$('#pgmodo');const marca=m=>{modo=m;pm.querySelectorAll('button').forEach(y=>y.classList.toggle('a',y.dataset.m===m));$('#pgel').textContent=m==='auto'?'SEU E-MAIL':'SEU E-MAIL (OPCIONAL)';pm.querySelector('[data-v="pix"]').textContent=brl(VAL[plano].pix+ext());pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[plano].cartao+ext());$('#pgb').textContent=m==='pix'?'Gerar o Pix de '+brl(VAL[plano].pix+ext())+' →':'Ir para o pagamento →'};
  $('#pginst').onchange=()=>marca(modo);
  pm.addEventListener('click',e=>{const x=e.target.closest('button');if(x)marca(x.dataset.m)});
- const abrePg=p=>{plano=p;try{lnEv('comprar')}catch(_){};try{fbq('track','InitiateCheckout',{content_name:'empresa',currency:'BRL',value:VAL[p].cartao})}catch(_){};pm.querySelector('[data-m="auto"]').hidden=true;/* assinatura escondida: o Mercado Pago recusou (exige conta MP do cliente) */pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'30 dias · sem cobrança automática';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
+ const abrePg=p=>{plano=p;try{lnEv('comprar')}catch(_){};try{fbq('track','InitiateCheckout',{content_name:'empresa',currency:'BRL',value:VAL[p].cartao})}catch(_){};pm.querySelector('[data-m="auto"]').hidden=true;/* assinatura escondida: o Mercado Pago recusou (exige conta MP do cliente) */pm.querySelector('[data-v="pix"]').textContent=brl(VAL[p].pix);pm.querySelector('[data-v="cartao"]').textContent=brl(VAL[p].cartao);$('#pgres').textContent=p==='anual'?'Plano anual · 12 meses':'30 dias · sem renovação automática';marca('pix');T.textContent='Seus dados';P.classList.add('pg');abre();setTimeout(()=>$('#pgn').focus(),350)};
  const volta=()=>{P.classList.remove('pg','px');T.textContent=tit;$('#pgerr').textContent='';clearTimeout(tm)};
  $('#pgv').onclick=volta;$('#fechaPl').addEventListener('click',()=>setTimeout(volta,400));
  $('#pxv2').onclick=()=>{clearTimeout(tm);try{localStorage.removeItem('ainl_pix')}catch(_){}P.classList.remove('px');T.textContent='Seus dados'};
@@ -417,6 +415,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
 .ld .ok{display:none;text-align:center}.ld.feito .ok{display:block}.ld.feito .fm{display:none}
 </style>
 <div class="ld" id="ld" role="dialog" aria-label="Receber o link no WhatsApp"><div>
+ <button class="x" type="button" id="ldx" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
  <div class="fm"><b class="t">Quer ver com calma depois?</b><p>A gente manda o link no seu WhatsApp. Sem compromisso.</p>
  <input id="ldw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" aria-label="Seu WhatsApp com DDD">
  <button class="cta" type="button" id="ldm">Mandar no meu WhatsApp</button><button class="no" type="button" id="ldn">Agora não</button></div>
@@ -445,8 +444,65 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>800)},{pa
  $('#fechaPl').addEventListener('click',fechou,true);$('#veu').addEventListener('click',fechou,true);
  $('#ldw').addEventListener('input',e=>e.target.value=fmt(e.target.value));
  $('#ldm').onclick=()=>{const w=$('#ldw').value.replace(/\D/g,'');if(w.length<10){$('#ldw').focus();$('#ldw').style.borderColor='var(--vm)';return}salva($('#pgn').value.trim(),w,'ao_fechar');L.classList.add('feito')};
- $('#ldn').onclick=$('#ldf').onclick=()=>L.classList.remove('v');
+ $('#ldn').onclick=$('#ldf').onclick=$('#ldx').onclick=()=>L.classList.remove('v');
  L.addEventListener('click',e=>{if(e.target===L)L.classList.remove('v')});
 })();
 </script>
+<style id="rev1212">
+/* revisão 12/12: fonte da página em todos os botões */
+button{font-family:inherit}
+.fixo button,.n-cta{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+/* toques de no mínimo 44 px */
+.fixo button{min-height:44px}
+.pl-top button{width:44px;height:44px}
+.ld .no,.pgv{min-height:44px}
+.pgajuda{padding:11px 0;margin-top:0}
+footer{line-height:1.4}footer a{display:inline-block;padding:13px 2px}
+.n-ajuda a{display:inline-block;padding:12px 0}
+@media(min-width:900px){.top .mini{min-height:44px;display:inline-flex;align-items:center}}
+.top .fab{position:relative}.top .fab:after{content:"";position:absolute;inset:-9px -4px}
+/* cartão "Produto criado por" com a mesma margem dos outros cartões */
+a.feito{width:calc(100% - 40px)}
+/* janela "Quer ver com calma depois?": botão X e o mesmo visual da janela de pagamento */
+.ld>div{position:relative;background:var(--fundo);border:1.5px solid var(--tx);border-bottom:0}
+.ld b.t{padding-right:52px}
+.ld .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--linha);border-radius:12px;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--tx);padding:0}
+.ld .x svg{width:20px;height:20px}
+@media(min-width:900px){.ld{align-items:center}.ld>div{max-width:560px;border-radius:24px;border-bottom:1.5px solid var(--tx);padding:26px 24px 22px}}
+/* a barra fixa de baixo não cobre o rodapé no fim da página */
+@media(max-width:899px){footer{padding-bottom:200px}}
+.pr .cta{text-align:center}
+</style>
+<style id="rev1212b">
+/* rodada 2: janela de calma com o X alinhado aos campos */
+.ld .x{top:14px;right:20px}
+@media(min-width:900px){.ld .x{top:18px;right:24px}}
+/* link "Ver todas as dúvidas" com 44 px */
+a[href="duvidas.html"]{display:inline-block;padding:12px 0}
+/* janela de pagamento cabe inteira no PC (1280x800); em tela menor ela rola */
+@media(min-width:900px){
+ .planos{max-height:calc(100vh - 32px)}
+ @supports(height:1dvh){.planos{max-height:calc(100dvh - 32px)}}
+ .planos .pega{display:none}
+ .planos{padding-top:16px}
+ .pl-top{margin-bottom:8px}
+ .pgf p{margin-bottom:8px}
+ .pgmodo.tres{grid-template-columns:1fr 1fr}
+ .pgf label{margin:8px 0 4px}
+ .pgf input{padding:11px 14px;font-size:16px}
+ .pgf .pginst{margin-top:10px;padding:10px 12px}
+ .pgpassos{margin-top:10px}.pgpassos li{padding:8px 6px}
+ .pgf .cta{margin-top:12px;padding:13px 26px}
+ .pgf .pgerr{min-height:0;margin-top:4px}
+ .pgajuda{padding:11px 0}
+ .pgf .pgok{margin-top:2px}
+}
+/* botões grandes em 1 linha só no celular (seta nunca sozinha) */
+@media(max-width:899px){main a.cta,.w a.cta{white-space:nowrap;font-size:min(16px,4.1vw);padding:17px 14px;gap:6px}}
+</style>
+<style id="rev1212c">
+/* rodada 3 */
+.pgv{min-width:44px;padding-left:4px!important;padding-right:4px!important}
+@media(max-width:899px){.pgpassos li{padding:10px 4px}.pgpassos b{font-size:min(13.5px,3.3vw);white-space:nowrap}}
+</style>
 </body></html>
