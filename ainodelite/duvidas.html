@@ -14,7 +14,7 @@ h1{font-size:30px;line-height:1.15;margin:6px 0 4px}
 .busca{position:relative;margin-top:16px}.busca input{width:100%;padding:15px 14px 15px 44px;font-size:16px;border-radius:14px;border:1px solid var(--linha);background:var(--card);color:#f2f2f2}
 .busca input:focus{outline:2px solid #ff8a2a88}.busca svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mute)}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.cats button{padding:8px 13px;border-radius:999px;border:1px solid var(--linha);background:none;color:#c9cdd3;font:600 14px system-ui;cursor:pointer;min-height:38px}
+.cats button{padding:8px 14px;border-radius:999px;border:1px solid var(--linha);background:none;color:#c9cdd3;font:600 14px system-ui;cursor:pointer;min-height:44px}
 .cats button.a{background:var(--lj);border-color:var(--lj);color:#1a1208;font-weight:800}
 .grp{margin-top:22px;font:800 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mute)}
 details{margin-top:8px;border-radius:14px;background:var(--card);border:1px solid var(--linha);overflow:hidden}
@@ -27,6 +27,12 @@ details[open] summary::after{transform:rotate(90deg)}
 .zap{display:block;text-align:center;margin-top:26px;padding:16px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#ffb066,#ff7a12);color:#1a1208;text-decoration:none}
 .nota{margin-top:10px;text-align:center;font-size:13.5px;color:var(--mute)}
 [hidden]{display:none!important}
+/* 12/12: Voltar com 44 px de altura e X da busca laranja (no lugar do azul do sistema) */
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 12px}
+/* seta da pergunta: sempre no mesmo lugar, à direita e com margem, mesmo com a pergunta em 2 linhas */
+.r a{color:var(--lj)}
+summary{position:relative;padding-right:46px;display:block}summary::after{position:absolute;right:15px;top:13px;width:20px;height:22px;text-align:center;transform-origin:50% 50%}
+.busca input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:22px;height:22px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a2a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/18px no-repeat}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="w">
 <div class="top"><img src="icone-192.png" alt="">AI Node Lite<a href="#" id="volta">Voltar</a></div>
@@ -45,20 +51,20 @@ details[open] summary::after{transform:rotate(90deg)}
 const D=[
 ['pagamento','paguei-sem-chave','Paguei e a chave não apareceu','<p><b>No Pix:</b> depois de pagar, toque em <b>Já paguei, enviar comprovante</b> e mande o comprovante no WhatsApp. A gente confere o Pix e manda a sua chave por lá. Deixe a página aberta: quando o Pix for confirmado, a chave também aparece nela.</p><p><b>No cartão:</b> a chave aparece na página "Pagamento aprovado". Se você fechou a página, fale com a gente no WhatsApp com o seu nome.</p>'],
 ['pagamento','formas','Quais formas de pagamento aceitam?','<p><b>Pix</b>, com 10% de desconto, ou <b>cartão de crédito</b> em 1 vez, pelo Mercado Pago. Os dados do cartão ficam só com o Mercado Pago.</p><img src="img-duvidas/pix.jpg" alt="Passos para pagar no Pix: copiar, colar no banco e enviar comprovante" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-top:10px;display:block">'],
-['pagamento','preco','Quanto custa?','<p><b>R$ 19,90 por 30 dias</b>, ou <b>R$ 17,90 no Pix</b>. Sem cobrança automática: quando acabar, você renova se quiser. Também tem o plano anual (R$ 199, ou R$ 179 no Pix) e o plano para empresa.</p>'],
+['pagamento','preco','Quanto custa?','<p>É um plano único: <b>R$ 19,90 por 30 dias</b>, ou <b>R$ 17,90 no Pix</b>. Sem renovação automática. Renove e ative quando quiser.</p>'],
 ['pagamento','garantia','Posso pedir o dinheiro de volta?','<p>Sim, em até 7 dias da compra, como manda a lei (direito de arrependimento). Peça pelo WhatsApp. Ao devolver, a chave é desativada. Veja a <a href="termos.html#devolucao">Política de devolução</a>.</p>'],
 ['chave','perdi-chave','Perdi a minha chave','<p>A chave está no seu WhatsApp: na mensagem que a gente mandou (Pix) ou na que você mandou para você mesmo na página "Pagamento aprovado" (cartão). Procure por <b>AINL-</b>.</p><p>Não achou? Fale com a gente no WhatsApp com o seu nome que a gente reenvia.</p><img src="img-duvidas/achar-chave.jpg" alt="Mensagem no WhatsApp com a chave AINL marcada" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-top:10px;display:block">'],
 ['chave','chave-invalida','O app diz "chave inválida"','<ol><li>Confira se digitou igual: <b>AINL-XXXX-XXXX</b>, com os tracinhos.</li><li>A chave não usa as letras O, I e L, nem os números 0 e 1. Se viu algo parecido, é outra letra ou número.</li><li>Se continuar, fale com a gente no WhatsApp.</li></ol>'],
-['chave','outro-pc','Posso usar em outro computador?','<p>Cada chave vale para o número de PCs do seu plano. No plano de 30 dias, é 1 PC. Para trocar de PC, desligue o antigo no app e ative no novo.</p>'],
+['chave','outro-pc','Posso usar em outro computador?','<p>Cada chave vale para 1 PC. Para trocar de PC, desligue o antigo no app e ative no novo.</p>'],
 ['instalar','precisa','O que eu preciso para instalar?','<ol><li>Um computador com <b>Windows 10 ou 11</b>.</li><li>O celular (Android ou iPhone).</li><li>A sua chave AINL-.</li><li>Uns 5 minutos.</li></ol>'],
 ['instalar','abrir-no-pc','Recebi o link no celular. E agora?','<p>A instalação é feita <b>no computador</b>. Abra o WhatsApp Web ou o seu e-mail no computador e clique no link por lá.</p>'],
 ['instalar','tela-azul','Apareceu a tela azul do Windows','<p>É normal: o Windows mostra esse aviso em todo programa novo.</p><ol><li>Clique no texto pequeno <b>Mais informações</b>.</li><li>Embaixo, à direita, aparece <b>Executar assim mesmo</b>. Clique nele.</li></ol><img src="img-duvidas/tela-azul.jpg" alt="Tela azul do Windows com Mais informações e Executar assim mesmo marcados" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-top:10px;display:block">'],
 ['instalar','antivirus','O antivírus apagou ou bloqueou o arquivo','<p>Alguns antivírus desconfiam de todo programa novo. O AI Node Lite é do Studio Evolution Tech e só faz o que você toca no app. Ele não apaga nada sozinho.</p><p>Abra o antivírus, procure "Quarentena" ou "Ameaças bloqueadas" e escolha <b>Restaurar</b> ou <b>Permitir</b>. Não conseguiu? Na <a href="suporte.html">instalação com suporte</a> (R$ 49,90), a gente faz isso junto com você.</p>'],
 ['instalar','nao-abriu','Cliquei e não abriu nada','<ol><li>Espere uns 20 segundos: na primeira vez pode demorar.</li><li>Confira se não ficou uma janela atrás das outras (olhe na barra de baixo).</li><li>Dê dois cliques de novo no arquivo <b>AI-Node-Lite</b> que está na pasta <b>Downloads</b>.</li></ol>'],
-['instalar','ajuda-instalar','Posso ter ajuda para instalar?','<p>Pode. Tem a <b>Instalação com suporte</b>, por <b>R$ 49,90</b>: a gente instala junto com você pelo computador. Você pode escolher na hora de comprar ou pedir depois pelo WhatsApp.</p>'],
+['instalar','ajuda-instalar','Posso ter ajuda para instalar?','<p>Pode. Tem a <b>Instalação com suporte</b>, por <b>R$ 49,90</b>: a gente instala junto com você pelo computador. Você pode escolher ao comprar ou pedir depois pelo WhatsApp.</p>'],
 ['instalar','nome-pc','Que nome eu dou para o PC?','<p>Qualquer nome que ajude você a reconhecer: "PC de Casa", "PC da Loja", "Notebook". É só como ele aparece no app.</p>'],
-['celular','codigo-venceu','O código de 6 números venceu','<p>O código vale 10 minutos, por segurança.</p><ol><li>No computador, abra o atalho <b>Ligar celular - AI Node Lite</b> (fica na Área de Trabalho).</li><li>Vai aparecer um código novo. Digite no app.</li></ol><img src="img-duvidas/codigo-6.jpg" alt="Código de 6 números no PC e no celular" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-top:10px;display:block">'],
-['celular','codigo-errado','O app diz "código errado"','<ol><li>Confira os 6 números na janela do PC.</li><li>Se a janela já fechou, peça um código novo pelo atalho <b>Ligar celular - AI Node Lite</b>.</li></ol>'],
+['celular','codigo-venceu','O código de 6 números venceu','<p>O código vale 10 minutos, por segurança.</p><ol><li>No computador, abra <b>Ligar celular</b> no menu Iniciar ou pelo ícone da Área de Trabalho.</li><li>Vai aparecer um código novo. Digite no app.</li></ol><img src="img-duvidas/codigo-6.jpg" alt="Código de 6 números no PC e no celular" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-top:10px;display:block">'],
+['celular','codigo-errado','O app diz "código errado"','<ol><li>Confira os 6 números na janela do PC.</li><li>Se a janela já fechou, peça um código novo: abra <b>Ligar celular</b> no menu Iniciar ou pelo ícone da Área de Trabalho.</li></ol>'],
 ['celular','tela-inicial','Como deixo o app na tela do celular?','<p><b>iPhone (Safari):</b> toque em Compartilhar e depois em "Adicionar à Tela de Início".</p><p><b>Android (Chrome):</b> toque nos 3 pontinhos e depois em "Instalar app".</p><img src="img-duvidas/tela-inicial.jpg" alt="Como adicionar o app à tela do celular no iPhone e no Android" loading="lazy" style="width:100%;height:auto;border-radius:12px;margin-top:10px;display:block">'],
 ['celular','espaco-google','O espaço do Google é de graça?','<p>O Google dá <b>15 GB grátis</b>, divididos entre Gmail, Google Fotos e Google Drive. Dá para muitas fotos, mas não infinitas.</p><p>Se as suas fotos passarem disso, o próprio Google oferece mais espaço, pago a ele (não ao AI Node Lite). O app mostra quanto você já usou.</p>'],
 ['celular','dois-celulares','Posso usar em mais de um celular?','<p>Sim. Repita o "Ligar celular" com o outro aparelho. No app tem a lista dos celulares ligados ao PC.</p>'],
@@ -89,7 +95,7 @@ function desenha(){
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;desenha()});
 $('q').addEventListener('input',desenha);
-$('volta').addEventListener('click',e=>{e.preventDefault();if(history.length>1)history.back();else location.href='vendas-teste.html'});
+$('volta').addEventListener('click',e=>{e.preventDefault();if(history.length>1)history.back();else location.href='celular-pc.html'});
 desenha();
 /* abrir uma dúvida direto pelo endereço (#id) */
 function abreHash(){const id=location.hash.slice(1);if(!id)return;const d=document.getElementById(id);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),50)}}

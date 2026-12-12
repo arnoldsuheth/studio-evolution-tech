@@ -107,6 +107,49 @@ html{background-color:#0c0d0f!important}
 .camp .sld{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.camp .sld>div{background:#0f1013;border:1px solid var(--linha,#2c2f36);border-radius:10px;padding:8px 10px}.camp .sld span{display:block;font-size:11px;color:#9aa0a8}.camp .sld b{font-size:15px}.camp .sld>div:nth-child(2) b{color:#ff8a2a}.camp .sld p{grid-column:1/-1;font-size:11.5px;color:#9aa0a8;margin:0}.camp .imp{margin-top:8px;font-size:12px;color:#c9cdd3}.camp .imp b{color:#ff8a2a}.camp.mini{border-color:rgba(255,138,42,.3)}.camp.mini h4{font-size:14px}.camp .st.rc{background:rgba(255,92,92,.14);color:var(--vm)}.camp .k{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.camp.rg{border-color:rgba(42,208,124,.4)}.camp .cmp{display:grid;gap:7px;margin:10px 0}.camp .cmp div{display:grid;grid-template-columns:1fr 90px;gap:3px 8px;align-items:center;font-size:12px}.camp .cmp span{color:#c9cdd3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camp .cmp b{text-align:right;font-size:12px}.camp .cmp i{grid-column:1/-1;height:6px;border-radius:99px;background:#2e3138;overflow:hidden;grid-row:2}.camp .cmp em{display:block;height:100%;background:var(--lj);border-radius:99px}.camp .st.rv{background:rgba(255,194,74,.14);color:var(--am)}/* 10/12: botoes do topo em uma linha com icone (opcao C aprovada) */
 .abas{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px!important;overflow:visible!important;max-width:680px}.abas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px!important;border-radius:10px!important;font-size:10.5px!important;min-width:0}.abas button svg{width:18px;height:18px}.abas button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media(min-width:760px){.abas button{font-size:13px!important;padding:9px 4px!important}}
+/* 12/12: revisão profunda (celular 360 e 390) */
+/* abas: as 6 cabem inteiras, sem cortar o nome */
+.abas{gap:3px!important}.abas button{padding:7px 0!important;min-height:52px;font-size:10px!important;letter-spacing:-.01em}.abas button span{overflow:visible;text-overflow:clip}
+@media(min-width:400px){.abas button{font-size:10.5px!important}}
+@media(min-width:760px){.abas{gap:4px!important}.abas button{font-size:13px!important;padding:9px 4px!important}}
+/* botões e campos com pelo menos 44 px de altura */
+.sec,.al button,.seg button,.bts button,.acf button,.cli button,.campo{min-height:44px}
+.voltar{min-height:44px;padding:0 8px 0 0}
+.olho button{width:44px;height:44px;right:3px}
+.lembra{min-height:44px}
+.item{min-height:44px;align-items:center}
+/* Início: cartões "Precisa de você" não passam da tela */
+.alertas{grid-template-columns:minmax(0,1fr)}
+.al .t b{overflow-wrap:anywhere}.al .t span{white-space:normal;overflow:visible;text-overflow:clip}
+.al.pxal .bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.al.pxal .bts button{min-width:0;padding:10px 8px}
+/* Pix: Confirmar e Não entrou ocupam a linha inteira (texto em 1 linha); Mensagem e Áudio lado a lado */
+.al.pxal .bts button[data-a]{grid-column:1/-1}
+/* Anúncios: caixas de valor do mesmo tamanho, a grade acompanha o número de caixas */
+.camp .k{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.camp .k div{padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0}
+.camp .k b,.camp .k b#cGas{font-size:17px;line-height:1.2;white-space:nowrap}
+.camp .k span{font-size:11px;line-height:1.25;white-space:nowrap}
+.camp .ln2{margin-top:10px;font-size:13px;color:#d8dbe0;text-align:center}.camp .ln2 b{color:var(--lj);white-space:nowrap}
+.camp .vaz{margin-top:8px;font-size:12px;color:var(--mute);text-align:center}
+.camp .cmp div{grid-template-columns:minmax(0,1fr) auto}
+/* caminho até a venda: nome em cima, barra embaixo */
+.fl{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin:8px 0}.fl .bb{grid-column:1/-1;grid-row:2}
+/* resultado por anúncio: sem buraco e com colunas alinhadas */
+.anG .anQ:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:700px){.anG .anQ:last-child:nth-child(odd){grid-column:auto}}
+/* números de baixo em linhas (nome à esquerda, número à direita): ficam alinhados entre os quadrados */
+.anQ{aspect-ratio:auto!important;justify-content:flex-start;gap:6px;min-height:0!important}
+.anQ .m{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin-top:4px}.anQ .m>span{display:flex;justify-content:space-between;gap:6px}
+.anDet .k{grid-template-columns:repeat(4,minmax(0,1fr))}.anDet .k span{display:block;white-space:nowrap}
+.anDet .tx{font-size:12px;color:var(--mute);margin:-4px 0 10px}
+/* chaves: código alinhado com o nome; botões da chave aberta em grade */
+.chave .sub{padding:0 16px 12px;margin:-6px 0 0 0!important}
+.chave .bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chave .bts .exc{color:var(--vm)}.chave .bts .zap{grid-column:1/-1}
+/* ficha: cada PC separado */
+.pcbox{margin-top:12px;padding:4px 12px 12px;border:1px solid var(--linha);border-radius:12px;background:#17191d}.pcbox .pct{font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--lj);text-transform:uppercase;padding:8px 0 2px}
+.pcbox .bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+/* voltar ao topo: menor e só quando sobe a tela */
+#topo{width:44px;height:44px;right:12px;background:#1d1f24d9;opacity:.92}
 </style><style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head><body>
 <div class="topo"><div><div class="lg">AI Node <em>Lite</em></div><div class="mono">Painel do Studio</div></div>
  <div class="acoes" id="acoes" hidden><button class="sec" id="bAtual">Atualizar</button><button class="sec" id="bSair">Sair</button></div></div>
@@ -144,14 +187,14 @@ html{background-color:#0c0d0f!important}
   <div id="aFicha" class="aba" hidden></div>
 
   <div id="aVendas" class="aba" hidden>
-   <div class="g2"><div class="card"><small>Este mês</small><b id="vMes">R$ 0</b><i id="vMesN"></i></div><div class="card"><small>Mês passado</small><b id="vAnt">R$ 0</b><i id="vAntN"></i></div><div class="card"><small>Assinaturas no cartão</small><b id="vAss">0</b><i>cobram sozinhas</i></div><div class="card"><small>Esperando pagar</small><b id="vEsp">0</b><i>últimos 7 dias</i></div></div>
+   <div class="g2"><div class="card"><small>Este mês</small><b id="vMes">R$ 0</b><i id="vMesN"></i></div><div class="card"><small>Mês passado</small><b id="vAnt">R$ 0</b><i id="vAntN"></i></div><div class="card"><small>Assinaturas no cartão</small><b id="vAss">0</b><i>cobram sozinhas</i></div><div class="card"><small>Esperando pagar</small><b id="vEsp">0</b><i>Pix e cartão</i></div></div>
    <div class="seg filtro" id="vFiltro"><button data-vf="aprovada" class="a">Pagas</button><button data-vf="todas">Todas</button></div>
    <div class="lista" id="vLista"></div>
   </div>
 
 
   <div id="aAnuncios" class="aba" hidden>
-   <div class="card camp" id="camp"><div class="top"><h4>Campanha de vendas</h4><span class="st" id="cSt">No ar</span></div><div class="sub">Instagram e Threads · 4 Reels · R$ 75 no total</div><div class="dd" id="cDd"></div><div class="dl"><span>09/12</span><span id="cDia"></span><span>14/12</span></div><div class="k"><div><b id="cVis">0</b><span>visitas</span></div><div><b id="cPix">0</b><span>Pix gerados</span></div><div><b id="cVen">0</b><span>vendas</span></div><div><b id="cGas">-</b><span>gasto</span></div></div><div class="px">Revisão dos resultados: <b>15/12</b></div><div class="upd"><span id="cUpd">Números atualizados agora</span><span>Anúncio conferido na Meta: <b id="cMeta"></b></span></div></div><div id="campOut"></div><div class="card camp rg" id="campRes"></div>
+   <div class="card camp" id="camp"><div class="top"><h4 id="cNome">Campanha de vendas</h4><span class="st" id="cSt">No ar</span></div><div class="sub" id="cSub"></div><div class="dd" id="cDd"></div><div class="dl"><span id="cIni"></span><span id="cDia"></span><span id="cFim"></span></div><div class="k"><div><b id="cVis">-</b><span>visitas</span></div><div><b id="cPix">-</b><span>Pix gerados</span></div><div><b id="cVen">-</b><span>vendas</span></div></div><div class="vaz" id="cVaz" hidden>O contador do site ainda não tem dados deste período.</div><div class="ln2" id="cMetaLn"></div><div class="px">Revisão dos resultados: <b id="cRev"></b></div><div class="upd"><span id="cUpd">Números do site atualizados agora</span><span>Meta conferida: <b id="cMeta"></b></span></div></div><div id="campOut"></div><div class="card camp rg" id="campRes"></div>
    <div class="seg filtro" id="anP"><button data-d="7" class="a">7 dias</button><button data-d="30">30 dias</button><button data-d="365">Tudo</button></div>
    <div class="g2"><div class="card"><small>Visitas na página</small><b id="anVis">0</b><i id="anVisA"></i></div><div class="card"><small>Clicaram em comprar</small><b id="anCom">0</b><i id="anComP"></i></div><div class="card"><small>Geraram o Pix</small><b id="anPix">0</b><i id="anPixP"></i></div><div class="card"><small>Vendas</small><b id="anVen">0</b><i id="anRec"></i></div><div class="card"><small>Gasto no anúncio</small><b id="anGas">-</b><i id="anImp"></i></div><div class="card"><small>Custo por venda</small><b id="anCpv">-</b><i id="anLuc"></i></div></div>
    <div class="card avisoM" id="anMeta" hidden>O gasto e os cliques da Meta entram aqui sozinhos quando a ligação com a Meta for feita.</div>
@@ -171,7 +214,7 @@ html{background-color:#0c0d0f!important}
    </div>
    <div class="card nova" id="nova" hidden><span class="mute" style="color:var(--mute);font-size:12px">Chave criada para <b id="nNome"></b></span><div class="cod" id="nCod"></div><span style="font-size:12px;color:var(--mute)" id="nInfo"></span>
     <div class="bts"><button id="nCopiar">Copiar</button><button class="zap" id="nZap">Enviar no WhatsApp</button></div></div>
-   <h4>Chaves</h4><div class="seg filtro" id="kFiltro"><button data-kf="todas" class="a">Todas<b id="kT">0</b></button><button data-kf="dia">Em dia<b id="kD">0</b></button><button data-kf="paradas">Pausadas<b id="kP">0</b></button></div>
+   <h4>Chaves</h4><div class="seg filtro" id="kFiltro"><button data-kf="todas" class="a">Todas<b id="kT">0</b></button><button data-kf="dia">Em dia<b id="kD">0</b></button><button data-kf="paradas">Pausadas<b id="kP">0</b></button><button data-kf="vencidas">Vencidas<b id="kV">0</b></button></div>
    <div class="lista" id="chaves"></div>
   </div>
 
@@ -196,6 +239,28 @@ html{background-color:#0c0d0f!important}
 <div id="toast"></div>
 <button id="topo" aria-label="Voltar ao início" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
+/* ================== ANÚNCIOS: CONFIGURAÇÃO (troque só aqui) ==================
+   Números copiados à mão do Gerenciador de Anúncios da Meta.
+   Para atualizar: abra o Gerenciador, confira e troque os valores abaixo.
+   - conferido: dia e hora em que você olhou o Gerenciador
+   - periodo: período mostrado no Gerenciador
+   - saldo: escreva o valor (ex.: 'R$ 40,20') ou deixe 'conferir no Gerenciador'
+   - gasto em reais (use ponto: 59.03), cliques = cliques no link
+   - inicio/fim da campanha no formato ano-mês-dia                              */
+const CONF_ANUNCIOS={
+ conferido:'12/12 às 17:40',
+ periodo:'01 a 12/12',
+ saldo:'conferir no Gerenciador',
+ revisao:'15/12',
+ campanha:{nome:'Campanha de vendas',sub:'Instagram e Threads · 4 Reels',inicio:'2026-12-09',fim:'2026-12-14',orcamento:75,gasto:59.03,cliques:43},
+ outros:[
+  {n:'Reel "LIMPAR PC" com capa',st:'No ar',ate:'08/01',gasto:26.24,cli:115},
+  {n:'Reel "Celular cheio? PC aberto"',st:'Terminou',gasto:44.69,cli:152},
+  {n:'Você não está ocupado',gasto:23.28,cli:84},
+  {n:'Meses de trabalho',gasto:22.64,cli:73},
+  {n:'Fotos dos filhos',gasto:23.00,cli:95}]
+};
+/* ============================================================================ */
 /* Painel do dono: clientes, chaves de licença e plano de lançamento */
 const URL_RPC='https://mgqwzaizkllkqqqbbcna.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_nBJrSlD-qcQg26UIhVCWkQ_d9_fZCPc',SESSAO='ainodelite_painel';
 const SITE='https://www.studioevolutiontech.com.br/ainodelite/',INSTALAR=SITE+'instalar.html';
@@ -204,7 +269,11 @@ async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{ap
 function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),2800)}
 function mostra(id){['criar','login','painel'].forEach(x=>$('#'+x).hidden=x!==id);$('#acoes').hidden=id!=='painel'}
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function quando(iso){if(!iso)return'ainda não';const d=new Date(iso),h=new Date(),hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
+function quando(iso){if(!iso)return'ainda não';const d=new Date(iso),hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(d)===new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date())?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})+' '+hh}
+/* Datas sempre no horário de Brasília (America/Sao_Paulo), nunca em UTC: depois das 21h o UTC já é o dia seguinte */
+const FUSO='America/Sao_Paulo';
+const diaSP=d=>new Intl.DateTimeFormat('en-CA',{timeZone:FUSO,year:'numeric',month:'2-digit',day:'2-digit'}).format(d?new Date(d):new Date());
+const isoDia=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const dataBR=s=>s?s.split('-').reverse().join('/'):'';const gb=b=>(b/1073741824).toFixed(0);
 /* Saudação pelo horário de quem envia */
 function ola(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite'}
@@ -215,7 +284,8 @@ function abre(id){abaAtual=id;$$('.aba').forEach(a=>a.hidden=a.id!==id);$$('[dat
 $$('[data-aba]').forEach(b=>b.onclick=()=>{fichaId=null;abre(b.dataset.aba)});
 async function carrega(){try{const r=await rpc('lite_admin_lista',{p_senha:senha});if(!r.ok){sessionStorage.removeItem(SESSAO);localStorage.removeItem(SESSAO);senha='';mostra('login');$('#mL').textContent=r.erro;return}dados=r;desenha()}catch(e){aviso('Sem conexão.')}}
 const LIC={ok:'',sem:'sem chave',vencida:'chave vencida',pausada:'chave pausada'};
-addEventListener('scroll',()=>{const t=document.getElementById('topo');if(t)t.hidden=scrollY<300},{passive:true});
+/* Voltar ao topo: só aparece depois de rolar bastante (1,5 tela) e quando a tela sobe; rolando para baixo some e não cobre os botões */
+let yAnt=0;addEventListener('scroll',()=>{const t=document.getElementById('topo'),y=scrollY;if(t)t.hidden=!(y>innerHeight*1.5&&y<yAnt);yAnt=y},{passive:true});
 document.getElementById('topo')&&(document.getElementById('topo').onclick=()=>scrollTo({top:0,behavior:'smooth'}));
 const BOT={limpar:'Limpar o PC',downloads:'Arrumar Downloads',mesa:'Área de Trabalho',backup:'Backup no Drive',checkup:'Check-up',desfazer:'Desfazer',emdia:'Deixar o PC em dia',duplicados:'Arquivos duplicados',lento:'O que deixa o PC lento',lixeira:'Esvaziar a Lixeira',espaco:'Onde está meu espaço',grandes:'Arquivos grandes',pesado:'O que está pesando agora',internet:'Teste de internet',atualizacoes:'Atualizações do Windows',virus:'Verificar vírus',arrumar:'Arrumar uma pasta',zip:'Abrir arquivos .zip',fotos:'Fotos por ano e mês',antigos:'Guardar arquivos antigos',instaladores:'Instaladores esquecidos',inicio:'O que abre com o Windows',reiniciar:'Reiniciar o PC',celular:'Liberar espaço do celular',bloquear:'Bloquear a tela',copiardrive:'Copiar pasta para o Drive',drivegrandes:'Arquivos grandes do Drive',driveduplicados:'Repetidos no Drive',drive:'Espaço do Google Drive'};
 const real=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -238,7 +308,7 @@ function montaClientes(){const pcs=dados.pcs||[],ks=dados.chaves||[],vs=dados.ve
   if(c.parado)c.tag=[k&&!k.ativa?'pausada':k?'vencida':'pausado','vm'];
   else if(c.vencendo)c.tag=['vence '+dataBR(k.vence_em).slice(0,5),'am'];
   else if(c.on)c.tag=['ligado','vd'];
-  else if(c.criado&&new Date(c.criado).toDateString()===ag.toDateString())c.tag=['novo hoje','vd'];
+  else if(c.criado&&diaSP(c.criado)===diaSP(dados.agora))c.tag=['novo hoje','vd'];
   else if(!c.pcs.length)c.tag=['instalando',''];
   else if(c.sumido>=3)c.tag=['sumido '+c.sumido+' dias',''];
   else c.tag=['desligado',''];
@@ -247,10 +317,11 @@ function montaClientes(){const pcs=dados.pcs||[],ks=dados.chaves||[],vs=dados.ve
 function desenha(){montaClientes();desInicio();desClientes();desVendas();desenhaChaves();desenhaPlano();if(abaAtual==='aFicha'&&fichaId)desFicha()}
 /* ---------- Início ---------- */
 function desInicio(){const hoje=dados.hoje,[a,m]=hoje.split('-').map(Number),vs=(dados.vendas||[]).filter(v=>v.status==='aprovada'&&v.aprovado_em);
- const doMes=(ano,mes)=>vs.filter(v=>{const d=new Date(v.aprovado_em);return d.getFullYear()===ano&&d.getMonth()+1===mes});
+ const doMes=(ano,mes)=>vs.filter(v=>diaSP(v.aprovado_em).slice(0,7)===ano+'-'+String(mes).padStart(2,'0'));
  const este=doMes(a,m),ant=m===1?doMes(a-1,12):doMes(a,m-1),tot=este.reduce((s,v)=>s+ +v.valor,0),totA=ant.reduce((s,v)=>s+ +v.valor,0),dif=tot-totA;
  $('#iMes').textContent=MESES[m-1];$('#iValor').textContent=real(tot);
- $('#iCmp').textContent=`${este.length} pagamento${este.length===1?'':'s'} · ${dif>=0?'+':'−'}${real(Math.abs(dif))} que ${MESES[(m+10)%12]}`;$('#iCmp').classList.toggle('vm',dif<0);
+ /* compara com o mês passado só quando os dois meses têm valor */
+ $('#iCmp').textContent=`${este.length} pagamento${este.length===1?'':'s'}`+(tot&&totA&&dif?` · ${dif>0?'+':'−'}${real(Math.abs(dif))} ${dif>0?'a mais':'a menos'} que ${MESES[(m+10)%12]}`:'');$('#iCmp').classList.toggle('vm',!!(tot&&totA&&dif<0));
  const ativos=CL.filter(c=>c.chave&&!c.parado),novos=CL.filter(c=>c.chave&&c.criado&&c.criado.slice(0,7)===hoje.slice(0,7)).length;
  $('#iBarra').style.width=Math.min(100,ativos.length/50*100)+'%';$('#iMeta').textContent=`Meta: 50 clientes · ${ativos.length} hoje`;
  $('#iAtivos').textContent=ativos.length;$('#iNovos').textContent=novos?`+${novos} este mês`:'';
@@ -262,9 +333,9 @@ function desInicio(){const hoje=dados.hoje,[a,m]=hoje.split('-').map(Number),vs=
  const parados=CL.filter(c=>c.parado&&c.chave&&c.chave.vence_em>=diaMenos(hoje,15));if(parados.length)al.push({c:'vm',t:`${parados.length} chave${parados.length>1?'s pararam':' parou'} (vencida ou pausada)`,s:nomes(parados),b:'Ver',f:'pausados'});
  const sum=CL.filter(c=>!c.parado&&c.sumido>=5);if(sum.length)al.push({c:'vm',t:`${sum.length} PC${sum.length>1?'s':''} sem aparecer há 5 dias ou mais`,s:sum.slice(0,3).map(c=>c.nome.split(' ')[0]+' · '+c.sumido+' dias').join(', '),b:'Chamar',id:sum[0].id});
  const inst=CL.filter(c=>c.chave&&!c.pcs.length&&!c.parado&&c.criado&&new Date(dados.agora)-new Date(c.criado)>864e5);if(inst.length)al.push({c:'',t:`${inst.length} cliente${inst.length>1?'s pagaram e não instalaram':' pagou e não instalou'}`,s:nomes(inst),b:'Ajudar',id:inst[0].id});
- (dados.vendas||[]).filter(v=>v.status==='pago_2x'&&new Date(dados.agora)-new Date(v.criado_em)<30*864e5).forEach(v=>al.push({c:'vm',t:`Cobrança em dobro: ${(v.cliente_nome||'cliente').split(' ')[0]} pagou 2 vezes (${real(v.valor)})`,s:'Devolva o valor extra no Mercado Pago: Atividade > abra o pagamento > Devolver. '+(v.origem||'')}));
+ (dados.vendas||[]).filter(v=>v.status==='pago_2x'&&new Date(dados.agora)-new Date(v.criado_em)<30*864e5).forEach(v=>al.push({c:'vm',t:`Pagamento em dobro: ${(v.cliente_nome||'cliente').split(' ')[0]} pagou 2 vezes (${real(v.valor)})`,s:'Devolva o valor extra no Mercado Pago: Atividade > abra o pagamento > Devolver. '+(v.origem||'')}));
  const rec=vs.filter(v=>new Date(dados.agora)-new Date(v.aprovado_em)<2*864e5).slice(0,3);rec.forEach(v=>al.push({c:'vd',t:`${v.plano==='suporte'?'Instalação com suporte':v.renovacao?'Renovou':v.assinatura?'Assinatura':'Venda nova'}: ${(v.cliente_nome||'cliente').split(' ')[0]} · ${real(v.valor)}`,s:quando(v.aprovado_em)+(v.plano==='suporte'?' · combine o horário no WhatsApp':' · chave '+(v.renovacao?'renovada':'criada')+' sozinha')}));
- const pixs=(dados.vendas||[]).filter(v=>v.status==='pix_aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<30*864e5);
+ const pixs=pixAguardando();
  const pixH=pixs.map((v,i)=>`<div class="card al pxal"><span class="p"></span><div class="t"><b>${esc('Pix aguardando: '+(v.cliente_nome||'cliente')+' · '+real(v.valor)+(v.plano==='suporte'?' (instalação com suporte)':/\+instalacao/.test(v.origem||'')?' + instalação com suporte':''))}</b><span>${esc('Código '+String(v.ref).slice(0,8).toUpperCase()+' · '+quando(v.criado_em)+' · confira no app do banco antes de confirmar')}</span></div><div class="bts"><button data-px="${i}" data-a="confirmar">Confirmar: o Pix entrou</button><button class="nao" data-px="${i}" data-a="recusar">Não entrou</button>${v.cliente_whats?`<button class="nao" data-cham="p${i}">1. Mensagem</button><button class="nao" data-aud="1">2. Áudio</button>`:''}</div></div>`).join('');
  /* quem abriu o pagamento no cartão e não pagou (mais de 1 hora, últimos 7 dias): dá para chamar no WhatsApp */
  const vsT=dados.vendas||[],idade=v=>new Date(dados.agora)-new Date(v.criado_em);
@@ -292,7 +363,11 @@ async function pixDecide(v,a){const nome=v.cliente_nome||'cliente';
   else if(a==='confirmar'&&r.codigo){const link='https://www.studioevolutiontech.com.br/ainodelite/instalar.html?chave='+encodeURIComponent(r.codigo);
    zap(v.cliente_whats,`${ola()}, ${nome.split(' ')[0]}! Recebemos o seu Pix. Obrigado!\n\nA sua chave do AI Node Lite: ${r.codigo}${/\+instalacao/.test(v.origem||'')?'\n\nVocê também pagou a instalação com suporte: me diga o melhor horário e a gente instala junto com você. Deixe o computador ligado e perto de você.':'\n\nPara instalar no seu computador, abra este link nele:\n'+link+'\n\nQualquer dúvida, é só chamar aqui.'}`);aviso('Pix confirmado. Chave criada.')}
   else aviso(a==='recusar'?'Marcado como não recebido.':'Feito.');carrega()}catch(e){aviso('Sem conexão.')}}
-const diaMenos=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};
+/* "Esperando pagar": a mesma conta no Início e em Vendas.
+   Pix aguardando (últimos 30 dias) + cartão aberto e não pago (últimos 7 dias). */
+function pixAguardando(){return (dados.vendas||[]).filter(v=>v.status==='pix_aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<30*864e5)}
+function cartaoAguardando(){return (dados.vendas||[]).filter(v=>!v.teste&&v.status==='aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<7*864e5)}
+const diaMenos=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-n);return isoDia(x)};
 /* ---------- Clientes ---------- */
 function desClientes(){$('#fT').textContent=CL.length;$('#fL').textContent=CL.filter(c=>c.on).length;$('#fV').textContent=CL.filter(c=>c.vencendo).length;$('#fP').textContent=CL.filter(c=>c.parado).length;
  const vis=CL.filter(c=>(filtro==='ligados'?c.on:filtro==='vencendo'?c.vencendo:filtro==='pausados'?c.parado:true)&&(!busca||(c.nome+' '+(c.chave?.codigo||'')+' '+c.pcs.map(p=>p.nome+' '+(p.obs||'')).join(' ')).toLowerCase().includes(busca)));
@@ -305,9 +380,9 @@ function desFicha(){const c=CL.find(x=>x.id===fichaId);if(!c){fichaId=null;abre(
  const vence=k?(k.vence_em<hoje?[`${dataBR(k.vence_em)} (vencida)`,'vm']:c.dias<=7?[`${dataBR(k.vence_em)} (em ${c.dias} dia${c.dias===1?'':'s'})`,'am']:[dataBR(k.vence_em),'']):['',''];
  let h=`<button class="voltar" id="fVolta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Clientes</button>
  <div class="ficha"><h2>${esc(c.nome)}</h2><div class="desde">Cliente desde ${c.criado?new Date(c.criado).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—'} · ${c.pagos.length?`pagou ${c.pagos.length} ${c.pagos.length===1?'vez':'vezes'} · ${real(pago)}`:'sem pagamento pelo site'}</div>`;
- if(k)h+=`<div class="sec2">Chave e plano</div><div class="ln"><span>Chave</span><b class="cod">${esc(k.codigo)}</b></div><div class="ln"><span>Plano</span><b>${esc(k.plano)} · ${k.limite} PC${k.limite>1?'s':''}</b></div><div class="ln"><span>Vence</span><b class="${vence[1]}">${vence[0]}</b></div><div class="ln"><span>Situação</span><b class="${!k.ativa?'vm':''}">${!k.ativa?'pausada':k.vence_em<hoje?'vencida':'ativa'}</b></div>${c.whats?`<div class="ln"><span>WhatsApp</span><b>${esc(c.whats)}</b></div>`:''}`;
+ if(k)h+=`<div class="sec2">Chave e plano</div><div class="ln"><span>Chave</span><b class="cod">${esc(k.codigo)}</b></div><div class="ln"><span>Plano</span><b>${esc(k.plano)} · ${k.limite} PC${k.limite>1?'s':''}</b></div><div class="ln"><span>Vence</span><b class="${vence[1]}">${vence[0]}</b></div><div class="ln"><span>Situação</span><b class="${!k.ativa||k.vence_em<hoje?'vm':'vd'}">${!k.ativa?'pausada':k.vence_em<hoje?'vencida':'ativa'}</b></div>${c.whats?`<div class="ln"><span>WhatsApp</span><b>${esc(c.whats)}</b></div>`:''}`;
  h+=`<div class="sec2">Computador${c.pcs.length>1?'es':''}</div>`;
- h+=c.pcs.length?c.pcs.map(p=>{const i=p.info||{};return `<div class="pcbox"><div class="ln"><span>PC</span><b>${esc(p.nome)}${i.versao?' · versão '+esc(i.versao):''}</b></div><div class="ln"><span>Visto</span><b class="${online(p)?'vd':''}">${online(p)?'ligado agora':quando(p.visto_em)}</b></div><div class="ln"><span>Celulares</span><b>${p.celulares}</b></div><div class="ln"><span>Disco livre</span><b>${i.total?gb(i.livre)+' de '+gb(i.total)+' GB':'aguardando'}</b></div>${!p.ativo?'<div class="ln"><span>PC</span><b class="vm">pausado</b></div>':''}
+ h+=c.pcs.length?c.pcs.map((p,pi)=>{const i=p.info||{};return `<div class="pcbox">${c.pcs.length>1?`<div class="pct">PC ${pi+1} de ${c.pcs.length}</div>`:''}<div class="ln"><span>PC</span><b>${esc(p.nome)}${i.versao?' · versão '+esc(i.versao):''}</b></div><div class="ln"><span>Visto</span><b class="${online(p)?'vd':''}">${online(p)?'ligado agora':quando(p.visto_em)}</b></div><div class="ln"><span>Celulares</span><b>${p.celulares}</b></div><div class="ln"><span>Disco livre</span><b>${i.total?gb(i.livre)+' de '+gb(i.total)+' GB':'aguardando'}</b></div>${!p.ativo?'<div class="ln"><span>PC</span><b class="vm">pausado</b></div>':''}
   <div class="cli"><input class="campo" value="${esc(p.obs)}" placeholder="Anotação (de quem é este PC?)" data-obs="${p.id}" maxlength="120"><button class="sec" data-salva="${p.id}">Salvar</button></div>
   <div class="bts">${p.ativo?`<button class="vm" data-ativo="0" data-id="${p.id}">Pausar PC</button>`:`<button class="vd" data-ativo="1" data-id="${p.id}">Reativar PC</button>`}<button class="exc" data-exc="${p.id}" data-nome="${esc(p.nome)}">Excluir PC</button></div></div>`}).join(''):'<div class="ln"><span>PC</span><b>ainda não instalou</b></div>';
  h+=`<div class="sec2">Últimos pedidos</div>`+(c.ultimos.length?c.ultimos.map(u=>`<div class="ln"><span>${esc(BOT[u.botao]||u.botao)}</span><b class="${u.status==='pronto'?'vd':u.status==='erro'?'vm':''}">${esc(u.status)} · ${quando(u.criado_em)}</b></div>`).join(''):'<div class="ln"><span>Nenhum pedido ainda</span><b></b></div>');
@@ -333,14 +408,14 @@ async function linkRenovar(c){const b=$('#fLink');if(b.disabled)return;b.disable
   zap(c.whats||r.whats,txt)}catch(e){aviso('Sem conexão.')}finally{b.disabled=false;b.textContent='Link para renovar'}}
 /* ---------- Vendas ---------- */
 function desVendas(){const vs=dados.vendas||[],pagas=vs.filter(v=>v.status==='aprovada'&&v.aprovado_em),hoje=dados.hoje,[a,m]=hoje.split('-').map(Number);
- const doMes=(ano,mes)=>pagas.filter(v=>{const d=new Date(v.aprovado_em);return d.getFullYear()===ano&&d.getMonth()+1===mes});
+ const doMes=(ano,mes)=>pagas.filter(v=>diaSP(v.aprovado_em).slice(0,7)===ano+'-'+String(mes).padStart(2,'0'));
  const e=doMes(a,m),p=m===1?doMes(a-1,12):doMes(a,m-1),sm=l=>l.reduce((s,v)=>s+ +v.valor,0);
  $('#vMes').textContent=real(sm(e));$('#vMesN').textContent=e.length+' pagamento'+(e.length===1?'':'s');$('#vAnt').textContent=real(sm(p));$('#vAntN').textContent=p.length+' pagamento'+(p.length===1?'':'s');
  const ass=new Set(pagas.filter(v=>v.assinatura).map(v=>v.chave_id));$('#vAss').textContent=ass.size;
- $('#vEsp').textContent=vs.filter(v=>v.status==='aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<7*864e5).length;
- const ST={aprovada:['paga','vd'],aguardando:['esperando',''],criada:['abriu',''],erro:['erro','vm'],cancelada:['cancelada','vm'],devolvida:['devolvida','vm']};
+ $('#vEsp').textContent=pixAguardando().length+cartaoAguardando().length;
+ const ST={aprovada:['paga','vd'],pix_aguardando:['Pix aguardando','am'],aguardando:['cartão aberto','am'],criada:['abriu','am'],desistiu:['desistiu','vm'],pago_2x:['pagou 2 vezes','vm'],erro:['erro','vm'],cancelada:['cancelada','vm'],devolvida:['devolvida','vm'],recusada:['não entrou','vm']};
  const vis=vFiltro==='aprovada'?pagas:vs;
- $('#vLista').innerHTML=vis.length?vis.slice(0,200).map(v=>{const st=ST[v.status]||[v.status||'?',''];return `<div class="card vd2" ${v.chave_id?`data-vc="${v.chave_id}"`:''} style="${v.chave_id?'cursor:pointer':''}"><h3>${esc(v.cliente_nome||'Sem nome')}</h3><div class="vl">${real(v.valor)}</div><div class="s1">${v.renovacao?'Renovação':v.assinatura?'Assinatura no cartão':'Compra'} · ${esc(v.plano)} · ${quando(v.aprovado_em||v.criado_em)}</div><span class="tag ${st[1]}">${esc(st[0])}</span></div>`}).join(''):`<div class="card vazio">${vFiltro==='aprovada'?'Nenhuma venda paga ainda. Quando alguém pagar, aparece aqui sozinho.':'Nenhuma tentativa de compra ainda.'}</div>`;
+ $('#vLista').innerHTML=vis.length?vis.slice(0,200).map(v=>{const st=ST[v.status]||[String(v.status||'?').replace(/_/g,' '),''];return `<div class="card vd2" ${v.chave_id?`data-vc="${v.chave_id}"`:''} style="${v.chave_id?'cursor:pointer':''}"><h3>${esc(v.cliente_nome||'Sem nome')}</h3><div class="vl">${real(v.valor)}</div><div class="s1">${v.renovacao?'Renovação':v.assinatura?'Assinatura no cartão':'Compra'} · ${esc(v.plano)} · ${quando(v.aprovado_em||v.criado_em)}</div><span class="tag ${st[1]}">${esc(st[0])}</span></div>`}).join(''):`<div class="card vazio">${vFiltro==='aprovada'?'Nenhuma venda paga ainda. Quando alguém pagar, aparece aqui sozinho.':'Nenhuma tentativa de compra ainda.'}</div>`;
  $$('[data-vc]').forEach(b=>b.onclick=()=>{if(CL.find(c=>c.id===b.dataset.vc)){fichaId=b.dataset.vc;abre('aFicha');desFicha()}});
 }
 /* Excluir PC: pede para digitar o nome, para nunca apagar por engano */
@@ -351,7 +426,7 @@ async function mudaPc(id,ativo,obs){try{const r=await rpc('lite_admin_pc',{p_sen
 let kPlano={v:'Pessoal',l:1},kPer={m:1};
 $$('#kPlano button').forEach(b=>b.onclick=()=>{$$('#kPlano button').forEach(x=>x.classList.toggle('a',x===b));kPlano={v:b.dataset.v,l:+b.dataset.l}});
 $$('#kPer button').forEach(b=>b.onclick=()=>{$$('#kPer button').forEach(x=>x.classList.toggle('a',x===b));kPer=b.dataset.d?{d:+b.dataset.d}:{m:+b.dataset.m}});
-function soma(base,per){const d=base?new Date(base+'T12:00:00'):new Date();if(per.d)d.setDate(d.getDate()+per.d);else d.setMonth(d.getMonth()+per.m);return d.toISOString().slice(0,10)}
+function soma(base,per){const d=new Date((base||diaSP())+'T12:00:00');if(per.d)d.setDate(d.getDate()+per.d);else d.setMonth(d.getMonth()+per.m);return isoDia(d)}
 const msgChave=(nome,c)=>`${ola()}${nome?', '+nome.split(' ')[0]:''}! Sua chave do AI Node Lite: *${c.codigo}* (plano ${c.plano}, vale até ${dataBR(c.vence_em)}).\nInstale por aqui (a chave já vai junto): ${INSTALAR}?chave=${c.codigo}\nQualquer dúvida, é só me chamar.`;
 let ultima=null;
 $('#bGerar').onclick=async()=>{const nome=$('#kNome').value.trim();if(!nome){aviso('Escreva o nome do cliente.');$('#kNome').focus();return}
@@ -362,16 +437,18 @@ $('#nCopiar').onclick=()=>{navigator.clipboard?.writeText(ultima.c.codigo).then(
 $('#nZap').onclick=()=>zap(ultima.fone,msgChave(ultima.c.cliente,ultima.c));
 let kFiltro='todas';const kAbertas=new Set();
 $$('#kFiltro button').forEach(b=>b.onclick=()=>{kFiltro=b.dataset.kf;$$('#kFiltro button').forEach(x=>x.classList.toggle('a',x===b));desenhaChaves()});
+/* Filtros: Em dia (ativa e no prazo), Pausadas (só as pausadas à mão), Vencidas (passou da data) */
 function desenhaChaves(){const ks=dados.chaves||[],hoje=dados.hoje;
- const parada=c=>!c.ativa||c.vence_em<hoje;
- $('#kT').textContent=ks.length;$('#kD').textContent=ks.filter(c=>!parada(c)).length;$('#kP').textContent=ks.filter(parada).length;
- const vis=ks.filter(c=>kFiltro==='dia'?!parada(c):kFiltro==='paradas'?parada(c):true);
- $('#chaves').innerHTML=vis.length?vis.map(c=>{const venc=c.vence_em<hoje,dias=Math.round((new Date(c.vence_em)-new Date(hoje))/864e5);
-  const st=!c.ativa?['pausada','vm']:venc?['vencida','vm']:dias<=5?[`vence em ${dias} dia${dias===1?'':'s'}`,'am']:['em dia','vd'];
+ const pausada=c=>!c.ativa,vencida=c=>c.ativa&&c.vence_em<hoje,emDia=c=>c.ativa&&c.vence_em>=hoje;
+ $('#kT').textContent=ks.length;$('#kD').textContent=ks.filter(emDia).length;$('#kP').textContent=ks.filter(pausada).length;$('#kV').textContent=ks.filter(vencida).length;
+ const vis=ks.filter(c=>kFiltro==='dia'?emDia(c):kFiltro==='paradas'?pausada(c):kFiltro==='vencidas'?vencida(c):true);
+ $('#chaves').innerHTML=vis.length?vis.map(c=>{const venc=c.vence_em<hoje,dias=diasEntre(c.vence_em,hoje);
+  /* "vencendo" = vence em até 7 dias, a mesma regra de Clientes e do Início */
+  const st=!c.ativa?['pausada','vm']:venc?['vencida','vm']:dias<=7?[dias===0?'vence hoje':`vence em ${dias} dia${dias===1?'':'s'}`,'am']:['em dia','vd'];
   return `<div class="card pc chave ${kAbertas.has(c.id)?'ab':''}" data-kc="${c.id}"><div class="l1" data-kab="${c.id}"><h3>${esc(c.cliente||'Sem nome')}</h3><span class="est ${st[1]}">${st[0]}</span><span class="seta"></span></div>
   <div class="sub" data-kab="${c.id}"><span class="codl">${esc(c.codigo)}</span> · ${c.usados} de ${c.limite} PC${c.limite>1?'s':''}</div>
   <div class="corpo"><div class="dados"><span style="grid-column:1/-1">Chave: <b class="cod" style="white-space:nowrap">${esc(c.codigo)}</b></span><span>Plano: <b>${esc(c.plano)}</b></span><span>PCs: <b>${c.usados} de ${c.limite}</b></span><span>Vale até: <b>${dataBR(c.vence_em)}</b></span></div>
-  <div class="bts"><button data-ren="${c.id}" data-m="1">+1 mês</button><button data-ren="${c.id}" data-m="12">+1 ano</button>${c.ativa?`<button class="vm" data-kat="0" data-id="${c.id}">Pausar</button>`:`<button class="vd" data-kat="1" data-id="${c.id}">Reativar</button>`}<button class="zap" data-kzap="${c.id}">WhatsApp</button><button class="exc" data-kexc="${c.id}">Excluir</button></div></div></div>`}).join(''):`<div class="card vazio">${ks.length?'Nenhuma chave neste filtro.':'Nenhuma chave ainda. Gere a primeira quando o cliente pagar.'}</div>`;
+  <div class="bts"><button data-ren="${c.id}" data-m="1">+1 mês</button><button data-ren="${c.id}" data-m="12">+1 ano</button>${c.ativa?`<button class="vm" data-kat="0" data-id="${c.id}">Pausar</button>`:`<button class="vd" data-kat="1" data-id="${c.id}">Reativar</button>`}<button class="exc" data-kexc="${c.id}">Excluir</button><button class="zap" data-kzap="${c.id}">WhatsApp</button></div></div></div>`}).join(''):`<div class="card vazio">${ks.length?'Nenhuma chave neste filtro.':'Nenhuma chave ainda. Gere a primeira quando o cliente pagar.'}</div>`;
  $$('[data-kab]').forEach(b=>b.onclick=()=>{const id=b.dataset.kab,el=document.querySelector(`[data-kc="${id}"]`);el.classList.toggle('ab');el.classList.contains('ab')?kAbertas.add(id):kAbertas.delete(id)});
  $$('[data-ren]').forEach(b=>b.onclick=()=>{const c=ks.find(x=>x.id===b.dataset.ren);const base=c.vence_em<hoje?hoje:c.vence_em;editaChave(c.id,soma(base,{m:+b.dataset.m}),null)});
  $$('[data-kat]').forEach(b=>b.onclick=()=>{const at=b.dataset.kat==='1';if(at||confirm('Pausar esta chave? Os PCs dela param de funcionar até você reativar.'))editaChave(b.dataset.id,null,at)});
@@ -425,27 +502,23 @@ let anDias=7;
 const brA=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pct=(a,b)=>b?Math.round(a*100/b)+'%':'-';
 async function carregaAnuncios(){try{const r=await rpc('lite_admin_funil',{p_senha:senha,p_dias:anDias});if(!r||!r.ok)return;const D=r.dias||[];const t=k=>D.reduce((s,x)=>s+Number(x[k]||0),0);
- const CONF_META='11/12 às 18:00';$('#cMeta').textContent=CONF_META;
-{const h=new Date();$('#cUpd').textContent='Números atualizados às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
- const CI='2026-12-09',CF='2026-12-14',ini=new Date(2026,11,9,11,6),fim=new Date(2026,11,14,11,6),ag=new Date();const CD2=D.filter(x=>String(x.dia)>=CI&&String(x.dia)<=CF);const ct=k=>CD2.reduce((s,x)=>s+Number(x[k]||0),0);
- const dn=Math.min(5,Math.max(1,Math.floor((ag-ini)/864e5)+1)),acabou=ag>=fim;$('#cDd').innerHTML=[1,2,3,4,5].map(i=>'<i'+(i<=dn?' class="f"':'')+'></i>').join('');
- $('#cDia').textContent=acabou?'Terminou':'Dia '+dn+' de 5 · '+(5-dn?'faltam '+(5-dn)+(5-dn>1?' dias':' dia'):'último dia');$('#cSt').textContent=acabou?'Terminou':'No ar';$('#cSt').classList.toggle('f',acabou);
- $('#cVis').textContent=ct('visitas_anuncio');$('#cPix').textContent=ct('pix');$('#cVen').textContent=ct('vendas');$('#cGas').textContent=(()=>{try{return CAMPS[0].gasto?brA(CAMPS[0].gasto):'-'}catch(e){return '-'}})();
+ desenhaCampanha(D);
  const vis=t('visitas'),visA=t('visitas_anuncio'),com=t('comprar'),pix=t('pix'),ven=t('vendas'),rec=t('receita'),gas=t('gasto'),imp=t('impressoes');
  $('#anVis').textContent=vis;$('#anVisA').textContent=visA+' pelo anúncio';$('#anCom').textContent=com;$('#anComP').textContent=pct(com,vis)+' das visitas';$('#anPix').textContent=pix;$('#anPixP').textContent=pct(pix,com)+' de quem clicou';$('#anVen').textContent=ven;$('#anRec').textContent=brA(rec);
  $('#anMeta').hidden=!!r.meta_ligada;$('#anGas').textContent=r.meta_ligada?brA(gas):'-';$('#anImp').textContent=r.meta_ligada?imp.toLocaleString('pt-BR')+' viram':'falta ligar a Meta';$('#anCpv').textContent=r.meta_ligada&&ven?brA(gas/ven):'-';$('#anLuc').textContent=r.meta_ligada?(rec-gas>=0?'Lucro ':'Prejuízo ')+brA(Math.abs(rec-gas)):'';
  const mx=Math.max(vis,1);$('#anFun').innerHTML=[['Visitaram',vis],['Clicaram em comprar',com],['Geraram o Pix',pix],['Pagaram',ven]].map(([n,v])=>'<div class="fl"><span>'+n+'</span><div class="bb"><i style="width:'+Math.max(v?3:0,Math.round(v*100/mx))+'%"></i></div><b>'+v+'</b></div>').join('');
- $('#anDias').innerHTML=D.map(x=>{const z=!(+x.visitas||+x.vendas||+x.gasto);const d=String(x.dia).slice(8,10)+'/'+String(x.dia).slice(5,7);return '<tr'+(z?' class="z"':'')+'><td>'+d+'</td><td>'+x.visitas+'</td><td>'+x.comprar+'</td><td>'+x.pix+'</td><td>'+x.vendas+'</td><td>'+(r.meta_ligada?brA(x.gasto):'-')+'</td></tr>'}).join('');
+ /* tabelas sempre do dia mais novo para o mais velho */
+ $('#anDias').innerHTML=D.slice().reverse().map(x=>{const z=!(+x.visitas||+x.vendas||+x.gasto);const d=String(x.dia).slice(8,10)+'/'+String(x.dia).slice(5,7);return '<tr'+(z?' class="z"':'')+'><td>'+d+'</td><td>'+x.visitas+'</td><td>'+x.comprar+'</td><td>'+x.pix+'</td><td>'+x.vendas+'</td><td>'+(r.meta_ligada?brA(x.gasto):'-')+'</td></tr>'}).join('');
  const C=r.campanhas||[];const grp=c=>{c=String(c||'').toLowerCase();if(/teste/.test(c))return null;if(/estudante/.test(c))return 'Estudante';if(/mei|trabalho/.test(c))return 'MEI';if(/celular/.test(c))return 'Celular + PC';if(/familia|^1202/.test(c))return 'Família';return 'Bio / direto'};
  const G={};['Família','Celular + PC','MEI','Estudante','Bio / direto'].forEach(k=>G[k]={v:0,c:0,p:0,s:0,u:''});C.forEach(c=>{const k=grp(c.campanha);if(!k)return;const g=G[k];g.v+=+c.visitas||0;g.c+=+c.comprar||0;g.p+=+c.pix||0;g.s+=+c.vendas||0;if(c.ultima&&c.ultima>g.u)g.u=c.ultima});
  const hh=u=>{if(!u)return '-';const d=new Date(u);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})};
  const CD=r.camp_dias||[];window.__anG=G;window.__anCD=CD.map(x=>({k:grp(x.campanha),dia:x.dia,v:+x.visitas||0,c:+x.comprar||0,p:+x.pix||0})).filter(x=>x.k);
  const pc=(a,b)=>b?Math.round(a*100/b)+'%':'-';
- $('#anCamp').innerHTML='<div class="anG">'+Object.entries(G).map(([k,g])=>'<button type="button" class="anQ'+(g.v?'':' z')+(window.__anSel===k?' on':'')+'" data-k="'+k+'"><span class="n">'+k+'</span><span><span class="v">'+g.v+'</span><br><span class="l">clicaram em Saiba mais</span></span><span class="m"><span>Comprar <b>'+g.c+'</b></span><span>Pix <b>'+g.p+'</b></span><span>Pagos <b>'+g.s+'</b></span></span></button>').join('')+'</div><div id="anDet"></div><div class="anHora">Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · atualiza sozinho a cada 1 minuto · toque num quadrado para ver os detalhes</div>';
+ $('#anCamp').innerHTML='<div class="anG">'+Object.entries(G).map(([k,g])=>'<button type="button" class="anQ'+(g.v?'':' z')+(window.__anSel===k?' on':'')+'" data-k="'+k+'"><span class="n">'+k+'</span><span><span class="v">'+g.v+'</span><br><span class="l">clicaram em Saiba mais</span></span><span class="m"><span>Comprar<b>'+g.c+'</b></span><span>Pix<b>'+g.p+'</b></span><span>Pagos<b>'+g.s+'</b></span></span></button>').join('')+'</div><div id="anDet"></div><div class="anHora">Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · atualiza sozinho a cada 1 minuto · toque num quadrado para ver os detalhes</div>';
  const det=k=>{window.__anSel=k;$$('.anQ').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const g=window.__anG[k];if(!g){$('#anDet').innerHTML='';return}
   const L={};window.__anCD.filter(x=>x.k===k).forEach(x=>{const o=L[x.dia]=L[x.dia]||{v:0,c:0,p:0};o.v+=x.v;o.c+=x.c;o.p+=x.p});
   const rows=Object.keys(L).sort().reverse().map(d=>'<tr><td>'+d.slice(8,10)+'/'+d.slice(5,7)+'</td><td>'+L[d].v+'</td><td>'+L[d].c+'</td><td>'+L[d].p+'</td></tr>').join('')||'<tr><td colspan="4">Sem visitas no período</td></tr>';
-  $('#anDet').innerHTML='<div class="anDet"><h6>'+k+'</h6><div class="k"><div><b>'+g.v+'</b><span>Saiba mais</span></div><div><b>'+g.c+'</b><span>Comprar · '+pc(g.c,g.v)+'</span></div><div><b>'+g.p+'</b><span>Pix</span></div><div><b>'+g.s+'</b><span>Pagos</span></div></div><table class="tAn"><thead><tr><th>Dia</th><th>Saiba mais</th><th>Comprar</th><th>Pix</th></tr></thead><tbody>'+rows+'</tbody></table><div class="anHora">Última visita: '+hh(g.u)+'</div></div>'};
+  $('#anDet').innerHTML='<div class="anDet"><h6>'+k+'</h6><div class="k"><div><b>'+g.v+'</b><span>Saiba mais</span></div><div><b>'+g.c+'</b><span>Comprar</span></div><div><b>'+g.p+'</b><span>Pix</span></div><div><b>'+g.s+'</b><span>Pagos</span></div></div>'+(g.v?'<div class="tx">'+pc(g.c,g.v)+' de quem clicou em Saiba mais clicou em Comprar.</div>':'')+'<table class="tAn"><thead><tr><th>Dia</th><th>Saiba mais</th><th>Comprar</th><th>Pix</th></tr></thead><tbody>'+rows+'</tbody></table><div class="anHora">Última visita: '+hh(g.u)+'</div></div>'};
  $$('.anQ').forEach(b=>b.onclick=()=>det(window.__anSel===b.dataset.k?null:b.dataset.k));if(window.__anSel)det(window.__anSel);
 }catch(e){}}
 $$('#anP button').forEach(b=>b.onclick=()=>{$$('#anP button').forEach(x=>x.classList.toggle('a',x===b));anDias=+b.dataset.d;carregaAnuncios()});
@@ -472,22 +545,32 @@ document.addEventListener('click',async e=>{if(!e.target||e.target.id!=='cvVideo
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='cvEnviar'){const n=$('#cvNome').value.trim().split(' ')[0],f=$('#cvFone').value.replace(/\D/g,'');if(!n){aviso('Escreva o nome.');return}if(f.length<10){aviso('Escreva o WhatsApp com DDD.');return}
 const hh=new Date().getHours(),sd=hh<12?'Bom dia':hh<18?'Boa tarde':'Boa noite';zap(f,`${sd}, ${n}! Tudo bem? Aqui é do Studio Evolution Tech.\n\nLancei um app novo, o AI Node Lite: pelo celular você manda o seu computador organizar fotos e arquivos e trancar a tela com 1 toque, de onde estiver.\n\nEstou escolhendo 10 pessoas de confiança para usar 1 mês grátis e me dizer com sinceridade o que acharam. Você topa ser uma delas?\n\nSó precisa ter um computador com Windows. Se topar, me responde "quero" que eu te ajudo a instalar, leva uns 5 minutos.`);$('#cvNome').value='';$('#cvFone').value=''}});
 </script><script>
-/* 09/12/2026: todas as campanhas ativas + resumo geral. Números copiados da Meta: atualizar junto com CONF_META. */
-const CONF_SALDO={valor:40.20,quando:'11/12 às 18:00',acaba:'13/12',gasto:'uns R$ 20 a R$ 25 por dia (Reel LIMPAR PC R$ 10 por dia + o resto da campanha de vendas até 14/12)',credito:'13/12'};
-const CAMPS=[
- {n:'Vendas: 4 Reels',tipo:'Campanha de vendas',st:'No ar',de:'09/12',ate:'14/12',orc:'R$ 75 no total',gasto:30.60,alc:542,cli:6,res:'6 começaram a compra',cpr:'R$ 5,10 por compra iniciada'},
- {n:'Reel "Celular cheio? PC aberto"',tipo:'Impulsionamento',st:'Terminou',de:'07/12',ate:'10/12',orc:'terminou em 10/12',gasto:38.76,alc:9536,cli:134,res:'134 cliques no link',cpr:'R$ 0,29 por clique'},
- {n:'Reel novo "LIMPAR PC" com capa (Saiba mais)',tipo:'Impulsionamento para o site',st:'No ar',de:'09/12',ate:'08/01',orc:'R$ 10 por dia, até desligar',gasto:7.44,alc:903,cli:31,res:'31 cliques no link',cpr:'R$ 0,24 por clique'},
- {n:'Reel "LIMPAR PC" antigo',tipo:'Impulsionamento',st:'Recusado',de:'09/12',ate:'-',orc:'parado',gasto:0,alc:0,cli:0,res:'recusado (regra anti-spam: pedia comentário)',cpr:'substituído pelo novo'}];
-function desenhaCamps(){const R=v=>'R$ '+v.toFixed(2).replace('.',','),N=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
- try{$('#cGas').textContent=brA(CAMPS[0].gasto)}catch(e){}
-$('#campOut').innerHTML=CAMPS.slice(1).map(c=>`<div class="card camp mini"><div class="top"><h4>${c.n}</h4><span class="st ${c.st==='No ar'?'':'f'} ${c.st==='Recusado'?'rc':''} ${c.st==='Em revisão'?'rv':''}">${c.st}</span></div><div class="sub">${c.tipo} · ${c.de} a ${c.ate} · ${c.orc}</div><div class="k"><div><b>${N(c.alc)}</b><span>vezes visto</span></div><div><b>${N(c.cli)}</b><span>cliques</span></div><div><b>${c.gasto?R(c.gasto):'-'}</b><span>gasto</span></div></div><div class="px">${c.res} · <b>${c.cpr}</b></div></div>`).join('');
- const g=CAMPS.reduce((a,c)=>a+c.gasto,0),cl=CAMPS.reduce((a,c)=>a+c.cli,0),vis=CAMPS.reduce((a,c)=>a+c.alc,0);
- const ok=CAMPS.filter(c=>c.cli>0).map(c=>({n:c.n,v:c.gasto/c.cli})).sort((a,b)=>a.v-b.v);const mx=Math.max(...CAMPS.map(c=>c.cli),1);
- $('#campRes').innerHTML=`<div class="top"><h4>Resumo geral</h4><span class="st">${CAMPS.filter(c=>c.st==='No ar').length} no ar</span></div>
- <div class="k"><div><b>${R(g)}</b><span>gasto total</span></div><div><b>${N(vis)}</b><span>vezes visto</span></div><div><b>${N(cl)}</b><span>cliques</span></div></div>
- <div class="cmp">${CAMPS.map(c=>`<div><span>${c.n}</span><i><em style="width:${(c.cli/mx*100).toFixed(0)}%"></em></i><b>${c.cli} cliques</b></div>`).join('')}</div>
- <div class="px">Clique mais barato: <b>${ok[0]?ok[0].n+' ('+R(ok[0].v)+')':'-'}</b></div>
- <div class="sld"><div><span>Saldo na Meta</span><b>${R(CONF_SALDO.valor)}</b></div><div><span>Deve acabar</span><b>${CONF_SALDO.acaba}</b></div><p>Gasto previsto: ${CONF_SALDO.gasto}. Conferido ${CONF_SALDO.quando}. Crédito novo previsto: ${CONF_SALDO.credito}.</p></div>`}
-desenhaCamps();
+/* Anúncios: cartões da Meta montados a partir do CONF_ANUNCIOS (lá no topo do script) */
+const rs=v=>'R$ '+Number(v||0).toFixed(2).replace('.',','),nm=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const plural=(n,um,varios)=>n+' '+(n===1?um:varios);
+/* Campanha de vendas: barra de dias, números do contador do site (D) e números da Meta */
+function desenhaCampanha(D){const C=CONF_ANUNCIOS.campanha,dt=x=>x.slice(8,10)+'/'+x.slice(5,7);
+ const total=diasEntre(C.fim,C.inicio),hojeS=diaSP(),passou=diasEntre(hojeS,C.inicio)+1;
+ const dn=Math.min(total,Math.max(1,passou)),acabou=hojeS>C.fim,falta=total-dn;
+ $('#cNome').textContent=C.nome;$('#cSub').textContent=C.sub+' · '+rs(C.orcamento).replace(',00','')+' no total';$('#cIni').textContent=dt(C.inicio);$('#cFim').textContent=dt(C.fim);
+ $('#cDd').innerHTML=Array.from({length:total},(_,i)=>'<i'+(acabou||i<dn?' class="f"':'')+'></i>').join('');
+ $('#cDia').textContent=acabou?'Terminou':'Dia '+dn+' de '+total+' · '+(falta===0?'último dia':(falta===1?'falta 1 dia':'faltam '+falta+' dias'));
+ $('#cSt').textContent=acabou?'Terminou':'No ar';$('#cSt').classList.toggle('f',acabou);
+ $('#cMetaLn').innerHTML='Na Meta: <b>'+rs(C.gasto)+'</b> gastos de '+rs(C.orcamento).replace(',00','')+' · <b>'+plural(C.cliques,'clique','cliques')+'</b>';
+ $('#cRev').textContent=CONF_ANUNCIOS.revisao;$('#cMeta').textContent=CONF_ANUNCIOS.conferido;
+ /* sem dados do contador: mostra "-" em vez de zero (não parece resultado) */
+ const CD2=(D||[]).filter(x=>String(x.dia)>=C.inicio&&String(x.dia)<=C.fim),tem=CD2.length>0,ct=k=>CD2.reduce((s,x)=>s+Number(x[k]||0),0);
+ $('#cVis').textContent=tem?ct('visitas_anuncio'):'-';$('#cPix').textContent=tem?ct('pix'):'-';$('#cVen').textContent=tem?ct('vendas'):'-';$('#cVaz').hidden=tem;
+ if(D){const h=new Date();$('#cUpd').textContent='Números do site atualizados às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}}
+/* Outros anúncios + resumo geral (números da Meta) */
+function desenhaCamps(){const A=CONF_ANUNCIOS,C=A.campanha,cpc=(g,c)=>c?rs(g/c):'-';
+ $('#campOut').innerHTML=A.outros.map(c=>`<div class="card camp mini"><div class="top"><h4>${esc(c.n)}</h4>${c.st?`<span class="st ${c.st==='No ar'?'':'f'}">${esc(c.st)}</span>`:''}</div><div class="sub">${c.ate?'No ar até '+esc(c.ate)+' · ':''}Números de ${esc(A.periodo)}</div><div class="k"><div><b>${nm(c.cli)}</b><span>cliques</span></div><div><b>${rs(c.gasto)}</b><span>gasto</span></div><div><b>${cpc(c.gasto,c.cli)}</b><span>por clique</span></div></div></div>`).join('');
+ const L=[{n:C.nome,gasto:C.gasto,cli:C.cliques}].concat(A.outros),g=L.reduce((a,c)=>a+c.gasto,0),cl=L.reduce((a,c)=>a+c.cli,0);
+ const ok=L.filter(c=>c.cli>0).map(c=>({n:c.n,v:c.gasto/c.cli})).sort((a,b)=>a.v-b.v),mx=Math.max(...L.map(c=>c.cli),1),noAr=1+A.outros.filter(c=>c.st==='No ar').length;
+ $('#campRes').innerHTML=`<div class="top"><h4>Resumo geral</h4><span class="st">${noAr} no ar</span></div><div class="sub">Gerenciador de Anúncios, ${esc(A.periodo)}</div>
+ <div class="k"><div><b>${rs(g)}</b><span>gasto total</span></div><div><b>${nm(cl)}</b><span>cliques</span></div><div><b>${cpc(g,cl)}</b><span>por clique</span></div></div>
+ <div class="cmp">${L.map(c=>`<div><span>${esc(c.n)}</span><b>${plural(c.cli,'clique','cliques')}</b><i><em style="width:${(c.cli/mx*100).toFixed(0)}%"></em></i></div>`).join('')}</div>
+ <div class="px">Clique mais barato: <b>${ok[0]?esc(ok[0].n)+' ('+rs(ok[0].v)+')':'-'}</b></div>
+ <div class="sld"><div style="grid-column:1/-1"><span>Saldo na Meta</span><b>${esc(A.saldo)}</b></div><p>Números conferidos no Gerenciador em ${esc(A.conferido)}.</p></div>`}
+desenhaCamps();desenhaCampanha(null);
 </script></body></html>

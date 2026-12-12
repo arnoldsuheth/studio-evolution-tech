@@ -40,6 +40,12 @@
         .papel .v { background: #EEF4FF; padding: 0 3px; border-radius: 3px; }
         .papel .assin { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; text-align: center; font-size: 13px; }
         .papel .assin div { border-top: 1px solid #1A1F2C; padding-top: 8px; }
+        .campo input, .campo select { min-height: 44px; }
+        /* assinaturas niveladas: nome, papel e empresa em 3 linhas iguais nos dois lados */
+        .papel .assin { grid-template-rows: auto auto auto; grid-auto-flow: column; row-gap: 2px; }
+        .papel .assin small { display: block; font-size: 11.5px; line-height: 1.35; overflow-wrap: anywhere; }
+        /* no celular o texto fica alinhado à esquerda (justificado abre buracos entre as palavras) */
+        @media (max-width: 600px) { .papel p { text-align: left; } .papel .assin { column-gap: 20px; } }
         .papel .rodape-doc { margin-top: 30px; font-size: 11.5px; color: #64748B; text-align: center; font-family: 'Sora', sans-serif; }
 
         @media (max-width: 960px) { .grade { grid-template-columns: minmax(0, 1fr); } .painel { position: static; max-height: none; } .papel { padding: 30px 22px; } }
@@ -77,7 +83,7 @@
         <div class="container">
             <span class="etiqueta">Uso interno</span>
             <h1>Gerador de contrato</h1>
-            <p class="dica" style="max-width:640px">Preencha os dados do cliente: o contrato ao lado se monta sozinho. Depois toque em <b>Baixar PDF</b> (escolha "Salvar como PDF") e suba o arquivo na Autentique para o cliente assinar pelo celular. Seus dados ficam guardados neste aparelho.</p>
+            <p class="dica" style="max-width:640px">Preencha os dados do cliente: o contrato se monta sozinho (no celular, logo abaixo; no computador, ao lado). Depois toque em <b>Baixar PDF</b> (escolha "Salvar como PDF") e suba o arquivo na Autentique para o cliente assinar pelo celular. Seus dados ficam guardados neste aparelho.</p>
 
             <div class="grade">
                 <form class="painel vidro" id="form" autocomplete="off">
@@ -126,26 +132,27 @@
 
     <script src="efeitos.js?v=3"></script>
     <script>
+        /* Pacotes e planos: os mesmos nomes e preços do site (index.html) e do orçamento (orcamento.html) */
         const SITES = [
-            { id: 'start', nome: 'Start', preco: 249.90, desc: '1 (uma) página com apresentação, fotos, serviços, botão de WhatsApp, mapa e redes sociais, adaptada para celular' },
-            { id: 'catalogo', nome: 'Catálogo', preco: 399.90, desc: 'até 3 (três) páginas e até 15 (quinze) produtos, com botão de compra pelo WhatsApp, efeitos e selos de status' },
-            { id: 'loja', nome: 'Loja', preco: 599.90, desc: 'até 5 (cinco) páginas e até 30 (trinta) produtos, com sacola de compras, pedido pelo WhatsApp, filtros, zoom nas fotos e música' },
-            { id: 'loja-completa', nome: 'Loja Completa', preco: 899.90, desc: 'tudo do pacote Loja, mais identidade visual (logo e cores), produtos ilimitados e foto de perfil e capas de destaques para o Instagram' }
+            { id: 'smart', nome: 'Site Smart', preco: 299.90, desc: '2 (duas) páginas com apresentação e serviços, botão de WhatsApp e redes sociais, adaptado para celular e computador' },
+            { id: 'catalogo', nome: 'Site Catálogo', preco: 399.90, desc: 'até 3 (três) páginas e até 15 (quinze) produtos cadastrados, com botão de compra em cada produto, efeitos e animações, selos de lançamento e esgotado, apresentação e serviços, botão de WhatsApp e redes sociais, adaptado para celular e computador' },
+            { id: 'loja', nome: 'Loja Pro', preco: 599.90, desc: 'até 5 (cinco) páginas e até 30 (trinta) produtos cadastrados, com plataforma de pagamento configurada na conta do CONTRATANTE, sacola de compras e pedido pronto para WhatsApp, filtros e zoom nas fotos, música no site, botão de compra em cada produto, efeitos e animações, selos de lançamento e esgotado e sistema de gestão simplificado, adaptado para celular e computador' },
+            { id: 'loja-completa', nome: 'Marca Completa', preco: 899.90, desc: 'até 10 (dez) páginas e até 50 (cinquenta) produtos cadastrados, identidade visual (logo e cores), plataforma de pagamento configurada na conta do CONTRATANTE, sacola de compras e pedido pronto para WhatsApp, filtros e zoom nas fotos, música no site, botão de compra em cada produto, efeitos e animações, selos de lançamento e esgotado, sistema de gestão simplificado e 7 (sete) dias de assistência e suporte no padrão do plano Plus, adaptado para celular e computador' }
         ];
         const PLANOS = [
             { id: 'nenhum', nome: 'Sem manutenção', preco: 0, desc: '' },
-            { id: 'essencial', nome: 'Essencial', preco: 59.90, desc: 'site no ar e seguro, 1 (uma) alteração simples por mês e suporte pelo WhatsApp' },
-            { id: 'plus', nome: 'Plus', preco: 99.90, desc: 'até 4 (quatro) alterações por mês, troca de até 10 (dez) produtos ou fotos e relatório mensal de visitas' },
-            { id: 'pro', nome: 'Pro', preco: 149.90, desc: 'alterações pequenas sem limite, 1 (um) banner ou promoção nova por mês, perfil no Google Maps e atendimento prioritário' },
-            { id: 'premium', nome: 'Premium', preco: 249.90, desc: 'tudo do plano Pro, mais 8 (oito) artes por mês para o Instagram e 1 (uma) seção nova no site a cada 3 (três) meses' }
+            { id: 'essencial', nome: 'Essencial', preco: 59.90, desc: 'publicação e manutenção técnica do site, 2 (duas) alterações simples por mês e suporte pelo WhatsApp' },
+            { id: 'plus', nome: 'Plus', preco: 79.90, desc: '4 (quatro) alterações simples por mês, troca de até 10 (dez) produtos ou fotos por mês, relatório mensal de visitas (após configurar a medição) e suporte pelo WhatsApp' },
+            { id: 'pro', nome: 'Pro', preco: 129.90, desc: '8 (oito) alterações simples por mês, 8 (oito) alterações de banner ou promoção por mês, troca de até 40 (quarenta) produtos ou fotos por mês, perfil no Google Maps (conforme elegibilidade e validação do CONTRATANTE) e suporte com prioridade pelo WhatsApp' },
+            { id: 'premium', nome: 'Premium', preco: 249.90, desc: 'tudo do plano Pro, mais 15 (quinze) artes por mês para o Instagram, publicadas somente após aprovação, 1 (uma) seção nova no site a cada 3 (três) meses e a criação do Site Catálogo sem custo' }
         ];
         const $ = id => document.getElementById(id);
         const real = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const v = (x, vazio) => `<span class="v">${x || vazio || '__________'}</span>`;
         $('site').innerHTML = SITES.map(s => `<option value="${s.id}">${s.nome} · ${real(s.preco)}</option>`).join('');
         $('plano').innerHTML = PLANOS.map(p => `<option value="${p.id}">${p.nome}${p.preco ? ' · ' + real(p.preco) + '/mês' : ''}</option>`).join('');
-        $('site').value = new URLSearchParams(location.search).get('site') || 'loja';
-        $('plano').value = new URLSearchParams(location.search).get('plano') || 'essencial';
+        { const q = new URLSearchParams(location.search).get('site'); $('site').value = SITES.some(x => x.id === q) ? q : 'loja'; }
+        { const q = new URLSearchParams(location.search).get('plano'); $('plano').value = PLANOS.some(x => x.id === q) ? q : 'essencial'; }
         $('data').value = new Date().toISOString().slice(0, 10);
 
         /* guarda os SEUS dados neste aparelho */
@@ -159,7 +166,7 @@
             guardar();
             const s = SITES.find(x => x.id === $('site').value), p = PLANOS.find(x => x.id === $('plano').value);
             const ad = Math.max(0, +$('ad-valor').value || 0), adDesc = $('ad-desc').value.trim();
-            const gratis = s.id === 'start' && p.id === 'premium';
+            const gratis = s.id === 'catalogo' && p.id === 'premium';
             const precoSite = gratis ? 0 : s.preco, total = precoSite + ad;
             const cidade = $('c-cidade').value.trim() || 'Vitória/ES';
             const temPlano = p.preco > 0;
@@ -178,7 +185,7 @@
 
             ${cl('Dos valores e do pagamento')}
             <table>
-                <tr><td>Site ${s.nome}${gratis ? ' (cortesia do plano Premium)' : ''}</td><td>${gratis ? 'R$ 0,00' : real(s.preco)}</td></tr>
+                <tr><td>${/^Site /.test(s.nome) ? '' : 'Site '}${s.nome}${gratis ? ' (cortesia do plano Premium)' : ''}</td><td>${gratis ? 'R$ 0,00' : real(s.preco)}</td></tr>
                 ${ad ? `<tr><td>Adicionais${adDesc ? ': ' + adDesc : ''}</td><td>${real(ad)}</td></tr>` : ''}
                 <tr><td><b>Total da criação do site</b></td><td><b>${real(total)}</b></td></tr>
                 ${temPlano ? `<tr><td>Manutenção mensal · plano ${p.nome}</td><td>${real(p.preco)}/mês</td></tr>` : ''}
@@ -200,7 +207,7 @@
 
             ${temPlano ? `${cl('Da manutenção mensal e da fidelidade')}
             <p>O plano de manutenção tem <b>fidelidade mínima de 6 (seis) meses</b>, contados a partir da publicação do site. Após esse período, o plano se renova automaticamente a cada mês e pode ser cancelado a qualquer momento, sem multa, com aviso de 30 (trinta) dias.</p>
-            <p>Se o CONTRATANTE cancelar antes de completar os 6 (seis) meses, pagará multa de <b>50% (cinquenta por cento) do valor das mensalidades que faltarem</b> para completar a fidelidade.${gratis ? ' Por se tratar do plano Premium com site Start como cortesia, essa multa substitui a cobrança do site.' : ''}</p>
+            <p>Se o CONTRATANTE cancelar antes de completar os 6 (seis) meses, pagará multa de <b>50% (cinquenta por cento) do valor das mensalidades que faltarem</b> para completar a fidelidade.${gratis ? ' Por se tratar do plano Premium com o Site Catálogo como cortesia, essa multa substitui a cobrança do site.' : ''}</p>
             <p>Em caso de atraso no pagamento, incidirão multa de 2% (dois por cento) e juros de 1% (um por cento) ao mês. Após 15 (quinze) dias de atraso, o CONTRATADO poderá suspender os serviços de manutenção até a regularização.</p>
             <p>Alterações não incluídas no plano contratado serão orçadas à parte.</p>` : ''}
 
@@ -217,7 +224,7 @@
             <p>As partes concordam com a assinatura deste contrato por meio eletrônico, que tem a mesma validade da assinatura em papel. Fica eleito o foro da comarca de ${v(cidade)} para resolver qualquer questão sobre este contrato.</p>
 
             <p style="margin-top:22px">${v(cidade)}, ${extenso($('data').value || new Date().toISOString().slice(0, 10))}.</p>
-            <div class="assin"><div>${$('c-nome').value || 'CONTRATADO'}<br><small>Studio Evolution Tech · CONTRATADO</small></div><div>${$('k-nome').value || 'CONTRATANTE'}<br><small>CONTRATANTE</small></div></div>
+            <div class="assin"><div class="n">${$('c-nome').value || '&nbsp;'}</div><small>CONTRATADO</small><small>Studio Evolution Tech</small><div class="n">${$('k-nome').value || '&nbsp;'}</div><small>CONTRATANTE</small><small>${$('k-negocio').value.trim() || '&nbsp;'}</small></div>
             <p class="rodape-doc">Documento gerado pelo Studio Evolution Tech · assinado eletronicamente</p>`;
             document.title = `Contrato · ${$('k-nome').value || 'cliente'} · Studio Evolution Tech`;
         }
