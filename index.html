@@ -28,6 +28,8 @@
         .numeros .vidro { padding: 14px 18px; border-radius: 16px; }
         .numeros b { display: block; font-size: 24px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
         .numeros span { font-size: 12px; color: var(--cinza); font-family: var(--mono); }
+        /* celular: os 3 números lado a lado */
+        @media (max-width: 760px) { .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .numeros .vidro { padding: 12px 8px; } .numeros b { font-size: 16px; white-space: nowrap; } .numeros span { font-size: 11px; line-height: 1.35; display: block; } }
 
         /* O símbolo gigante, com anéis em órbita e terminal flutuante */
         .palco { position: relative; height: 560px; display: grid; place-items: center; }
@@ -168,7 +170,7 @@
 <a href="#como-funciona">Como funciona</a>
 <a href="#perguntas">Dúvidas</a>
 </nav>
-<a class="botao botao-ciano" href="orcamento.html"><b>Orçamento</b><span> grátis</span></a>
+<a class="botao botao-ciano" href="orcamento.html"><b>Orçamento</b><span>&nbsp;grátis</span></a>
 </div>
 </header>
 <main>
@@ -176,13 +178,12 @@
 <section class="capa" id="inicio">
 <div class="container">
 <div>
-<span class="etiqueta revelar">Estúdio de sites · ES e todo o Brasil</span>
+<span class="etiqueta revelar">Estúdio de sites · ES&nbsp;e&nbsp;todo&nbsp;o&nbsp;Brasil</span>
 <h1 class="revelar" data-atraso=".1">Seu negócio no <span class="grad">próximo nível.</span></h1>
 <p class="linha-digitar revelar" data-atraso=".2">&gt; criamos <b data-digitar="sites que vendem|lojas virtuais|catálogos no celular|páginas de lançamento">sites que vendem</b></p>
 <p class="desc revelar" data-atraso=".3">Sites bonitos no celular, que levam o cliente direto pro seu WhatsApp. Feitos sob medida, com atendimento de gente de verdade.</p>
 <div class="acoes revelar" data-atraso=".4">
 <a class="botao botao-ciano" href="orcamento.html"><b>Monte seu orçamento</b><svg aria-hidden="true" class="seta" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a>
-<a class="botao botao-contorno" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech%20e%20quero%20conversar%20sobre%20um%20site." rel="noopener" target="_blank"><b>Falar no WhatsApp</b></a>
 </div>
 <div class="numeros revelar" data-atraso=".5">
 <div class="vidro"><b>R$ 299,90</b><span>site a partir de</span></div>
@@ -227,8 +228,8 @@ site.&lt;span class="k"&gt;google&lt;/span&gt;(&lt;span class="ok"&gt;true&lt;/s
 <span class="etiqueta revelar">Manutenção mensal</span>
 <h2 class="revelar">Seu site sempre <span class="grad">vivo e atualizado</span></h2>
 <p class="sub revelar">Escolha o cuidado mensal. Fidelidade de 6 meses. No Premium, a criação do Site Catálogo está incluída sem custo.</p>
-<div class="pacotes"><article class="pacote vidro revelar"><span class="nome">ESSENCIAL</span><p class="para">O básico para ficar no ar.</p><span class="preco">R$ 59<small>,90/mês</small></span><ul><li>Publicação e manutenção técnica do site</li><li>2 alterações simples por mês</li><li>Suporte pelo WhatsApp</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=essencial"><b>Montar orçamento</b></a></article><article class="pacote vidro revelar"><span class="nome">PLUS</span><p class="para">Para quem muda produtos com frequência.</p><span class="preco">R$ 79<small>,90/mês</small></span><ul><li>4 alterações simples por mês</li><li>Troca de até 10 produtos ou fotos por mês</li><li>Relatório mensal de visitas, após configurar a medição</li><li>Suporte pelo WhatsApp</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li><li><b>Cobrança e recibos com Pix inclusos</b> (painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=plus"><b>Montar orçamento</b></a></article><article class="pacote vidro revelar"><span class="nome">PRO</span><p class="para">Seu site sempre em movimento.</p><span class="preco">R$ 129<small>,90/mês</small></span><ul><li>8 alterações simples por mês</li><li>8 alterações de banner ou promoção por mês</li><li>Troca de até 40 produtos ou fotos por mês</li><li>Perfil no Google Maps, conforme elegibilidade e validação do cliente</li><li>Suporte com prioridade pelo WhatsApp</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li><li><b>Cobrança e recibos com Pix inclusos</b> (painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=pro"><b>Montar orçamento</b></a></article><article class="pacote vidro revelar"><span class="nome">PREMIUM</span><p class="para">Site e Instagram cuidados por nós.</p><span class="preco">R$ 249<small>,90/mês</small></span><ul><li>Tudo do plano Pro</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li><li>15 artes por mês para Instagram, publicadas somente após aprovação</li><li>1 seção nova no site a cada 3 meses</li><li>Criação do Site Catálogo sem custo com este plano (fidelidade de 6 meses)</li><li><b>Cobrança e recibos com Pix inclusos</b> (painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=premium"><b>Montar orçamento</b></a></article></div>
-<article class="pacote vidro revelar extra-cobranca" style="margin-top:22px;max-width:760px;margin-left:auto;margin-right:auto"><span class="nome">EXTRA PARA PAINÉIS · COBRANÇA E RECIBOS</span><p class="para">Seu painel lembra, cobra com educação e emite recibo por você.</p><span class="preco">R$ 149<small>,90 pagamento único</small></span><ul><li>Vencimentos com aviso 2 dias antes</li><li>Mensagem de cobrança gentil com seu Pix, pronta para o WhatsApp</li><li>Recibo em PDF com a sua marca, na hora do pagamento</li><li>Radar de quem pagou, quem vai pagar e quem atrasou</li><li>Incluso sem custo nos planos Plus, Pro e Premium</li></ul><a class="botao botao-azul" href="orcamento.html"><b>Montar orçamento</b></a></article></div>
+<div class="pacotes"><article class="pacote vidro revelar"><span class="nome">ESSENCIAL</span><p class="para">O básico para ficar no ar.</p><span class="preco">R$ 59<small>,90/mês</small></span><ul><li>Publicação e manutenção técnica do site</li><li>2 alterações simples por mês</li><li>Suporte pelo WhatsApp</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=essencial"><b>Montar orçamento</b></a></article><article class="pacote vidro revelar"><span class="nome">PLUS</span><p class="para">Para quem muda produtos com frequência.</p><span class="preco">R$ 79<small>,90/mês</small></span><ul><li>4 alterações simples por mês</li><li>Troca de até 10 produtos ou fotos por mês</li><li>Relatório mensal de visitas, após configurar a medição</li><li>Suporte pelo WhatsApp</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li><li><b>Lembretes de pagamento e recibos com Pix inclusos</b> (painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=plus"><b>Montar orçamento</b></a></article><article class="pacote vidro revelar"><span class="nome">PRO</span><p class="para">Seu site sempre em movimento.</p><span class="preco">R$ 129<small>,90/mês</small></span><ul><li>8 alterações simples por mês</li><li>8 alterações de banner ou promoção por mês</li><li>Troca de até 40 produtos ou fotos por mês</li><li>Perfil no Google Maps, conforme elegibilidade e validação do cliente</li><li>Suporte com prioridade pelo WhatsApp</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li><li><b>Lembretes de pagamento e recibos com Pix inclusos</b> (painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=pro"><b>Montar orçamento</b></a></article><article class="pacote vidro revelar"><span class="nome">PREMIUM</span><p class="para">Site e Instagram cuidados por nós.</p><span class="preco">R$ 249<small>,90/mês</small></span><ul><li>Tudo do plano Pro</li><li>Dados do app salvos na nuvem, com cópia de segurança (apps e painéis)</li><li>15 artes por mês para Instagram, publicadas somente após aprovação</li><li>1 seção nova no site a cada 3 meses</li><li>Criação do Site Catálogo sem custo com este plano (fidelidade de 6 meses)</li><li><b>Lembretes de pagamento e recibos com Pix inclusos</b> (painéis)</li></ul><a class="botao botao-azul" href="orcamento.html?plano=premium"><b>Montar orçamento</b></a></article></div>
+<article class="pacote vidro revelar extra-cobranca" style="margin-top:22px;max-width:760px;margin-left:auto;margin-right:auto"><span class="nome">EXTRA PARA PAINÉIS · LEMBRETES E RECIBOS</span><p class="para">Seu painel lembra o cliente com educação e emite recibo por você.</p><span class="preco">R$ 149<small>,90 pagamento único</small></span><ul><li>Vencimentos com aviso 2 dias antes</li><li>Lembrete gentil com seu Pix, pronto para mandar ao cliente</li><li>Recibo em PDF com a sua marca, assim que o cliente paga</li><li>Radar de quem pagou, quem vai pagar e quem atrasou</li><li>Incluso sem custo nos planos Plus, Pro e Premium</li></ul><a class="botao botao-azul" href="orcamento.html"><b>Montar orçamento</b></a></article></div>
 </section>
 <!-- ===== PORTFÓLIO ===== -->
 <section id="portfolio">
@@ -307,7 +308,6 @@ site.&lt;span class="k"&gt;google&lt;/span&gt;(&lt;span class="ok"&gt;true&lt;/s
 <p class="sub">Monte o orçamento em 1 minuto. A resposta chega no seu WhatsApp.</p>
 <div class="acoes">
 <a class="botao botao-ciano" href="orcamento.html"><b>Monte seu orçamento</b><svg aria-hidden="true" class="seta" viewbox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a>
-<a class="botao botao-contorno" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech." rel="noopener" target="_blank"><b>Falar no WhatsApp</b></a>
 </div>
 </div>
 </div>
@@ -322,14 +322,12 @@ site.&lt;span class="k"&gt;google&lt;/span&gt;(&lt;span class="ok"&gt;true&lt;/s
 </a>
 <div class="redes">
 <a href="https://www.instagram.com/studioevolutiontech/" rel="noopener" target="_blank">Instagram</a>
-<a href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech." rel="noopener" target="_blank">WhatsApp Fale pelo WhatsApp</a>
+<a href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech." rel="noopener" target="_blank">Fale pelo WhatsApp</a>
 </div>
 <span>© 2026 Studio Evolution Tech · Espírito Santo, Brasil</span>
 </div>
 </footer>
-<a aria-label="Falar no WhatsApp" class="whats" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech%20e%20quero%20um%20or%C3%A7amento." rel="noopener" target="_blank">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.9 9.9 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89a9.83 9.83 0 0 1 9.88 9.9c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89a11.8 11.8 0 0 0-3.48-8.41Z" fill="currentColor"></path></svg>
-</a>
+<a aria-label="Fale com a gente" class="whats" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech%20e%20quero%20um%20or%C3%A7amento." rel="noopener" target="_blank">Fale com a gente</a>
 <script src="efeitos.js?v=2"></script>
 <script>
         /* a linha do tempo acende quando aparece */

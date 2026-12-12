@@ -299,9 +299,7 @@ footer{padding:6px 0 110px;text-align:center;color:var(--mute);font-size:13px}fo
 <div class="veu" id="veu"></div>
 <div class="planos" id="planos" role="dialog" aria-label="Escolha o seu plano"><div class="pega"></div>
  <div class="pl-top"><b>Escolha o seu plano</b><button id="fechaPl" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
- <a class="pl dest" href="#pagar" data-pl="mensal"><span class="sel">MAIS ESCOLHIDO</span><div><small>30 DIAS</small><b>R$ 19,90 <em>por 30 dias</em></b><span>No Pix sai R$ 17,90. Não renova sozinho. Renove quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
- <a class="pl" href="#pagar" data-pl="anual"><div><small>ANUAL</small><b>R$ 199 <em>por ano</em></b><span>No Pix sai R$ 179: menos de R$ 15 por mês.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
- <a class="pl" href="https://wa.me/5527999998911?text=Ol%C3%A1%21%20Quero%20saber%20do%20plano%20empresa%20do%20AI%20Node%20Lite%20(R%24%2089%2C90%20por%20m%C3%AAs%2C%20at%C3%A9%205%20PCs)."><div><small>EMPRESA</small><b>R$ 89,90 <em>por 30 dias</em></b><span>Até 5 PCs da empresa no mesmo celular.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+ <a class="pl dest" href="#pagar" data-pl="mensal"><span class="sel">PLANO ÚNICO</span><div><small>30 DIAS</small><b>R$ 19,90 <em>por 30 dias</em></b><span>No Pix sai R$ 17,90. Não renova sozinho. Renove quando quiser.</span></div><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
  <form class="pgf" id="pgf" novalidate><p id="pgres">30 dias · não renova sozinho</p>
   <div class="pgmodo tres" id="pgmodo" role="radiogroup" aria-label="Como quer pagar"><button type="button" data-m="pix" class="a"><div><b>Pix<span class="off">10% OFF</span></b><small>Paga pelo app do seu banco.</small></div><i data-v="pix">R$ 17,90</i></button><button type="button" data-m="uma"><div><b>Cartão</b><small>Paga 1 vez. Renova quando quiser.</small></div><i data-v="cartao">R$ 19,90</i></button><button type="button" data-m="auto"><div><b>Cartão todo mês</b><small>Automático. Não precisa lembrar.</small></div><i>R$ 19,90</i></button></div>
   <label for="pgn">COMO VOCÊ SE CHAMA?</label><input id="pgn" autocomplete="name" maxlength="80" required>
@@ -416,6 +414,7 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>140)},{pa
 .ld .ok{display:none;text-align:center}.ld.feito .ok{display:block}.ld.feito .fm{display:none}
 </style>
 <div class="ld" id="ld" role="dialog" aria-label="Receber o link no WhatsApp"><div>
+ <button class="x" type="button" id="ldx" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
  <div class="fm"><b class="t">Quer ver com calma depois?</b><p>A gente manda o link no seu WhatsApp. Sem compromisso.</p>
  <input id="ldw" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(27) 99999-9999" aria-label="Seu WhatsApp com DDD">
  <button class="cta" type="button" id="ldm">Mandar no meu WhatsApp</button><button class="no" type="button" id="ldn">Agora não</button></div>
@@ -444,8 +443,37 @@ addEventListener('scroll',()=>{$('#fixo').classList.toggle('v',scrollY>140)},{pa
  $('#fechaPl').addEventListener('click',fechou,true);$('#veu').addEventListener('click',fechou,true);
  $('#ldw').addEventListener('input',e=>e.target.value=fmt(e.target.value));
  $('#ldm').onclick=()=>{const w=$('#ldw').value.replace(/\D/g,'');if(w.length<10){$('#ldw').focus();$('#ldw').style.borderColor='var(--vm)';return}salva($('#pgn').value.trim(),w,'ao_fechar');L.classList.add('feito')};
- $('#ldn').onclick=$('#ldf').onclick=()=>L.classList.remove('v');
+ $('#ldn').onclick=$('#ldf').onclick=$('#ldx').onclick=()=>L.classList.remove('v');
  L.addEventListener('click',e=>{if(e.target===L)L.classList.remove('v')});
 })();
 </script>
+<style id="rev1212">
+/* revisão 12/12: fonte da página em todos os botões */
+button{font-family:inherit}
+.fixo button,.n-cta{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+/* toques de no mínimo 44 px */
+.fixo button{min-height:44px}
+.pl-top button{width:44px;height:44px}
+.ld .no,.pgv{min-height:44px}
+.pgajuda{padding:11px 0;margin-top:0}
+footer{line-height:1.4}footer a{display:inline-block;padding:13px 2px}
+.n-ajuda a{display:inline-block;padding:12px 0}
+@media(min-width:900px){.top .mini{min-height:44px;display:inline-flex;align-items:center}}
+.top .fab{position:relative}.top .fab:after{content:"";position:absolute;inset:-9px -4px}
+/* cartão "Produto criado por" com a mesma margem dos outros cartões */
+.feito{width:calc(100% - 36px)}
+/* janela "Quer ver com calma depois?": botão X e o mesmo visual da janela de pagamento */
+.ld>div{position:relative;background:var(--fundo);border:1.5px solid var(--tx);border-bottom:0}
+.ld b.t{padding-right:52px}
+.ld .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--linha);border-radius:12px;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--tx);padding:0}
+.ld .x svg{width:20px;height:20px}
+@media(min-width:900px){.ld{align-items:center}.ld>div{max-width:560px;border-radius:24px;border-bottom:1.5px solid var(--tx);padding:26px 24px 22px}}
+/* barra fixa: fica embaixo do cabeçalho, sem cobrir o logo */
+.fixo{top:calc(66px + env(safe-area-inset-top));z-index:5;opacity:0;visibility:hidden;transition:transform .35s,opacity .25s,visibility .35s}
+.fixo.v{opacity:1;visibility:visible}
+/* passos lado a lado: títulos e textos de baixo na mesma altura */
+.n-passos,.pgpassos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+.pgpassos{gap:0 6px}
+@supports(grid-template-rows:subgrid){.n-passos li,.pgpassos li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+</style>
 </body></html>
