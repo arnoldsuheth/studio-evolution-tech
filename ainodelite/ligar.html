@@ -22,7 +22,7 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
 .erro{color:#ff8a8a}
 .ok.erro{color:#ff8a8a;font-weight:700}
 #qr.vazio{width:auto;height:auto;background:none;padding:14px 16px;border:1px solid var(--linha);color:var(--txt);font-size:16px;line-height:1.4}
-.outro{margin-top:14px;background:none;border:1px solid var(--linha);color:var(--txt);font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;cursor:pointer}.outro:hover{border-color:var(--lj);color:var(--lj)}
+.outro{min-height:44px;margin-top:14px;background:none;border:1px solid var(--linha);color:var(--txt);font:600 14px system-ui,sans-serif;padding:10px 16px;border-radius:12px;cursor:pointer}.outro:hover{border-color:var(--lj);color:var(--lj)}
 .ligou{margin-top:14px;color:var(--vd);font-weight:700;font-size:17px}
 </style>
 <style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style>
@@ -34,7 +34,7 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
  <div id="qr"></div>
  <div class="passo"><b>Aponte a câmera do celular para o código</b>e o app já abre ligado a este PC.</div>
  <div class="cod">Sem câmera? Abra o app AI Node Lite e digite:<b id="cod">--- ---</b></div>
- <div class="vale" id="vale">O código vale 10 minutos. Para gerar outro: ícone <b>Ligar celular - AI Node Lite</b> na Área de Trabalho.</div>
+ <div class="vale" id="vale">O código vale 10 minutos. Para gerar outro, abra <b>Ligar celular</b> no menu Iniciar ou pelo ícone da Área de Trabalho do computador.</div>
  <button class="outro" id="outro" hidden>Gerar outro código</button>
  <div class="ligou" id="ligou" hidden></div>
  <div class="etapas"><span>Baixou</span><span>Instalou</span><span id="eChave">Chave ativa</span><span class="f">Falta só o celular</span></div>
@@ -45,7 +45,7 @@ h1{font-size:26px}h1 span{color:var(--lj)}.ok{color:var(--vd);font-weight:700;ma
 (()=>{const q=new URLSearchParams(location.search),c=(q.get('c')||'').replace(/\D/g,'');
  if(q.get('i')!=='1'){document.querySelector('h1').innerHTML='Ligar um <span>celular</span>';document.getElementById('ok').textContent='Use o código abaixo no celular';document.querySelector('.etapas').remove()}
  else if(q.get('k')!=='1'){document.getElementById('ok').textContent='Instalado. A chave você digita no app.';document.getElementById('ok').classList.add('sem');document.getElementById('eChave').remove()}
- if(c.length!==6){const ok=document.getElementById('ok');ok.textContent='Não encontramos o código';ok.classList.remove('sem');ok.classList.add('erro');const qr=document.getElementById('qr');qr.classList.add('vazio');qr.textContent='Para gerar um código novo, abra Ligar um celular no menu Iniciar do computador.';document.querySelector('.cod').hidden=true;document.querySelector('.passo').hidden=true;document.getElementById('vale').hidden=true;const et=document.querySelector('.etapas');if(et)et.remove();return}
+ if(c.length!==6){const ok=document.getElementById('ok');ok.textContent='Não encontramos o código';ok.classList.remove('sem');ok.classList.add('erro');const qr=document.getElementById('qr');qr.classList.add('vazio');qr.textContent='Para gerar um código novo, abra Ligar celular no menu Iniciar ou pelo ícone da Área de Trabalho do computador.';document.querySelector('.cod').hidden=true;document.querySelector('.passo').hidden=true;document.getElementById('vale').hidden=true;const et=document.querySelector('.etapas');if(et)et.remove();return}
  let atual='';
  function mostra(c){if(c===atual)return;atual=c;document.getElementById('cod').textContent=c.slice(0,3)+' '+c.slice(3);
   const link=new URL('./?codigo='+c,location.href).href;   // o app abre e liga sozinho com este código

@@ -43,7 +43,7 @@ p{color:#3b4047}p+p{margin-top:8px}
 <section id="apr" hidden>
  <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
  <div class="mono">PAGAMENTO APROVADO</div>
- <h1 id="aprT">Tudo certo! Bem-vindo ao AI Node Lite.</h1>
+ <h1 id="aprT">Tudo certo! Boas-vindas ao AI Node Lite.</h1>
  <div class="card"><small>SUA CHAVE DE LICENÇA</small><div class="chave" id="chave">AINL-····-····</div><small id="vence"></small>
   <button class="bt" id="copia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/></svg>Copiar a chave</button></div>
  <ol class="passos">
@@ -81,7 +81,7 @@ function mostra(id){['esp','apr','nao'].forEach(s=>$('#'+s).hidden=s!==id)}
 function aprovado(d){
  mostra('apr');
  try{const k='ainl_fbp_'+ref;if(!localStorage.getItem(k)){try{lnEv('pago',{ref:ref,valor:Number(d.valor)||null})}catch(_){};fbq('track','Purchase',{currency:'BRL',value:Number(d.valor)||(d.plano==='anual'?179:(d.plano==='suporte'?49.9:17.9)),content_name:d.plano||'mensal'});localStorage.setItem(k,'1')}}catch(_){}const c=d.codigo,link=INST+'?chave='+encodeURIComponent(c);
- const pn=(d.nome||'').split(' ')[0];if(pn)$('#aprT').textContent='Tudo certo, '+pn+'! Bem-vindo ao AI Node Lite.';
+ const pn=(d.nome||'').split(' ')[0];if(pn)$('#aprT').textContent='Tudo certo, '+pn+'! Boas-vindas ao AI Node Lite.';
  $('#chave').textContent=c;
  if(d.vence_em)$('#vence').textContent='VALE ATÉ '+d.vence_em.split('-').reverse().join('/');
  const txt='AI Node Lite\n\nSua chave: '+c+'\n\nAbra este link no computador (Windows) para instalar:\n'+link;
