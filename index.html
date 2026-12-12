@@ -28,6 +28,8 @@
         .numeros .vidro { padding: 14px 18px; border-radius: 16px; }
         .numeros b { display: block; font-size: 24px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
         .numeros span { font-size: 12px; color: var(--cinza); font-family: var(--mono); }
+        /* celular: selo do topo numa linha só, sem ponto pendurado */
+        @media (max-width: 420px) { .selo-topo { white-space: nowrap; font-size: 11px; letter-spacing: .06em; padding: 6px 10px; } }
         /* celular: os 3 números lado a lado */
         @media (max-width: 760px) { .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .numeros .vidro { padding: 12px 8px; } .numeros b { font-size: 16px; white-space: nowrap; } .numeros span { font-size: 11px; line-height: 1.35; display: block; } }
 
@@ -178,7 +180,7 @@
 <section class="capa" id="inicio">
 <div class="container">
 <div>
-<span class="etiqueta revelar">Estúdio de sites · ES&nbsp;e&nbsp;todo&nbsp;o&nbsp;Brasil</span>
+<span class="etiqueta revelar selo-topo">Estúdio de sites · ES e todo o Brasil</span>
 <h1 class="revelar" data-atraso=".1">Seu negócio no <span class="grad">próximo nível.</span></h1>
 <p class="linha-digitar revelar" data-atraso=".2">&gt; criamos <b data-digitar="sites que vendem|lojas virtuais|catálogos no celular|páginas de lançamento">sites que vendem</b></p>
 <p class="desc revelar" data-atraso=".3">Sites bonitos no celular, que levam o cliente direto pro seu WhatsApp. Feitos sob medida, com atendimento de gente de verdade.</p>
@@ -327,8 +329,12 @@ site.&lt;span class="k"&gt;google&lt;/span&gt;(&lt;span class="ok"&gt;true&lt;/s
 <span>© 2026 Studio Evolution Tech · Espírito Santo, Brasil</span>
 </div>
 </footer>
-<a aria-label="Fale com a gente" class="whats" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech%20e%20quero%20um%20or%C3%A7amento." rel="noopener" target="_blank">Fale com a gente</a>
+<a aria-label="Fale conosco" class="whats" href="https://wa.me/5527999998911?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Studio%20Evolution%20Tech%20e%20quero%20um%20or%C3%A7amento." rel="noopener" target="_blank">Fale conosco</a>
 <script src="efeitos.js?v=2"></script>
+<script>
+/* botão "Fale conosco": some quando a pessoa rola para baixo (para não cobrir o texto) e volta quando ela sobe */
+(function(){var b=document.querySelector('.whats');if(!b)return;var y=scrollY;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('some',n>y&&n>200);y=n},{passive:true})})();
+</script>
 <script>
         /* a linha do tempo acende quando aparece */
         new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); o.disconnect(); } }), { threshold: .4 }).observe(document.querySelector('.linha-tempo'));

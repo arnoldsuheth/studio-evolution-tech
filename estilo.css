@@ -85,7 +85,8 @@ main, header, footer { position: relative; z-index: 2; }
 .topo .botao { padding: 11px 18px; font-size: 13px; gap: 0; min-height: 44px; }
 
 /* ===== CONTATO FLUTUANTE (texto, sem ícone) ===== */
-.whats { position: fixed; right: 20px; bottom: 20px; z-index: 60; min-height: 48px; padding: 0 22px; border-radius: 999px; background: linear-gradient(120deg, var(--ciano), var(--azul2)); color: #04112B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 0 10px 30px rgba(34, 211, 238, .35); }
+.whats { position: fixed; right: 16px; bottom: 16px; z-index: 60; min-height: 44px; padding: 0 16px; border-radius: 999px; background: linear-gradient(120deg, var(--ciano), var(--azul2)); color: #04112B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 0 8px 24px rgba(34, 211, 238, .35); transition: transform .3s, opacity .3s; }
+.whats.some { transform: translateY(140%); opacity: 0; pointer-events: none; }
 .whats:hover { box-shadow: 0 0 30px rgba(34, 211, 238, .6); }
 
 /* ===== SEÇÕES ===== */
