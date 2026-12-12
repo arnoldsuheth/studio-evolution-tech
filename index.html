@@ -333,7 +333,14 @@ site.&lt;span class="k"&gt;google&lt;/span&gt;(&lt;span class="ok"&gt;true&lt;/s
 <script src="efeitos.js?v=2"></script>
 <script>
 /* botão "Fale conosco": some quando a pessoa rola para baixo (para não cobrir o texto) e volta quando ela sobe */
-(function(){var b=document.querySelector('.whats');if(!b)return;var y=scrollY;addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;b.classList.toggle('some',n>y&&n>200);y=n},{passive:true})})();
+(function(){var b=document.querySelector('.whats'),capa=document.querySelector('.capa');if(!b)return;var y=scrollY,desce=false,topo=true;
+ /* no PC: também some quando ficaria em cima de um cartão (preços, portfólio), para dar folga */
+ var cards=[].slice.call(document.querySelectorAll('.vidro,.pacote'));
+ function cobre(){if(innerWidth<761)return false;var x1=innerWidth-24-b.offsetWidth-12,y1=innerHeight-24-b.offsetHeight-12;return cards.some(function(c){var r=c.getBoundingClientRect();return r.right>x1&&r.bottom>y1&&r.top<innerHeight&&r.left<innerWidth})}
+ function ve(){b.classList.toggle('some',topo||desce||cobre())}
+ /* escondido enquanto o topo (capa) aparece na tela, para não cobrir os cartões dela */
+ if(capa&&'IntersectionObserver' in window)new IntersectionObserver(function(es){topo=es[0].isIntersecting;ve()}).observe(capa);else topo=false;
+ addEventListener('scroll',function(){var n=scrollY;if(Math.abs(n-y)<8)return;desce=n>y&&n>200;y=n;ve()},{passive:true});addEventListener('resize',ve);ve()})();
 </script>
 <script>
         /* a linha do tempo acende quando aparece */

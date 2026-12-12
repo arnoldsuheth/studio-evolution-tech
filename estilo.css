@@ -87,6 +87,7 @@ main, header, footer { position: relative; z-index: 2; }
 /* ===== CONTATO FLUTUANTE (texto, sem ícone) ===== */
 .whats { position: fixed; right: 16px; bottom: 16px; z-index: 60; min-height: 44px; padding: 0 16px; border-radius: 999px; background: linear-gradient(120deg, var(--ciano), var(--azul2)); color: #04112B; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; text-decoration: none; box-shadow: 0 8px 24px rgba(34, 211, 238, .35); transition: transform .3s, opacity .3s; }
 .whats.some { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (min-width: 761px) { .whats { right: 24px; bottom: 24px; } }
 .whats:hover { box-shadow: 0 0 30px rgba(34, 211, 238, .6); }
 
 /* ===== SEÇÕES ===== */
@@ -122,6 +123,7 @@ h2 .grad, h1 .grad { background: linear-gradient(90deg, var(--ciano), var(--azul
     .menu { display: none; }
     section { padding: 80px 0; }
     .topo .botao span { display: none; }
+    .topo .botao { margin-left: auto; }
     .cursor-luz { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
