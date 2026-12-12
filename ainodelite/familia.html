@@ -523,6 +523,8 @@ footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
 footer .lks{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px}footer .lks a{margin:0}
 a.feito span .sep{display:none}a.feito span .site{display:block}
 .top .fab{min-height:44px}
-#fechaPl{min-width:44px;min-height:44px}#pgn,#pgw{min-height:44px}
+/* faixa entre o cabeçalho e a barra do preço: fundo da página, sem texto fatiado aparecendo */
+.fixo::before{content:'';position:absolute;z-index:-1;left:-8px;right:-8px;top:-14px;height:calc(14px + 50%);background:var(--fundo)}
+#fechaPl{min-width:44px!important;min-height:44px!important;width:44px;height:44px}#pgn,#pgw{min-height:44px}
 </style>
 </body></html>

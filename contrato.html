@@ -185,7 +185,7 @@
 
             ${cl('Dos valores e do pagamento')}
             <table>
-                <tr><td>Site ${s.nome}${gratis ? ' (cortesia do plano Premium)' : ''}</td><td>${gratis ? 'R$ 0,00' : real(s.preco)}</td></tr>
+                <tr><td>${/^Site /.test(s.nome) ? '' : 'Site '}${s.nome}${gratis ? ' (cortesia do plano Premium)' : ''}</td><td>${gratis ? 'R$ 0,00' : real(s.preco)}</td></tr>
                 ${ad ? `<tr><td>Adicionais${adDesc ? ': ' + adDesc : ''}</td><td>${real(ad)}</td></tr>` : ''}
                 <tr><td><b>Total da criação do site</b></td><td><b>${real(total)}</b></td></tr>
                 ${temPlano ? `<tr><td>Manutenção mensal · plano ${p.nome}</td><td>${real(p.preco)}/mês</td></tr>` : ''}

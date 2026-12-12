@@ -269,7 +269,11 @@ async function rpc(f,a){const r=await fetch(URL_RPC+f,{method:'POST',headers:{ap
 function aviso(t){const e=$('#toast');e.textContent=t;e.classList.add('v');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('v'),2800)}
 function mostra(id){['criar','login','painel'].forEach(x=>$('#'+x).hidden=x!==id);$('#acoes').hidden=id!=='painel'}
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function quando(iso){if(!iso)return'ainda não';const d=new Date(iso),h=new Date(),hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===h.toDateString()?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+hh}
+function quando(iso){if(!iso)return'ainda não';const d=new Date(iso),hh=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(d)===new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date())?'hoje '+hh:d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})+' '+hh}
+/* Datas sempre no horário de Brasília (America/Sao_Paulo), nunca em UTC: depois das 21h o UTC já é o dia seguinte */
+const FUSO='America/Sao_Paulo';
+const diaSP=d=>new Intl.DateTimeFormat('en-CA',{timeZone:FUSO,year:'numeric',month:'2-digit',day:'2-digit'}).format(d?new Date(d):new Date());
+const isoDia=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const dataBR=s=>s?s.split('-').reverse().join('/'):'';const gb=b=>(b/1073741824).toFixed(0);
 /* Saudação pelo horário de quem envia */
 function ola(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite'}
@@ -304,7 +308,7 @@ function montaClientes(){const pcs=dados.pcs||[],ks=dados.chaves||[],vs=dados.ve
   if(c.parado)c.tag=[k&&!k.ativa?'pausada':k?'vencida':'pausado','vm'];
   else if(c.vencendo)c.tag=['vence '+dataBR(k.vence_em).slice(0,5),'am'];
   else if(c.on)c.tag=['ligado','vd'];
-  else if(c.criado&&new Date(c.criado).toDateString()===ag.toDateString())c.tag=['novo hoje','vd'];
+  else if(c.criado&&diaSP(c.criado)===diaSP(dados.agora))c.tag=['novo hoje','vd'];
   else if(!c.pcs.length)c.tag=['instalando',''];
   else if(c.sumido>=3)c.tag=['sumido '+c.sumido+' dias',''];
   else c.tag=['desligado',''];
@@ -313,7 +317,7 @@ function montaClientes(){const pcs=dados.pcs||[],ks=dados.chaves||[],vs=dados.ve
 function desenha(){montaClientes();desInicio();desClientes();desVendas();desenhaChaves();desenhaPlano();if(abaAtual==='aFicha'&&fichaId)desFicha()}
 /* ---------- Início ---------- */
 function desInicio(){const hoje=dados.hoje,[a,m]=hoje.split('-').map(Number),vs=(dados.vendas||[]).filter(v=>v.status==='aprovada'&&v.aprovado_em);
- const doMes=(ano,mes)=>vs.filter(v=>{const d=new Date(v.aprovado_em);return d.getFullYear()===ano&&d.getMonth()+1===mes});
+ const doMes=(ano,mes)=>vs.filter(v=>diaSP(v.aprovado_em).slice(0,7)===ano+'-'+String(mes).padStart(2,'0'));
  const este=doMes(a,m),ant=m===1?doMes(a-1,12):doMes(a,m-1),tot=este.reduce((s,v)=>s+ +v.valor,0),totA=ant.reduce((s,v)=>s+ +v.valor,0),dif=tot-totA;
  $('#iMes').textContent=MESES[m-1];$('#iValor').textContent=real(tot);
  /* compara com o mês passado só quando os dois meses têm valor */
@@ -363,7 +367,7 @@ async function pixDecide(v,a){const nome=v.cliente_nome||'cliente';
    Pix aguardando (últimos 30 dias) + cartão aberto e não pago (últimos 7 dias). */
 function pixAguardando(){return (dados.vendas||[]).filter(v=>v.status==='pix_aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<30*864e5)}
 function cartaoAguardando(){return (dados.vendas||[]).filter(v=>!v.teste&&v.status==='aguardando'&&new Date(dados.agora)-new Date(v.criado_em)<7*864e5)}
-const diaMenos=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)};
+const diaMenos=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-n);return isoDia(x)};
 /* ---------- Clientes ---------- */
 function desClientes(){$('#fT').textContent=CL.length;$('#fL').textContent=CL.filter(c=>c.on).length;$('#fV').textContent=CL.filter(c=>c.vencendo).length;$('#fP').textContent=CL.filter(c=>c.parado).length;
  const vis=CL.filter(c=>(filtro==='ligados'?c.on:filtro==='vencendo'?c.vencendo:filtro==='pausados'?c.parado:true)&&(!busca||(c.nome+' '+(c.chave?.codigo||'')+' '+c.pcs.map(p=>p.nome+' '+(p.obs||'')).join(' ')).toLowerCase().includes(busca)));
@@ -404,7 +408,7 @@ async function linkRenovar(c){const b=$('#fLink');if(b.disabled)return;b.disable
   zap(c.whats||r.whats,txt)}catch(e){aviso('Sem conexão.')}finally{b.disabled=false;b.textContent='Link para renovar'}}
 /* ---------- Vendas ---------- */
 function desVendas(){const vs=dados.vendas||[],pagas=vs.filter(v=>v.status==='aprovada'&&v.aprovado_em),hoje=dados.hoje,[a,m]=hoje.split('-').map(Number);
- const doMes=(ano,mes)=>pagas.filter(v=>{const d=new Date(v.aprovado_em);return d.getFullYear()===ano&&d.getMonth()+1===mes});
+ const doMes=(ano,mes)=>pagas.filter(v=>diaSP(v.aprovado_em).slice(0,7)===ano+'-'+String(mes).padStart(2,'0'));
  const e=doMes(a,m),p=m===1?doMes(a-1,12):doMes(a,m-1),sm=l=>l.reduce((s,v)=>s+ +v.valor,0);
  $('#vMes').textContent=real(sm(e));$('#vMesN').textContent=e.length+' pagamento'+(e.length===1?'':'s');$('#vAnt').textContent=real(sm(p));$('#vAntN').textContent=p.length+' pagamento'+(p.length===1?'':'s');
  const ass=new Set(pagas.filter(v=>v.assinatura).map(v=>v.chave_id));$('#vAss').textContent=ass.size;
@@ -422,7 +426,7 @@ async function mudaPc(id,ativo,obs){try{const r=await rpc('lite_admin_pc',{p_sen
 let kPlano={v:'Pessoal',l:1},kPer={m:1};
 $$('#kPlano button').forEach(b=>b.onclick=()=>{$$('#kPlano button').forEach(x=>x.classList.toggle('a',x===b));kPlano={v:b.dataset.v,l:+b.dataset.l}});
 $$('#kPer button').forEach(b=>b.onclick=()=>{$$('#kPer button').forEach(x=>x.classList.toggle('a',x===b));kPer=b.dataset.d?{d:+b.dataset.d}:{m:+b.dataset.m}});
-function soma(base,per){const d=base?new Date(base+'T12:00:00'):new Date();if(per.d)d.setDate(d.getDate()+per.d);else d.setMonth(d.getMonth()+per.m);return d.toISOString().slice(0,10)}
+function soma(base,per){const d=new Date((base||diaSP())+'T12:00:00');if(per.d)d.setDate(d.getDate()+per.d);else d.setMonth(d.getMonth()+per.m);return isoDia(d)}
 const msgChave=(nome,c)=>`${ola()}${nome?', '+nome.split(' ')[0]:''}! Sua chave do AI Node Lite: *${c.codigo}* (plano ${c.plano}, vale até ${dataBR(c.vence_em)}).\nInstale por aqui (a chave já vai junto): ${INSTALAR}?chave=${c.codigo}\nQualquer dúvida, é só me chamar.`;
 let ultima=null;
 $('#bGerar').onclick=async()=>{const nome=$('#kNome').value.trim();if(!nome){aviso('Escreva o nome do cliente.');$('#kNome').focus();return}
@@ -546,7 +550,7 @@ const rs=v=>'R$ '+Number(v||0).toFixed(2).replace('.',','),nm=v=>String(v).repla
 const plural=(n,um,varios)=>n+' '+(n===1?um:varios);
 /* Campanha de vendas: barra de dias, números do contador do site (D) e números da Meta */
 function desenhaCampanha(D){const C=CONF_ANUNCIOS.campanha,dt=x=>x.slice(8,10)+'/'+x.slice(5,7);
- const total=diasEntre(C.fim,C.inicio),hojeS=new Date().toISOString().slice(0,10),passou=diasEntre(hojeS,C.inicio)+1;
+ const total=diasEntre(C.fim,C.inicio),hojeS=diaSP(),passou=diasEntre(hojeS,C.inicio)+1;
  const dn=Math.min(total,Math.max(1,passou)),acabou=hojeS>C.fim,falta=total-dn;
  $('#cNome').textContent=C.nome;$('#cSub').textContent=C.sub+' · '+rs(C.orcamento).replace(',00','')+' no total';$('#cIni').textContent=dt(C.inicio);$('#cFim').textContent=dt(C.fim);
  $('#cDd').innerHTML=Array.from({length:total},(_,i)=>'<i'+(acabou||i<dn?' class="f"':'')+'></i>').join('');
