@@ -5,9 +5,18 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 $Tipos = [ordered]@{
   'Fotos'='.jpg','.jpeg','.png','.gif','.webp','.heic','.bmp'; 'PDFs'='.pdf'
   'Documentos'='.doc','.docx','.txt','.odt','.rtf','.ppt','.pptx'; 'Planilhas'='.xls','.xlsx','.csv','.ods'
-  'Videos'='.mp4','.mov','.avi','.mkv','.wmv'; 'Musicas'='.mp3','.wav','.m4a','.ogg'
+  'Vídeos'='.mp4','.mov','.avi','.mkv','.wmv'; 'Músicas'='.mp3','.wav','.m4a','.ogg'
   'Compactados'='.zip','.rar','.7z'; 'Instaladores'='.exe','.msi'
 }
+# Nomes sem acento que as versões antigas criavam: se a pasta antiga já existe, ela continua sendo usada (não nasce uma pasta repetida ao lado)
+$NomeAntigo = @{ 'Vídeos'='Videos'; 'Músicas'='Musicas' }
+function PastaDoTipo($pasta,$tipo){
+  if($NomeAntigo.ContainsKey($tipo)){ $velha = Join-Path $pasta $NomeAntigo[$tipo]; if(Test-Path -LiteralPath $velha -PathType Container){ return $velha } }
+  Join-Path $pasta $tipo
+}
+# Nome das pastas do Windows em português (no disco elas se chamam Desktop, Documents...)
+$NomePt = @{ 'Desktop'='Área de Trabalho'; 'Documents'='Documentos'; 'Pictures'='Imagens'; 'Videos'='Vídeos'; 'Music'='Músicas'; 'Downloads'='Downloads' }
+function NomeEmPt($n){ if($NomePt.ContainsKey([string]$n)){ $NomePt[[string]$n] }else{ $n } }
 function Tamanho($b){ if($b -ge 1GB){'{0:N1} GB' -f ($b/1GB)}elseif($b -ge 1MB){'{0:N0} MB' -f ($b/1MB)}else{'{0:N0} KB' -f ($b/1KB)} }
 function ParaLixeira($c){ [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($c,'OnlyErrorDialogs','SendToRecycleBin') }
 function PastaDownloads { Join-Path $env:USERPROFILE 'Downloads' }
@@ -50,27 +59,41 @@ function Acao-checkup {
   $l += "Temporários para limpar: " + (Tamanho $tmp)
   $l += "Arquivos soltos em Downloads: $solto"
   $l += "Programas que abrem com o Windows: $ini"
-  $l += "Ligado há: {0} dia(s) e {1} hora(s)" -f $lig.Days,$lig.Hours
+  $l += "Ligado há: {0} e {1}" -f (Plural $lig.Days 'dia' 'dias'),(Plural $lig.Hours 'hora' 'horas')
   if($lig.Days -ge 7){ $l += "Dica: reinicie o PC, faz bem para a velocidade." }
   $l -join "`n"
 }
-# Limpar temporários (mais de 2 dias) -> Lixeira
-function Acao-limpartemp {
-  # os maiores primeiro (libera mais espaço logo); no máximo 2 minutos por vez; para se o celular pedir
-  if(PcDeEmpresa){ return $MsgEmpresa }
-  if(-not $env:TEMP -or -not $env:TEMP.StartsWith($env:LOCALAPPDATA)){ return 'A pasta de temporários deste PC está fora do padrão. Por segurança, nada foi feito.' }
+# Limpar temporários (mais de 2 dias) -> Lixeira. Usado pelo botão Limpar o PC (e pelo Deixar o PC em dia).
+# Proteções: não roda em PC de empresa, só se a pasta TEMP estiver dentro do usuário, não entra em atalhos de pasta,
+# pula arquivos em uso, vai para a Lixeira (dá para restaurar), no máximo 2 minutos por vez e para se o celular pedir.
+function TempValido { $env:TEMP -and $env:LOCALAPPDATA -and $env:TEMP.StartsWith($env:LOCALAPPDATA,[StringComparison]::OrdinalIgnoreCase) }
+function TempAntigos { if(TempValido){ @(ArquivosSeguros $env:TEMP | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-2) }) }else{ @() } }
+function LimparTemp {
+  $r = [pscustomobject]@{ n=0; b=[int64]0; parou=$false; tempo=$false; fora=$false }
+  if(-not (TempValido)){ $r.fora = $true; return $r }
   $inicio = Get-Date
-  $arqs = ArquivosSeguros $env:TEMP | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-2) } | Sort-Object Length -Descending
-  $n=0; $b=0; $parou=$false; $tempo=$false
-  foreach($a in $arqs){
-    if(Lite-DevoParar){ $parou=$true; break }
-    if(((Get-Date) - $inicio).TotalSeconds -gt 120){ $tempo=$true; break }
-    try{ $t=$a.Length; ParaLixeira $a.FullName; $n++; $b+=$t }catch{}
+  foreach($a in @(TempAntigos | Sort-Object Length -Descending)){   # os maiores primeiro (libera mais espaço logo)
+    if(Lite-DevoParar){ $r.parou=$true; break }
+    if(((Get-Date) - $inicio).TotalSeconds -gt 120){ $r.tempo=$true; break }
+    try{ $t=$a.Length; ParaLixeira $a.FullName; $r.n++; $r.b+=$t }catch{}   # em uso: pula
   }
-  $msg = "$n arquivos temporários foram para a Lixeira ({0})." -f (Tamanho $b)
-  if($parou){ return "Parado a seu pedido. " + $msg }
-  if($tempo){ return $msg + " Ainda tem mais: toque em Limpar de novo para continuar." }
+  $r
+}
+function Acao-limpartemp {
+  if(PcDeEmpresa){ return $MsgEmpresa }
+  $r = LimparTemp
+  if($r.fora){ return 'A pasta de temporários deste PC está fora do padrão. Por segurança, nada foi feito.' }
+  $msg = (Plural $r.n 'arquivo temporário foi' 'arquivos temporários foram') + (" para a Lixeira ({0})." -f (Tamanho $r.b))
+  if($r.parou){ return "Parado a seu pedido. " + $msg }
+  if($r.tempo){ return $msg + " Ainda tem mais: toque em Limpar de novo para continuar." }
   $msg + " Arquivos em uso foram pulados."
+}
+# Parte dos temporários no resumo do Limpar (vai entre parênteses, por isso sem parênteses dentro)
+function ResumoTemp($r){
+  if($r.fora){ return 'temporários: pasta fora do padrão, não mexi' }
+  $t = if($r.n -eq 0){ 'nenhum temporário antigo para a Lixeira' }else{ (Plural $r.n 'temporário antigo' 'temporários antigos') + ', ' + (Tamanho $r.b) + ', ' + $(if($r.n -eq 1){'foi'}else{'foram'}) + ' para a Lixeira' }
+  if($r.tempo){ $t += '; ainda tem mais, toque em Limpar de novo' }
+  $t
 }
 # Esvaziar a Lixeira (o app avisa antes que não tem volta)
 function Acao-lixeira {
@@ -83,18 +106,20 @@ function Acao-lixeira {
 function Arrumar($pasta,$nome){
   if(PcDeEmpresa){ return $MsgEmpresa }
   $arqs = Get-ChildItem -LiteralPath $pasta -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -notin '.lnk','.url','.ini' -and $_.LastWriteTime -lt (Get-Date).AddMinutes(-10) }
-  if(-not $arqs){ return "$nome já estava arrumado." }
-  $reg = Join-Path $LiteLogs ("arrumar-{0}-{1:yyyyMMdd-HHmmss}.csv" -f $nome,(Get-Date))
+  if(-not $arqs){ if($nome -eq 'Área de Trabalho'){ return 'Área de Trabalho já estava arrumada.' }; return "A pasta $nome já estava arrumada." }
+  $reg = Join-Path $LiteLogs ("arrumar-{0}-{1:yyyyMMdd-HHmmss}.csv" -f ($nome -replace '[^\w-]','_'),(Get-Date))
   $lista=@(); $pastas=@{}
   foreach($a in $arqs){
     if(Lite-DevoParar){ break }
     $dn='Outros'; foreach($t in $Tipos.Keys){ if($Tipos[$t] -contains $a.Extension.ToLower()){ $dn=$t; break } }
-    $dest = Join-Path $pasta $dn; New-Item -ItemType Directory -Force -Path $dest | Out-Null
+    # -LiteralPath e CreateDirectory: nomes com [ ] (ex.: "Foto [1].jpg") são tratados como nome, não como curinga
+    $dest = PastaDoTipo $pasta $dn; [IO.Directory]::CreateDirectory($dest) | Out-Null
     $novo = Join-Path $dest $a.Name; $i=1
-    while(Test-Path $novo){ $novo = Join-Path $dest ("{0} ({1}){2}" -f $a.BaseName,$i,$a.Extension); $i++ }
-    try{ Move-Item $a.FullName $novo -ErrorAction Stop; $lista += [pscustomobject]@{De=$a.FullName;Para=$novo}; $pastas[$dn]=1 }catch{}
+    while(Test-Path -LiteralPath $novo){ $novo = Join-Path $dest ("{0} ({1}){2}" -f $a.BaseName,$i,$a.Extension); $i++ }
+    try{ Move-Item -LiteralPath $a.FullName -Destination $novo -ErrorAction Stop; $lista += [pscustomobject]@{De=$a.FullName;Para=$novo}; $pastas[(Split-Path $dest -Leaf)]=1 }catch{}
   }
-  $lista | Export-Csv $reg -NoTypeInformation -Encoding UTF8
+  if(-not $lista){ return 'Nenhum arquivo pôde ser movido agora (podem estar abertos). Nada foi mudado.' }
+  $lista | Export-Csv -LiteralPath $reg -NoTypeInformation -Encoding UTF8
   $np = if($pastas.Count -eq 1){'1 pasta'}else{"$($pastas.Count) pastas"}
   $na = if($lista.Count -eq 1){'1 arquivo organizado'}else{"$($lista.Count) arquivos organizados"}
   "{0} em {1}: {2}. Dá para desfazer." -f $na,$np,(($pastas.Keys | Sort-Object) -join ', ')
@@ -137,15 +162,15 @@ function OrdenarIconesMesa {
   try{ if(-not ('AINL.Mesa' -as [type])){ Add-Type -TypeDefinition $CodigoMesa -ErrorAction Stop }; return ([AINL.Mesa]::OrdenarPorTipo() -eq 0) }catch{ Lite-Log ('ordenar ícones: ' + $_.Exception.Message); return $false }
 }
 function Acao-mesa {
-  $msg = Arrumar ([Environment]::GetFolderPath('Desktop')) 'Area de Trabalho'
+  $msg = Arrumar ([Environment]::GetFolderPath('Desktop')) 'Área de Trabalho'
   if(OrdenarIconesMesa){ $msg += ' Os ícones da Área de Trabalho foram colocados em ordem por tipo.' }
   $msg
 }
 function Acao-desfazer {
   $ult = Get-ChildItem $LiteLogs -Filter 'arrumar-*.csv' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if(-not $ult){ return 'Não há arrumação para desfazer.' }
-  $n=0; Import-Csv $ult.FullName | ForEach-Object { if(Test-Path $_.Para){ try{ Move-Item $_.Para $_.De -ErrorAction Stop; $n++ }catch{} } }
-  Rename-Item $ult.FullName ($ult.Name + '.desfeito')
+  $n=0; Import-Csv -LiteralPath $ult.FullName | ForEach-Object { if(Test-Path -LiteralPath $_.Para){ try{ Move-Item -LiteralPath $_.Para -Destination $_.De -ErrorAction Stop; $n++ }catch{} } }
+  Rename-Item -LiteralPath $ult.FullName -NewName ($ult.Name + '.desfeito')
   if($n -eq 1){'1 arquivo voltou para o lugar de antes.'}else{"$n arquivos voltaram para o lugar de antes."}
 }
 function Acao-duplicados {
@@ -185,7 +210,7 @@ function Acao-espaco {
   foreach($p in PastasDoUsuario){
     if(Lite-DevoParar){ return 'Parado a seu pedido.' }
     $b = 0; foreach($a in (ArquivosSeguros $p)){ $b += $a.Length; if(((Get-Date)-$inicio).TotalSeconds -gt 150){ break } }
-    $l += [pscustomobject]@{ Nome = Split-Path $p -Leaf; B = $b }
+    $l += [pscustomobject]@{ Nome = NomeEmPt (Split-Path $p -Leaf); B = $b }
   }
   $d = Get-PSDrive C
   $txt = @("Disco: {0} livres de {1}" -f (Tamanho $d.Free),(Tamanho ($d.Used+$d.Free)), '')
@@ -228,7 +253,7 @@ function Acao-atualizacoes {
     while($j.State -eq 'Running'){ if((Lite-DevoParar) -or ((Get-Date)-$ini).TotalSeconds -gt 300){ Stop-Job $j; Remove-Job $j -Force; return 'Parei a conferência (demorou demais ou você pediu). Nada foi instalado.' }; Start-Sleep 2 }
     $t = @(Receive-Job $j); Remove-Job $j -Force
     if($t.Count -eq 0){ return 'O Windows está em dia. Nenhuma atualização pendente.' }
-    (@("$($t.Count) atualização(ões) esperando:") + ($t | Select-Object -First 6) + @('','Para instalar: Configurações > Windows Update. Nada foi instalado.')) -join "`n"
+    (@(((Plural $t.Count 'atualização esperando' 'atualizações esperando') + ':')) + ($t | Select-Object -First 6) + @('','Para instalar: Configurações > Windows Update. Nada foi instalado.')) -join "`n"
   }catch{ 'Não consegui conferir as atualizações agora.' }
 }
 # Verificar vírus: verificação rápida do antivírus do próprio Windows
@@ -245,13 +270,13 @@ function Acao-virus {
       while(-not $pr.HasExited){ if(Lite-DevoParar){ try{ $pr.Kill() }catch{}; return 'Verificação parada a seu pedido.' }; Start-Sleep 3 }
       if($pr.ExitCode -ne 0 -and $pr.ExitCode -ne 2){ return 'O antivírus do Windows não deixou começar a verificação por aqui. Abra "Segurança do Windows" no PC e toque em Verificação rápida.' }
       $min = [math]::Max(1,[math]::Round(((Get-Date)-$ini).TotalMinutes))
-      if($pr.ExitCode -eq 2){ return "Verificação concluída em $min min: o antivírus encontrou algo e já está cuidando. Abra 'Segurança do Windows' no PC para ver." }
+      if($pr.ExitCode -eq 2){ return "Atenção: o antivírus encontrou ameaça e já está cuidando (verificação de $min min). Abra 'Segurança do Windows' no PC para ver." }
       return "Verificação rápida concluída em $min min. Nenhuma ameaça encontrada."
     }
     $ach = @(Get-MpThreatDetection -ErrorAction SilentlyContinue | Where-Object { $_.InitialDetectionTime -ge $ini })
     $min = [math]::Max(1,[math]::Round(((Get-Date)-$ini).TotalMinutes))
     if($ach.Count -eq 0){ "Verificação rápida concluída em $min min. Nenhuma ameaça encontrada." }
-    else{ "Verificação concluída: $($ach.Count) ameaça(s) encontrada(s). O antivírus do Windows já está cuidando. Abra 'Segurança do Windows' no PC para ver." }
+    else{ "Atenção: " + (Plural $ach.Count 'ameaça encontrada' 'ameaças encontradas') + ". O antivírus do Windows já está cuidando. Abra 'Segurança do Windows' no PC para ver." }
   }catch{ 'Não consegui iniciar a verificação agora.' }
 }
 
@@ -265,7 +290,8 @@ function PastaDrive {
     if($u.DisplayRoot -like '\\*'){ continue }
     foreach($n in 'Meu Drive','My Drive'){ $m = Join-Path $u.Root $n; if(Test-Path -LiteralPath $m){ return $m } }
   }
-  $m = Join-Path $env:USERPROFILE 'Google Drive'; if(Test-Path -LiteralPath $m){ return $m }
+  # modo espelho do Google Drive: a pasta fica dentro do usuário (C:\Users\nome\Meu Drive ou My Drive)
+  foreach($n in 'Meu Drive','My Drive','Google Drive'){ $m = Join-Path $env:USERPROFILE $n; if(Test-Path -LiteralPath $m -PathType Container){ return $m } }
   $null
 }
 function PastasPermitidas { @(@(PastasDoUsuario) + @(PastaDrive)) | Where-Object { $_ } }
@@ -298,7 +324,17 @@ function ListaPastas {
   $l | Select-Object -First 160
 }
 # Resposta de prévia: o celular mostra a lista e o botão "Pode fazer"
-function Previa($titulo,$linhas,$itens,$nota,$ok){ 'PREVIA ' + (@{ t=$titulo; l=@($linhas); i=@($itens); n=$nota; b=$ok } | ConvertTo-Json -Compress -Depth 6) }
+function Previa($titulo,$linhas,$itens,$nota,$ok){
+  # a prévia tem limite de tamanho no servidor: se a lista for grande, mostra os primeiros e avisa quantos ficaram de fora
+  $its = @($itens); $total = $its.Count; $n = $nota
+  do{
+    $j = @{ t=$titulo; l=@($linhas); i=@($its); n=$n; b=$ok } | ConvertTo-Json -Compress -Depth 6
+    if($j.Length -le 19000){ break }
+    $its = @($its | Select-Object -First ([math]::Max(0,[math]::Floor($its.Count * 0.8))))
+    $n = "$nota Mostrando os primeiros $($its.Count) de $total. Rode de novo depois para ver o resto."
+  }while($its.Count -gt 0)
+  'PREVIA ' + $j
+}
 function Linha($r,$v){ @{ r=$r; v=$v } }
 function Item($id,$t,$s,$m){ @{ id=$id; t=$t; s=$s; m=[bool]$m } }
 function Modo { if($LiteArgs -and $LiteArgs.modo -eq 'fazer'){ 'fazer' }else{ 'previa' } }
@@ -309,12 +345,12 @@ function MoverComRegistro($pares,$nome){
   $feitos = @()
   foreach($p in $pares){
     if(Lite-DevoParar){ break }
-    New-Item -ItemType Directory -Force -Path (Split-Path $p.Para) | Out-Null
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($p.Para)) | Out-Null
     $novo = $p.Para; $i = 1
-    while(Test-Path -LiteralPath $novo){ $novo = Join-Path (Split-Path $p.Para) ("{0} ({1}){2}" -f [IO.Path]::GetFileNameWithoutExtension($p.Para),$i,[IO.Path]::GetExtension($p.Para)); $i++ }
+    while(Test-Path -LiteralPath $novo){ $novo = Join-Path ([IO.Path]::GetDirectoryName($p.Para)) ("{0} ({1}){2}" -f [IO.Path]::GetFileNameWithoutExtension($p.Para),$i,[IO.Path]::GetExtension($p.Para)); $i++ }
     try{ Move-Item -LiteralPath $p.De -Destination $novo -ErrorAction Stop; $feitos += [pscustomobject]@{ De=$p.De; Para=$novo } }catch{}
   }
-  if($feitos){ $feitos | Export-Csv $reg -NoTypeInformation -Encoding UTF8 }
+  if($feitos){ $feitos | Export-Csv -LiteralPath $reg -NoTypeInformation -Encoding UTF8 }
   $feitos.Count
 }
 function SemPasta { 'Essa pasta não pode ser usada (fora das suas pastas, na rede ou não existe). Nada foi feito.' }
@@ -357,7 +393,7 @@ function Acao-zip {
 function Acao-fotos {
   $pasta = PastaValida $LiteArgs.pasta; if(-not $pasta){ return SemPasta }
   if(PcDeEmpresa){ return $MsgEmpresa }
-  $fotos = @(Get-ChildItem -LiteralPath $pasta -File -ErrorAction SilentlyContinue | Where-Object { $Tipos['Fotos'] -contains $_.Extension.ToLower() -or $Tipos['Videos'] -contains $_.Extension.ToLower() })
+  $fotos = @(Get-ChildItem -LiteralPath $pasta -File -ErrorAction SilentlyContinue | Where-Object { $Tipos['Fotos'] -contains $_.Extension.ToLower() -or $Tipos['Vídeos'] -contains $_.Extension.ToLower() })
   if(-not $fotos){ return 'Nenhuma foto ou vídeo solto nesta pasta.' }
   $alvo = Join-Path $pasta 'Fotos por data'
   $pares = $fotos | ForEach-Object { $d = $_.LastWriteTime; @{ De=$_.FullName; Para=(Join-Path $alvo ("{0}\{1:00} - {2}\{3}" -f $d.Year,$d.Month,$Meses[$d.Month-1],$_.Name)); G=("{0} {1}" -f $Meses[$d.Month-1],$d.Year) } }
@@ -398,11 +434,13 @@ function Acao-instaladores {
 }
 # Limpeza do Windows (0.5): só as categorias seguras da Limpeza de Disco oficial
 $CategoriasSeguras = 'Temporary Internet Files','Thumbnail Cache','Windows Error Reporting Files','Delivery Optimization Files','Update Cleanup','Temporary Setup Files','Old ChkDsk Files','D3D Shader Cache','Setup Log Files','System error memory dump files','System error minidump files'
+# Linha da prévia do Limpar: quanto de temporário antigo vai para a Lixeira
+function LinhaTemp { if(-not (TempValido)){ return Linha 'Temporários' 'pasta fora do padrão: não mexe' }; $t = @(TempAntigos); Linha 'Temporários com mais de 2 dias (vão para a Lixeira)' ((Plural $t.Count 'arquivo' 'arquivos') + ' · ' + (Tamanho (($t | Measure-Object Length -Sum).Sum))) }
 function SouAdmin { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }
 # Sem permissão de administrador: limpa só caches do próprio usuário que o Windows recria sozinho
 $CachesUsuario = @('Microsoft\Windows\INetCache','Microsoft\Windows\WER\ReportArchive','Microsoft\Windows\WER\ReportQueue','CrashDumps','D3DSCache')
 function LimparCachesUsuario {
-  $n=0; $b=0; $ini = Get-Date
+  $n=0; $b=[int64]0; $ini = Get-Date
   foreach($c in $CachesUsuario){
     $p = Join-Path $env:LOCALAPPDATA $c; if(-not (Test-Path -LiteralPath $p)){ continue }
     foreach($a in @(ArquivosSeguros $p | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-2) })){
@@ -410,21 +448,23 @@ function LimparCachesUsuario {
       try{ $t=$a.Length; Remove-Item -LiteralPath $a.FullName -Force -ErrorAction Stop; $n++; $b+=$t }catch{}
     }
   }
-  "Limpeza feita: {0} liberados ({1} arquivos de cache da internet do Windows e relatórios de erro)." -f (Tamanho $b),$n
+  $tp = LimparTemp
+  if($tp.parou){ return "Parado a seu pedido. Já foram liberados {0}." -f (Tamanho $b) }
+  "Limpeza feita: {0} liberados ({1} de cache da internet do Windows e relatórios de erro; {2})." -f (Tamanho $b),(Plural $n 'arquivo' 'arquivos'),(ResumoTemp $tp)
 }
 function Acao-limpar {
   if(PcDeEmpresa){ return $MsgEmpresa }
   if(-not (SouAdmin)){
-    if((Modo) -ne 'fazer'){ $d = Get-PSDrive C; return Previa 'Limpeza do Windows' @((Linha 'Disco livre agora' (Tamanho $d.Free)),(Linha 'O que limpa' 'cache da internet do Windows e relatórios de erro com mais de 2 dias')) @() 'São arquivos que o Windows cria de novo sozinho. Não mexe em documentos, fotos, programas, rede nem em sistemas da empresa.' 'Pode limpar' }
+    if((Modo) -ne 'fazer'){ $d = Get-PSDrive C; return Previa 'Limpeza do Windows' @((Linha 'Disco livre agora' (Tamanho $d.Free)),(Linha 'O que limpa' 'cache da internet do Windows e relatórios de erro com mais de 2 dias'),(LinhaTemp)) @() 'São arquivos que o Windows cria de novo sozinho. Os temporários vão para a Lixeira (dá para restaurar) e os que estão em uso ficam. Não mexe em documentos, fotos, programas, rede nem em sistemas da empresa.' 'Pode limpar' }
     return LimparCachesUsuario
   }
   $base = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches'
   $cats = @(Get-ChildItem $base -ErrorAction SilentlyContinue | Where-Object { $CategoriasSeguras -contains $_.PSChildName })
   if((Modo) -ne 'fazer'){
     $d = Get-PSDrive C
-    return Previa 'Limpeza do Windows' @((Linha 'Disco livre agora' (Tamanho $d.Free)),(Linha 'O que limpa' 'miniaturas, relatórios de erro, arquivos de atualização velhos, cache da internet do Windows')) @() 'Usa a Limpeza de Disco do próprio Windows. Não mexe em documentos, fotos, programas, rede nem em sistemas da empresa.' 'Pode limpar'
+    return Previa 'Limpeza do Windows' @((Linha 'Disco livre agora' (Tamanho $d.Free)),(Linha 'O que limpa' 'miniaturas, relatórios de erro, arquivos de atualização velhos, cache da internet do Windows'),(LinhaTemp)) @() 'Usa a Limpeza de Disco do próprio Windows. Os temporários vão para a Lixeira (dá para restaurar) e os que estão em uso ficam. Não mexe em documentos, fotos, programas, rede nem em sistemas da empresa.' 'Pode limpar'
   }
-  if(-not $cats){ return 'A Limpeza de Disco do Windows não está disponível neste PC.' }
+  if(-not $cats){ $tp = LimparTemp; return "A Limpeza de Disco do Windows não está disponível neste PC ({0})." -f (ResumoTemp $tp) }
   try{
     foreach($c in $cats){ New-ItemProperty -Path $c.PSPath -Name 'StateFlags0077' -Value 2 -PropertyType DWord -Force | Out-Null }
     $antes = (Get-PSDrive C).Free; $ini = Get-Date
@@ -432,7 +472,9 @@ function Acao-limpar {
     while(-not $pr.HasExited){ if((Lite-DevoParar) -or ((Get-Date)-$ini).TotalMinutes -gt 20){ try{ $pr.Kill() }catch{}; break }; Start-Sleep 3 }
     foreach($c in $cats){ Remove-ItemProperty -Path $c.PSPath -Name 'StateFlags0077' -ErrorAction SilentlyContinue }
     $lib = [math]::Max(0, (Get-PSDrive C).Free - $antes)
-    "Limpeza do Windows feita: {0} liberados." -f (Tamanho $lib)
+    if(Lite-DevoParar){ return "Parado a seu pedido. Já foram liberados {0}." -f (Tamanho $lib) }
+    $tp = LimparTemp
+    "Limpeza do Windows feita: {0} liberados ({1})." -f (Tamanho $lib),(ResumoTemp $tp)
   }catch{ 'Não consegui rodar a Limpeza do Windows (precisa da permissão de administrador dada na instalação).' }
 }
 # O que abre com o Windows: desligar ou religar os escolhidos (com backup para voltar)
@@ -479,7 +521,11 @@ function Acao-inicio {
                    $val = (Get-ItemProperty -Path $BackupInicio -Name $nome -ErrorAction Stop).$nome
                    New-ItemProperty -Path $chave -Name $q[1] -Value $val -PropertyType String -Force | Out-Null
                    Remove-ItemProperty -Path $BackupInicio -Name $nome -ErrorAction SilentlyContinue; $n++ }
-        'offlnk' { $f = Join-Path $PastaInicioOff ($id.Substring(7)); if(Test-Path -LiteralPath $f){ Move-Item -LiteralPath $f -Destination ([Environment]::GetFolderPath('Startup')) -Force; $n++ } }
+        'offlnk' { $nome = $id.Substring(7)   # só aceita um nome de arquivo simples que exista na pasta dos desligados (nada de \ / .. :)
+                   $simples = $nome -and $nome -notmatch '[\\/:]' -and -not $nome.Contains('..') -and $nome -eq [IO.Path]::GetFileName($nome)
+                   $f = if($simples){ Join-Path $PastaInicioOff $nome }else{ $null }
+                   if($f -and -not ([IO.Path]::GetFullPath($f)).StartsWith(([IO.Path]::GetFullPath($PastaInicioOff).TrimEnd('\') + '\'),[StringComparison]::OrdinalIgnoreCase)){ $f = $null }
+                   if($f -and (Test-Path -LiteralPath $f -PathType Leaf)){ Move-Item -LiteralPath $f -Destination (Join-Path ([Environment]::GetFolderPath('Startup')) $nome) -Force -ErrorAction Stop; $n++ } }
       }
     }catch{}
   }
@@ -518,13 +564,22 @@ function Acao-drivegrandes {
   foreach($a in $g){ if(Lite-DevoParar){ break }; $id = $a.FullName.Substring($dr.Length).TrimStart('\'); if($sel -contains $id){ try{ $t=$a.Length; ParaLixeira $a.FullName; $n++; $b+=$t }catch{} } }
   "{0} saíram do Drive ({1}). Ficam 30 dias na lixeira do Google Drive." -f (Plural $n 'arquivo' 'arquivos'),(Tamanho $b)
 }
-# Google Drive: cópias repetidas (mesmo nome e mesmo tamanho). Já vem marcado só o que é cópia; o original fica.
+# Google Drive: cópias repetidas (mesmo nome e mesmo tamanho, confirmadas pelo conteúdo). Já vem marcado só o que é cópia; o original fica.
 function Acao-driveduplicados {
   $dr = PastaDrive; if(-not $dr){ return 'Não achei o Google Drive neste PC. Instale o "Google Drive para computador" e entre na sua conta.' }
   $arqs = @(ArquivosSeguros $dr | Where-Object { $_.Length -gt 100KB })
-  $grupos = @($arqs | Group-Object { (($_.BaseName -replace '^(Cópia de |Copy of )','') -replace ' \(\d+\)$','').ToLower() + '|' + $_.Extension.ToLower() + '|' + $_.Length } | Where-Object Count -gt 1 | Select-Object -First 40)
+  $candidatos = @($arqs | Group-Object { (($_.BaseName -replace '^(Cópia de |Copy of )','') -replace ' \(\d+\)$','').ToLower() + '|' + $_.Extension.ToLower() + '|' + $_.Length } | Where-Object Count -gt 1)
+  # nome e tamanho iguais ainda não bastam: só é cópia se o conteúdo for igual (Get-FileHash)
+  $grupos = @(); $parou = $false; $ini = Get-Date
+  foreach($gr in $candidatos){
+    if(Lite-DevoParar){ $parou = $true; break }
+    if($grupos.Count -ge 40 -or ((Get-Date)-$ini).TotalMinutes -gt 10){ break }
+    $hs = @(foreach($a in $gr.Group){ try{ [pscustomobject]@{ H=(Get-FileHash -LiteralPath $a.FullName -Algorithm SHA256 -ErrorAction Stop).Hash; A=$a } }catch{} })
+    foreach($hg in @($hs | Group-Object H | Where-Object Count -gt 1)){ $grupos += ,@($hg.Group | ForEach-Object { $_.A }) }
+  }
+  if($parou){ return 'Parado a seu pedido. Nada foi apagado.' }
   if(-not $grupos){ return 'Nenhum arquivo repetido no seu Google Drive.' }
-  $copias = foreach($gr in $grupos){ $gr.Group | Sort-Object CreationTime | Select-Object -Skip 1 }
+  $copias = foreach($gr in $grupos){ $gr | Sort-Object CreationTime | Select-Object -Skip 1 }
   if((Modo) -ne 'fazer'){
     $it = $copias | ForEach-Object { $id = $_.FullName.Substring($dr.Length).TrimStart('\'); Item $id $id (Tamanho $_.Length) $true }
     return Previa 'Arquivos repetidos no Google Drive' @((Linha 'Grupos repetidos' $grupos.Count),(Linha 'Cópias que podem sair' @($copias).Count),(Linha 'Espaço' (Tamanho ((@($copias) | Measure-Object Length -Sum).Sum)))) $it 'Já deixei marcadas só as cópias; o arquivo original de cada grupo fica. Desmarque o que quiser manter. Vai para a lixeira do Google Drive (30 dias para recuperar).' 'Excluir os marcados'

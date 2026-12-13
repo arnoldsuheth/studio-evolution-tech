@@ -22,7 +22,9 @@ p{color:#3b4047}p+p{margin-top:8px}
 .roda{width:44px;height:44px;margin:26px auto 0;border:4px solid var(--linha);border-top-color:var(--lj);border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
 .ok{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--vd);color:#fff;margin-top:22px}.ok svg{width:30px;height:30px}
 .msg{min-height:20px;margin-top:8px;font-size:14.5px;color:var(--vd);font-weight:700;text-align:center}
-.ajuda{margin-top:26px;font-size:14.5px;color:var(--mute)}.ajuda a{color:var(--tx);font-weight:700}
+.ajuda{margin-top:26px;font-size:14.5px;color:var(--mute)}.ajuda a{color:var(--tx);font-weight:700;display:inline-block;padding:14px 0;margin:-14px 0}
+/* 12/12/2026: os 3 botões irmãos (WhatsApp, e-mail, instalar) com ícone e texto alinhados à esquerda: os ícones ficam na mesma coluna */
+.bt{line-height:1.25}#zap,#mail,#inst{justify-content:flex-start;text-align:left;padding-left:22px}
 [hidden]{display:none!important}
 </style><!-- Meta Pixel (contador de visitas e vendas) -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1709959923896966');fbq('init','4792835191042780');fbq('track','PageView');</script>
@@ -49,7 +51,7 @@ p{color:#3b4047}p+p{margin-top:8px}
  <ol class="passos">
   <li><b class="n">1</b><p>Mande o link de instalação para o seu WhatsApp ou e-mail.</p></li>
   <li><b class="n">2</b><p>Abra o link <b>no computador</b> (Windows) e siga os passos. Leva uns 5 minutos.</p></li>
-  <li><b class="n">3</b><p>Quando pedir, digite a sua chave. Pronto: o seu PC passa a obedecer o celular.</p></li>
+  <li><b class="n">3</b><p>Você não precisa digitar a chave: ela já vai dentro do programa. Pronto: o seu PC passa a obedecer o celular.</p></li>
  </ol>
  <a class="bt p" id="agenda" hidden target="_blank" rel="noopener">Marcar a instalação com a gente</a>
  <a class="bt" id="zap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Mandar para o meu WhatsApp</a>

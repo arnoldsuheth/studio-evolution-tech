@@ -24,7 +24,7 @@ while($true){
     if($r.pedido){
       $p = $r.pedido; Lite-Log "pedido $($p.id): $($p.botao)"
       $ok = $true
-      try{ $txt = [string](& $acoes[$p.botao]) }catch{ $ok=$false; $txt = 'Deu um erro: ' + $_.Exception.Message }
+      try{ $txt = [string](& $acoes[$p.botao]) }catch{ $ok=$false; Lite-Log ("pedido $($p.id) ($($p.botao)) deu erro: " + $_.Exception.Message); $txt = 'Não consegui terminar. Tente de novo ou fale com a gente.' }   # o detalhe técnico fica só no registro deste PC
       Lite-Rpc 'lite_pc_resultado' @{ p_pc=$cfg.pc; p_segredo=$cfg.segredo; p_pedido=[int64]$p.id; p_ok=$ok; p_resultado=$txt } | Out-Null
       Lite-Log "pedido $($p.id) terminou: $ok"
       continue

@@ -32,7 +32,7 @@ while($true){
       $ok = $true
       $global:LiteArgs = $p.args; $global:LitePedidoAtual = [int64]$p.id; $global:LiteCfgAtual = $cfg; $global:LiteCancelou = $false; $global:LitePulsoEm = [datetime]::MinValue
       if(-not $acoes.ContainsKey([string]$p.botao)){ $ok=$false; $txt='Este botão precisa de uma versão mais nova do AI Node Lite.' } else {
-      try{ $txt = [string](& $acoes[$p.botao]) }catch{ $ok=$false; $txt = 'Deu um erro: ' + $_.Exception.Message } }
+      try{ $txt = [string](& $acoes[$p.botao]) }catch{ $ok=$false; Lite-Log ("pedido $($p.id) ($($p.botao)) deu erro: " + $_.Exception.Message); $txt = 'Não consegui terminar. Tente de novo ou fale com a gente.' } }   # o detalhe técnico do erro fica só no registro deste PC
       $global:LitePedidoAtual = $null
       Lite-Rpc 'lite_pc_resultado' @{ p_pc=$cfg.pc; p_segredo=$cfg.segredo; p_pedido=[int64]$p.id; p_ok=$ok; p_resultado=$txt } | Out-Null
       Lite-Log "pedido $($p.id) terminou: $ok"

@@ -5,8 +5,14 @@ Add-Type -AssemblyName Microsoft.VisualBasic
 $Tipos = [ordered]@{
   'Fotos'='.jpg','.jpeg','.png','.gif','.webp','.heic','.bmp'; 'PDFs'='.pdf'
   'Documentos'='.doc','.docx','.txt','.odt','.rtf','.ppt','.pptx'; 'Planilhas'='.xls','.xlsx','.csv','.ods'
-  'Videos'='.mp4','.mov','.avi','.mkv','.wmv'; 'Musicas'='.mp3','.wav','.m4a','.ogg'
+  'Vídeos'='.mp4','.mov','.avi','.mkv','.wmv'; 'Músicas'='.mp3','.wav','.m4a','.ogg'
   'Compactados'='.zip','.rar','.7z'; 'Instaladores'='.exe','.msi'
+}
+# Nomes sem acento que as versões antigas criavam: se a pasta antiga já existe, ela continua sendo usada (não nasce uma pasta repetida ao lado)
+$NomeAntigo = @{ 'Vídeos'='Videos'; 'Músicas'='Musicas' }
+function PastaDoTipo($pasta,$tipo){
+  if($NomeAntigo.ContainsKey($tipo)){ $velha = Join-Path $pasta $NomeAntigo[$tipo]; if(Test-Path -LiteralPath $velha -PathType Container){ return $velha } }
+  Join-Path $pasta $tipo
 }
 function Tamanho($b){ if($b -ge 1GB){'{0:N1} GB' -f ($b/1GB)}elseif($b -ge 1MB){'{0:N0} MB' -f ($b/1MB)}else{'{0:N0} KB' -f ($b/1KB)} }
 function ParaLixeira($c){ [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($c,'OnlyErrorDialogs','SendToRecycleBin') }
@@ -27,7 +33,7 @@ function Acao-checkup {
   $l += "Temporários para limpar: " + (Tamanho $tmp)
   $l += "Arquivos soltos em Downloads: $solto"
   $l += "Programas que abrem com o Windows: $ini"
-  $l += "Ligado há: {0} dia(s) e {1} hora(s)" -f $lig.Days,$lig.Hours
+  $l += "Ligado há: {0} {1} e {2} {3}" -f $lig.Days,$(if($lig.Days -eq 1){'dia'}else{'dias'}),$lig.Hours,$(if($lig.Hours -eq 1){'hora'}else{'horas'})
   if($lig.Days -ge 7){ $l += "Dica: reinicie o PC, faz bem para a velocidade." }
   $l -join "`n"
 }
@@ -46,29 +52,31 @@ function Acao-lixeira {
   "Lixeira esvaziada: {0} itens, {1} liberados." -f $n,(Tamanho $b)
 }
 function Arrumar($pasta,$nome){
-  $arqs = Get-ChildItem $pasta -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -notin '.lnk','.url','.ini' }
-  if(-not $arqs){ return "$nome já estava arrumado." }
-  $reg = Join-Path $LiteLogs ("arrumar-{0}-{1:yyyyMMdd-HHmmss}.csv" -f $nome,(Get-Date))
+  $arqs = Get-ChildItem -LiteralPath $pasta -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -notin '.lnk','.url','.ini' }
+  if(-not $arqs){ if($nome -eq 'Área de Trabalho'){ return 'Área de Trabalho já estava arrumada.' }; return "A pasta $nome já estava arrumada." }
+  $reg = Join-Path $LiteLogs ("arrumar-{0}-{1:yyyyMMdd-HHmmss}.csv" -f ($nome -replace '[^\w-]','_'),(Get-Date))
   $lista=@(); $pastas=@{}
   foreach($a in $arqs){
     $dn='Outros'; foreach($t in $Tipos.Keys){ if($Tipos[$t] -contains $a.Extension.ToLower()){ $dn=$t; break } }
-    $dest = Join-Path $pasta $dn; New-Item -ItemType Directory -Force -Path $dest | Out-Null
+    # -LiteralPath e CreateDirectory: nomes com [ ] (ex.: "Foto [1].jpg") são tratados como nome, não como curinga
+    $dest = PastaDoTipo $pasta $dn; [IO.Directory]::CreateDirectory($dest) | Out-Null
     $novo = Join-Path $dest $a.Name; $i=1
-    while(Test-Path $novo){ $novo = Join-Path $dest ("{0} ({1}){2}" -f $a.BaseName,$i,$a.Extension); $i++ }
-    try{ Move-Item $a.FullName $novo -ErrorAction Stop; $lista += [pscustomobject]@{De=$a.FullName;Para=$novo}; $pastas[$dn]=1 }catch{}
+    while(Test-Path -LiteralPath $novo){ $novo = Join-Path $dest ("{0} ({1}){2}" -f $a.BaseName,$i,$a.Extension); $i++ }
+    try{ Move-Item -LiteralPath $a.FullName -Destination $novo -ErrorAction Stop; $lista += [pscustomobject]@{De=$a.FullName;Para=$novo}; $pastas[(Split-Path $dest -Leaf)]=1 }catch{}
   }
-  $lista | Export-Csv $reg -NoTypeInformation -Encoding UTF8
+  if(-not $lista){ return 'Nenhum arquivo pôde ser movido agora (podem estar abertos). Nada foi mudado.' }
+  $lista | Export-Csv -LiteralPath $reg -NoTypeInformation -Encoding UTF8
   $np = if($pastas.Count -eq 1){'1 pasta'}else{"$($pastas.Count) pastas"}
   $na = if($lista.Count -eq 1){'1 arquivo organizado'}else{"$($lista.Count) arquivos organizados"}
   "{0} em {1}: {2}. Dá para desfazer." -f $na,$np,(($pastas.Keys | Sort-Object) -join ', ')
 }
 function Acao-downloads { Arrumar (PastaDownloads) 'Downloads' }
-function Acao-mesa { Arrumar ([Environment]::GetFolderPath('Desktop')) 'Area de Trabalho' }
+function Acao-mesa { Arrumar ([Environment]::GetFolderPath('Desktop')) 'Área de Trabalho' }
 function Acao-desfazer {
   $ult = Get-ChildItem $LiteLogs -Filter 'arrumar-*.csv' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
   if(-not $ult){ return 'Não há arrumação para desfazer.' }
-  $n=0; Import-Csv $ult.FullName | ForEach-Object { if(Test-Path $_.Para){ try{ Move-Item $_.Para $_.De -ErrorAction Stop; $n++ }catch{} } }
-  Rename-Item $ult.FullName ($ult.Name + '.desfeito')
+  $n=0; Import-Csv -LiteralPath $ult.FullName | ForEach-Object { if(Test-Path -LiteralPath $_.Para){ try{ Move-Item -LiteralPath $_.Para -Destination $_.De -ErrorAction Stop; $n++ }catch{} } }
+  Rename-Item -LiteralPath $ult.FullName -NewName ($ult.Name + '.desfeito')
   if($n -eq 1){'1 arquivo voltou para o lugar de antes.'}else{"$n arquivos voltaram para o lugar de antes."}
 }
 function Acao-duplicados {
