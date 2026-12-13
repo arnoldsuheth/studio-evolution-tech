@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24452f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="&amp;motion">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>&amp;motion</title>
+<meta name="description" content="App gratuito de autocuidado emocional. Em 3 a 5 minutos, ele te guia para acalmar o corpo, entender o que disparou a emoção e escolher o que fazer. Seus dados ficam só no seu celular.">
+<link rel="canonical" href="https://www.studioevolutiontech.com.br/emotion/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.studioevolutiontech.com.br/emotion/">
+<meta property="og:title" content="&amp;motion">
+<meta property="og:description" content="App gratuito de autocuidado emocional. Em 3 a 5 minutos, ele te guia para acalmar o corpo, entender o que disparou a emoção e escolher o que fazer. Seus dados ficam só no seu celular.">
+<meta property="og:image" content="https://www.studioevolutiontech.com.br/emotion/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, gentil, direto — um amigo que respira junto
+   IDEA: um caderno de bolso de autocuidado, com bolhas que respiram
+   PICTURE: a onda que se acalma na abertura; bolhas de emoção com ícones de traço fino
+   COLOUR and TYPE: sálvia (dominante), verde-folha (apoio), coral só no SOS; Manrope
+   LAYOUT: navegação fixa no topo (voltar/início/avançar), conteúdo central, barra de ferramentas fixa embaixo */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef3ec,#121c16);--card:light-dark(#ffffff,#1b2a21);--ink:light-dark(#18261d,#e6efe7);
+--soft:light-dark(#5c6f61,#9fb3a4);--green:light-dark(#3f6f4e,#7fbf93);--leaf:light-dark(#d9e7d6,#243a2c);
+--line:light-dark(#d3ded0,#2c4033);--sos:light-dark(#c8553d,#ef8a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;overscroll-behavior-x:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;touch-action:pan-y}
+main{max-width:880px;margin:0 auto;padding:12px 16px 120px}
+h1{font-size:40px;line-height:1.05;margin:8px 0 4px;font-weight:300;letter-spacing:.01em}h1 b{font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:6px 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}.mut{color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+svg.i.r90{transform:rotate(-90deg);width:18px;height:18px}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* navegação fixa */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top div{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 8px}
+.top button{border:0;background:none;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--green);border-radius:12px}
+.top button svg.i{width:22px;height:22px}
+.top button:active{background:var(--leaf)}
+/* áreas (início) */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:6px}
+.big{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px;border:0;border-radius:22px;background:var(--card);text-align:left;box-shadow:0 1px 0 var(--line);transition:transform .2s}
+.big:active{transform:scale(.98)}
+.big b{font-size:18px;display:block;line-height:1.2}.big small{color:var(--soft);font-size:14px}
+.big .ring{flex:none;width:48px;height:48px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;color:var(--green)}
+/* bolhas */
+.bubbles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:4px}
+.bub{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 32% 28%,var(--card) 55%,var(--leaf));display:grid;justify-items:center;align-content:center;gap:6px;padding:10px;text-align:center;font-size:14px;font-weight:600;line-height:1.2;color:var(--ink);box-shadow:0 6px 16px -10px rgba(30,70,45,.5);animation:pop .5s ease both;transition:transform .25s}
+.bub svg.i{color:var(--green);width:28px;height:28px}
+.bub:active{transform:scale(.94)}
+.bub:hover svg.i{animation:breathe 2.4s ease-in-out infinite}
+.bub .nv{font-size:11px;color:var(--green);font-weight:800}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes breathe{50%{transform:scale(1.15)}}
+.card{background:var(--card);border-radius:22px;padding:18px;margin:0 0 12px}
+.step{display:flex;gap:12px;margin:0 0 14px}.step:last-child{margin:0}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;transition:background .2s}
+.chip[aria-pressed=true]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.quote{font-size:20px;line-height:1.35;font-weight:800;color:var(--green);margin:4px 0 0}
+/* retráteis com efeito */
+.acc{background:var(--card);border-radius:22px;margin:0 0 12px;overflow:hidden}
+.acc>button{width:100%;border:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;font-weight:800;text-align:left;min-height:56px}
+.acc>button svg.i{transition:transform .35s;color:var(--green)}
+.acc.open>button svg.i{transform:rotate(180deg)}
+.acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc.open .body{grid-template-rows:1fr}
+.acc .body>div{overflow:hidden;padding:0 18px}
+.acc.open .body>div{padding-bottom:16px}
+.acc ol{margin:0;padding-left:20px}.acc li{margin:0 0 6px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:18px;background:var(--green);color:var(--bg);font-weight:800;font-size:17px;margin:6px 0 12px}
+.cta.alt{background:var(--leaf);color:var(--green)}
+/* barra inferior */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom))}
+.bar div{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.bar button{border:0;background:none;min-height:56px;font-weight:800;font-size:14px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--green)}
+.bar .sos{color:var(--sos)}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:8;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(24px);transition:.3s}
+.ov.on{opacity:1;visibility:visible;transform:none}
+.ov main{max-width:560px;padding:16px 16px 40px}
+.close{border:0;background:var(--leaf);color:var(--green);border-radius:999px;padding:10px 16px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.circle{width:min(66vw,250px);aspect-ratio:1;margin:24px auto 12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe0c6,#3f6f4e);transform:scale(.55);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 18px var(--leaf)}
+.circle span{font-size:44px;font-weight:800;color:#f2f7f1}
+.phase{text-align:center;font-size:22px;font-weight:800;min-height:34px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:70px}
+.entry{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.meter{height:10px;border-radius:9px;background:var(--leaf);margin:4px 0 10px}.meter i{display:block;height:100%;border-radius:9px;background:var(--green)}
+.tel{font-size:30px;font-weight:800;color:var(--sos);margin:0}.tel a{display:inline-block;min-height:44px;line-height:44px;min-width:88px}
+/* abertura B: onda que acalma */
+#intro{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#4f7f5d,#24452f);display:grid;place-items:center;color:#f2f7f1;transition:opacity .6s}
+#intro.off{opacity:0;pointer-events:none}
+#intro svg{width:min(80vw,420px);height:120px;position:absolute;top:calc(50% - 90px)}
+#intro path{fill:none;stroke:#cfe6d3;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1.8s ease forwards,flat 1.1s ease 1.8s forwards}
+#intro .nm{font-size:44px;font-weight:300;letter-spacing:.02em;opacity:0;animation:up 1s ease 2.3s forwards;margin-top:60px}#intro .nm b{font-weight:800}
+#intro small{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));opacity:.7;font-size:13px}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes flat{to{transform:scaleY(.04)}}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+/* sessão guiada */
+body.sess .bar{display:none}
+.sprog{margin:4px 0 10px}.sprog small{color:var(--soft);font-weight:600}
+.track{height:6px;border-radius:9px;background:var(--leaf);margin-top:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--green);border-radius:9px;transition:width .5s ease}
+.st{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.live{background:var(--leaf);border-radius:18px;padding:14px 16px;margin:12px 0;animation:in .35s ease both}
+.live b{color:var(--green)}
+.big2{font-size:60px;font-weight:800;text-align:center;line-height:1;margin:6px 0;color:var(--green)}
+.lbl{text-align:center;font-weight:800;min-height:26px}
+input[type=range]{width:100%;accent-color:var(--green);height:44px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.bodymap{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:480px){.bodymap{grid-template-columns:minmax(0,1fr)}.bodymap svg{max-width:150px;margin:0 auto;display:block}}
+.bodymap svg{width:100%;height:auto}
+.zone{fill:var(--leaf);stroke:var(--green);stroke-width:1.2;cursor:pointer;transition:fill .2s}.zone.on{fill:var(--green)}
+.mini{width:min(46vw,170px);aspect-ratio:1;margin:14px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe0c6,#3f6f4e);transform:scale(.55);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 14px var(--leaf)}
+.mini span{font-size:34px;font-weight:800;color:#f2f7f1}
+.g54{display:grid;gap:8px}
+.g54 button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 16px;min-height:54px;text-align:left}
+.g54 button b{font-size:20px;color:var(--green)}.g54 button.done{background:var(--leaf);border-color:var(--green)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;text-align:left;min-height:56px;transition:.2s}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--leaf)}
+.opt b{display:block}.opt small{color:var(--soft)}
+.script{background:var(--card);border:1px dashed var(--green);border-radius:18px;padding:16px;font-size:17px;line-height:1.5;margin:10px 0}
+.cmp{display:grid;gap:10px;margin:10px 0}
+.cmp div{display:grid;grid-template-columns:62px minmax(0,1fr) 28px;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.cmp span:nth-child(2){height:14px;border-radius:9px;background:var(--leaf);overflow:hidden}
+.cmp i{display:block;height:100%;border-radius:9px;background:var(--green);transition:width 1.2s ease}
+.cmp .a i{background:var(--sos)}
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom))}
+.snav div{max-width:848px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.snav button{min-height:54px;border-radius:16px;border:0;font-weight:800;font-size:16px}
+#sPrev{background:var(--leaf);color:var(--green)}#sNext{background:var(--green);color:var(--bg)}#sNext:disabled{opacity:.4}
+.sos2{border:0;background:none;color:var(--sos);font-weight:800;padding:6px 0;min-height:44px}
+.hist{display:flex;align-items:flex-end;gap:6px;height:120px;margin:8px 0 4px}
+.hist div{flex:1;display:flex;gap:2px;align-items:flex-end;height:100%}
+.hist i{flex:1;border-radius:4px 4px 0 0;background:var(--sos);min-height:3px}.hist i+i{background:var(--green)}
+.kv{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15px}.kv:first-child{border:0}
+.kv b{text-align:right}
+.stat{font-size:40px;font-weight:800;color:var(--green);line-height:1}
+.copy{border:0;background:var(--green);color:var(--bg);border-radius:14px;padding:10px 16px;font-weight:800;min-height:44px}
+
+/* v4: nova organização */
+.hd{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+.hd div{max-width:880px;margin:0 auto;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;padding:6px 12px}
+.hd button{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--green);display:grid;place-items:center}
+.hd button svg.i{width:22px;height:22px}
+.hd .ttl{text-align:center;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .ttl.logo{text-align:left;font-size:24px;font-weight:300}.hd .ttl.logo b{font-weight:800}
+.hd .hid{display:none}
+.hd .ttl.logo{grid-column:1/3;padding-left:4px}
+.hello{font-size:26px;font-weight:800;margin:2px 0 2px}
+.last{background:linear-gradient(135deg,#4f7f5d,#2d5439);color:#eef6ef;border-radius:22px;padding:14px 16px;margin:12px 0 4px}
+.last small{opacity:.85;font-size:13px}.last b{display:block;font-size:18px;margin:2px 0 4px}.last p{font-size:14px;opacity:.9;margin:0 0 10px}
+.last button{border:0;background:#eef6ef;color:#2d5439;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.sec{font-weight:800;margin:18px 0 8px}
+.ga{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.ga{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{border:0;background:var(--card);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:128px;box-shadow:0 1px 0 var(--line);transition:transform .2s}
+.tile:active{transform:scale(.97)}
+.tile .ring{width:42px;height:42px;border-radius:13px;background:var(--leaf);color:var(--green);display:grid;place-items:center;flex:none}
+.tile b{display:block;font-size:16px;line-height:1.2}.tile small{display:block;color:var(--soft);font-size:13px;line-height:1.3;margin-top:3px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tool{border:0;background:var(--card);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--green);min-height:78px}
+.tool span{width:40px;height:40px;border-radius:50%;background:var(--leaf);display:grid;place-items:center}
+.row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px 14px;text-align:left;margin-top:14px;min-height:60px}
+.row .ring{width:40px;height:40px;border-radius:12px;background:var(--leaf);color:var(--green);display:grid;place-items:center;flex:none}
+.row b{display:block}.row small{color:var(--soft);font-size:13px}
+.atabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 10px}
+.atabs::-webkit-scrollbar{display:none}
+.atab{border:0;border-radius:999px;padding:6px 4px;font-weight:800;font-size:13px;background:var(--card);color:var(--soft);min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atabs.all .atab[aria-pressed=true]{background:var(--card);color:var(--soft)}
+.atab[aria-pressed=true]{background:var(--green);color:var(--bg)}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:0 12px;margin-bottom:6px;color:var(--soft)}
+.srch input{border:0;background:none;padding:12px 0;min-width:0;flex:1;color:var(--ink)}
+.srch input:focus{outline:none}.srch input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;height:18px;width:18px;border-radius:50%;background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f6f4e' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/12px no-repeat;cursor:pointer}.srch:focus-within{outline:3px solid var(--green);outline-offset:1px}
+.fam{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.fam i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.em{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:16px;padding:10px 12px;text-align:left;margin-bottom:7px;min-height:62px;animation:in .35s ease both}
+.em:active{transform:scale(.98)}
+.em .ring{width:40px;height:40px;border-radius:12px;background:var(--leaf);color:var(--green);display:grid;place-items:center;flex:none}
+.em span:nth-child(2){flex:1;min-width:0}.em b{display:block;font-size:15px;line-height:1.25}.em small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.em .go{color:var(--soft);flex:none}
+.tag{display:inline-block;background:var(--leaf);color:var(--green);font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.empty{text-align:center;color:var(--soft);padding:20px 0}
+/* barra de baixo nova */
+.bar div{grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end}
+.bar button{font-size:12px!important;white-space:nowrap;min-height:54px;color:var(--soft)!important}
+.bar button.on{color:var(--green)!important;font-weight:800!important;position:relative}.bar button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--green)}.bar button[data-tab]:not(.on){opacity:.75}
+.bar button.sos{color:var(--sos)!important}
+.bar .mid{position:relative}
+.bar .mid i{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--bg);display:grid;place-items:center;margin-top:-26px;box-shadow:0 6px 14px -6px rgba(40,80,50,.7)}
+.bar .mid{color:var(--green)!important}
+/* corpo */
+.bodymap{grid-template-columns:minmax(0,210px) minmax(0,1fr)!important}
+@media(max-width:480px){.bodymap{grid-template-columns:minmax(0,1fr)!important}.bodymap svg{max-width:190px!important;margin:0 auto;display:block}}
+.zone{fill:transparent!important;stroke:var(--card)!important;stroke-width:1.5!important;cursor:pointer}
+.zone.on{fill:var(--green)!important;fill-opacity:.88}
+.skin{fill:var(--leaf)}.outl{fill:none;stroke:var(--green);stroke-opacity:.55;stroke-width:2.2;stroke-linejoin:round;pointer-events:none}
+.bkmsg{margin:4px 0 0;font-size:15px;min-height:1.2em}.bkmsg.ok{color:var(--green);font-weight:600}.bkmsg.err{color:var(--sos);font-weight:600}
+.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Pular abertura" tabindex="0">
+  <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M10 60 C60 0 100 120 150 60 S250 0 290 60"/></svg>
+  <div class="nm"><b>&amp;</b>motion</div>
+  <small>toque para entrar</small>
+</div>
+
+<header class="hd"><div>
+  <button id="nBack" aria-label="Voltar"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="ttl" id="hdT"></span>
+  <button id="nHelp" aria-label="Como usar"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01"/></svg></button>
+</div></header>
+
+<main id="app"></main>
+
+<nav class="bar" aria-label="Menu"><div>
+  <button data-tab="" id="tHome"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>Início</button>
+  <button data-tab="padroes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>Padrões</button>
+  <button id="bBreath" class="mid"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/></svg></i>Respirar</button>
+  <button data-tab="pratica"><svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 8h7M8 12h5"/></svg>Prática</button>
+  <button id="bSos" class="sos"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ajuda</button>
+</div></nav>
+
+<div class="ov" id="ovBreath" role="dialog" aria-label="Respirar"><main>
+  <button class="close" data-close><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
+  <h2 style="margin-top:14px">Respire comigo</h2>
+  <div class="tabs" id="bModes"></div>
+  <div class="circle" id="circ"><span id="cnt"></span></div>
+  <p class="phase" id="phase">Toque em começar</p>
+  <p class="mut" style="text-align:center" id="bInfo"></p>
+  <button class="cta" id="bGo">Começar</button>
+</main></div>
+
+<div class="ov" id="ovRelax" role="dialog" aria-label="Relaxar o corpo"><main>
+  <button class="close" data-close><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
+  <h2 style="margin-top:14px">Relaxar o corpo</h2>
+  <p class="mut">Contraia cada parte por 5 segundos e solte por 10. Vamos dos pés até o rosto.</p>
+  <div class="card"><p class="quote" id="rPart">Pronto?</p><p class="phase" id="rPhase" style="text-align:left"></p></div>
+  <button class="cta" id="rGo">Começar</button>
+</main></div>
+
+<div class="ov" id="ovSos" role="dialog" aria-label="Ajuda agora"><main>
+  <button class="close" data-close><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
+  <h2 style="margin-top:14px">Você não precisa passar por isso sozinho</h2>
+  <div class="card"><h3>CVV — conversar com alguém agora</h3><p class="tel"><a href="tel:188" style="color:inherit">188</a></p><p class="mut">Ligação gratuita, 24 horas. Também tem chat no site cvv.org.br</p></div>
+  <div class="card"><h3>Emergência médica — SAMU</h3><p class="tel"><a href="tel:192" style="color:inherit">192</a></p></div>
+  <div class="card"><h3>Uma pessoa de confiança</h3><p>Mande agora: "Não estou bem, pode falar comigo?"</p></div>
+  <p class="mut">O &amp;motion é uma ferramenta de autocuidado. Ele não substitui psicólogo, médico ou atendimento de emergência.</p>
+</main></div>
+
+<div class="ov" id="ovHelp" role="dialog" aria-label="Como usar"><main>
+  <button class="close" data-close><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
+  <h2 style="margin-top:14px">Como usar o &amp;motion</h2>
+  <div class="card">
+   <div class="step"><span class="n">1</span><div><h3>Sentiu algo forte?</h3><p>Escolha a área (Pessoal, Profissional, Familiar ou "Quando é o outro") e toque no que está sentindo.</p></div></div>
+   <div class="step"><span class="n">2</span><div><h3>Siga a sessão guiada</h3><p>São 3 a 5 minutos: você mede de 0 a 10, acalma o corpo, dá nome exato, acha o gatilho e a necessidade, separa fato de história e escolhe o que fazer. O app responde a cada toque.</p></div></div>
+   <div class="step"><span class="n">3</span><div><h3>Use a frase pronta</h3><p>No trabalho e em casa, o app monta a frase para a conversa. Toque em "Copiar frase" e use.</p></div></div>
+   <div class="step"><span class="n">4</span><div><h3>Veja seus padrões</h3><p>Cada sessão é salva sozinha. "Meus padrões" mostra o que mais te dispara, onde o corpo avisa e o que mais te acalma.</p></div></div>
+   <div class="step"><span class="n">5</span><div><h3>Pratique todo dia</h3><p>Check-in de manhã e revisão à noite, em Prática diária. É a prática que muda, não só a leitura.</p></div></div>
+  </div>
+  <div class="card"><h3>Barra de baixo</h3><p><b>Respirar:</b> acalmar (4-8), focar (4-4) ou coragem. <b>Relaxar:</b> solta o corpo dos pés ao rosto. <b>Ajuda agora:</b> CVV 188 e SAMU 192.</p></div>
+  <div class="card"><h3>Instalar na tela do celular</h3><p><b>iPhone:</b> no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".<br><b>Android:</b> no Chrome, toque nos 3 pontinhos e depois em "Adicionar à tela inicial".</p>
+  <p class="mut">Suas anotações ficam guardadas só neste aparelho.</p></div>
+</main></div>
+
+<script>
+
+{
+const IC={
+fire:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 2 2 3 3 3 0-3-1-5 0-8z"/>',
+wave:'<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>',
+drop:'<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>',
+anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v13M8 11h8M5 14a7 7 0 0 0 14 0"/>',
+small:'<circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="3"/>',
+spiral:'<path d="M12 12a1 1 0 1 1 2 0 3 3 0 1 1-6 0 5 5 0 1 1 10 0 7 7 0 1 1-14 0"/>',
+loop:'<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/>',
+mic:'<path d="M5 9h3l5-4v14l-5-4H5zM17 9a4 4 0 0 1 0 6"/>',
+shield:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',
+talk:'<path d="M4 5h16v10H9l-5 4z"/>',
+undo:'<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+gate:'<path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/>',
+home:'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',
+split:'<path d="M12 3v18M6 8l-3 4 3 4M18 8l3 4-3 4"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/>',
+link:'<path d="M9 15l6-6M8 12l-2 2a3 3 0 0 0 4 4l2-2M16 12l2-2a3 3 0 0 0-4-4l-2 2"/>',
+hand:'<path d="M7 12V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7V5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 5 5 0 0 1-5-3l-2-4a1.5 1.5 0 0 1 2.5-1.5z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ear:'<path d="M7 10a5 5 0 0 1 10 0c0 4-4 4-4 8a2 2 0 0 1-4 0M10 10a2 2 0 0 1 4 0"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+mask:'<path d="M4 6h16v5a8 8 0 0 1-16 0zM8 10h2M14 10h2M9 15c2 1 4 1 6 0"/>',
+strings:'<path d="M6 3v6M12 3v4M18 3v6M4 9h4l-2 5zM10 7h4l-2 5zM16 9h4l-2 5zM12 12v9"/>',
+person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+bag:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 8h7M8 12h5"/>',
+chev:'<path d="M6 9l6 6 6-6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'};
+const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+const AREAS={
+pessoal:{t:'Pessoal',s:'Você com você mesmo',i:'person'},
+profissional:{t:'Profissional',s:'Trabalho, equipe e liderança',i:'bag'},
+familiar:{t:'Familiar',s:'Casa, esposa e filhos',i:'heart'},
+outro:{t:'Quando é o outro',s:'Ler e responder à emoção de alguém',i:'eye'}};
+const SC={raiva:['irritação','frustração','raiva','fúria'],medo:['nervosismo','preocupação','ansiedade','pânico'],
+triste:['desânimo','decepção','tristeza','luto'],vergonha:['desconforto','constrangimento','vergonha','humilhação'],
+culpa:['arrependimento','culpa','remorso']};
+const E=[
+['ansiedade','pessoal','Ansiedade','Ansiedade','wave','medo','O cérebro está prevendo perigo e exagerando o pior cenário. Para sobreviver, era melhor errar por excesso.','Escreva a preocupação em uma frase. Pergunte: "Isso depende de mim?" Se sim, dê um passo pequeno hoje. Se não, anote e solte. A preocupação das 23h costuma ficar pequena às 9h.','Pensamento não é fato. É um alarme pedindo para eu checar.'],
+['raiva','pessoal','Raiva','Raiva','fire','raiva','Um limite ou valor seu foi cruzado. A raiva muitas vezes protege outra emoção por baixo.','Pausa. Respire. Pergunte: "O que eu quero que aconteça depois?" Se precisar, diga: "Me dá 10 minutos e eu já volto."','Posso sentir raiva sem destruir nada.'],
+['tristeza','pessoal','Tristeza','Tristeza','drop','triste','Uma perda, real ou temida: de algo, de alguém ou de uma expectativa.','Deixe passar sem brigar com ela. Emoção é como onda: cresce, quebra e volta. Fale com alguém de confiança. Faça um movimento leve.','Tristeza é sinal de que algo importava para mim.'],
+['culpa','pessoal','Culpa','Culpa','anchor','culpa','Você agiu contra um valor seu. Culpa diz "fiz algo errado". Vergonha diz "eu sou errado". São diferentes.','Existe reparo? Peça desculpa ou conserte. Se não existe, tire a lição e decida o que fará diferente.','Eu errei. Isso me ensina, não me define.'],
+['menos','pessoal','Me sentindo menos','Me sentindo menos','small','vergonha','Uma crença antiga do tipo "não sou suficiente". O cérebro confirma o que você já acredita: apaga os acertos e aumenta os erros.','Busque de propósito 3 provas do contrário. Pergunte: "Que crença sobre mim eu nunca chequei se ainda é verdade?"','Estou vendo o filtro do meu cérebro, não a verdade sobre mim.'],
+['ruminar','pessoal','Pensamento que não para','Mente acelerada','spiral','medo','Com a mente parada, o cérebro entra no piloto automático e vai para problemas e arrependimentos. Você recebe 10 elogios e repete 1 crítica a semana toda.','Levante e mude de lugar. Escreva o pensamento e marque um horário para pensar nele. Até lá, ocupe as mãos.','Não sou negativo. Meu cérebro só está no piloto automático.'],
+['secundaria','pessoal','Emoção sobre emoção','Emoção dupla','loop','culpa','Culpa por sentir raiva, vergonha por sentir medo. É a emoção secundária: dura muito e só faz sofrer. A primeira é curta e útil.','Dê permissão: "Tudo bem eu sentir isso." Fique só com a primeira emoção e veja o que ela está informando.','Sentir não é errado. O que eu faço com o que sinto é que conta.',1],
+['equipe','profissional','Raiva da equipe ou do gerente','Raiva da equipe','fire','raiva','Respeito ou autoridade ameaçados. Veja as 3 camadas: o ato, a necessidade de ser respeitado e a crença antiga por trás.','Não responda na hora. Separe fato ("o que aconteceu") de história ("o que estou achando"). Converse em particular, sobre o comportamento e não sobre a pessoa.','O líder é o termostato da equipe. Ela copia o meu clima.'],
+['pressao','profissional','Pressão / sobrecarga','Pressão','layers','medo','O cérebro trata a lista inteira como uma única ameaça gigante.','Use a respiração 4-4 para focar. Liste tudo, escolha as 3 mais importantes e delegue ou adie o resto. Desabafe em particular, não na frente do time.','Uma coisa de cada vez, a mais importante primeiro.'],
+['errar','profissional','Medo de errar ou apresentar','Medo de errar','mic','medo','Medo de perder lugar ou respeito no grupo.','Troque o foco. Em vez de "posso errar", pense "posso ajudar com o que eu sei". Use a respiração de coragem.','Errar faz parte de quem está tentando.'],
+['meta','profissional','Frustração com meta','Meta','target','raiva','A distância entre o que você esperava e o que aconteceu.','Separe o que você controla do que não controla. Defina um ajuste para amanhã. Olhe o revés como aprendizado.','Resultado ruim é informação, não sentença.'],
+['desrespeito','profissional','Me senti desrespeitado','Desrespeito','shield','raiva','Status e dignidade ameaçados, um dos alarmes mais fortes do cérebro. Foi desrespeito real ou um tom que lembrou algo antigo?','Voz baixa e lenta. Coloque o limite com calma: "Vamos conversar com respeito, assim eu consigo te ajudar."','Firmeza não precisa de grito.'],
+['cobrar','profissional','Insegurança para cobrar','Cobrar','talk','medo','Medo de conflito ou de não ser aceito pelo grupo.','Prepare a conversa em 3 partes: o que aconteceu, o impacto e o que você espera daqui pra frente. Padrão alto com apoio.','Ser claro é ser gentil.'],
+['errou','profissional','Funcionário errou','Erro da equipe','undo','raiva','A frustração vem rápida, mas a equipe está olhando como você reage ao erro.','Reaja com curiosidade, não com crítica: "O que aconteceu? O que a gente ajusta?" Equipe que pode errar sem medo rende mais.','Segurança para errar gera gente que acerta.',1],
+['resistencia','profissional','Equipe resistindo a mudança','Resistência','gate','raiva','Resistência quase sempre é emocional: medo de não dar conta, de perder algo ou de que um valor seja ameaçado.','Antes de argumentar mais, pergunte o que preocupa. Fale com cada um pelo que move a pessoa: segurança, crescimento ou impacto.','Resistência é medo pedindo para ser ouvido.',1],
+['casa','familiar','Raiva em casa','Raiva em casa','home','raiva','O cansaço do dia chega em casa junto com você. Em casa a guarda baixa.','Antes de entrar, 1 minuto de respiração 4-8 no carro. Expressar é escolher quando e como falar. Descarregar é despejar em quem abre a porta.','Minha família não é lugar de descarregar, é lugar de recarregar.'],
+['briga','familiar','Briga por coisa pequena','Briga boba','split','raiva','Quase nenhuma briga é sobre o assunto. A louça na pia é sentir-se desvalorizado ou sem apoio. A bronca pelo atraso é sentir-se criticado ou controlado.','Pergunte: "Qual necessidade está por trás disso, minha e dela?" Trate a necessidade, não a louça.','A briga é sobre o que a gente sente, não sobre a louça.',1],
+['magoa','familiar','Mágoa','Mágoa','heart','triste','Uma necessidade sua não foi vista: a palavra, o tom ou a falta de atenção.','Fale da necessidade, sem acusar: "Quando aconteceu X, eu me senti Y. Eu preciso de Z."','Quem eu amo não lê pensamento.'],
+['ciume','familiar','Ciúme / medo de perder','Ciúme','link','medo','O jeito como aprendemos a nos apegar na infância. O apego ansioso teme abandono. O evitativo foge quando fica íntimo demais.','Separe fato de imaginação. Respire antes de perguntar qualquer coisa. Converse sem acusar.','Segurança se constrói conversando, não vigiando.'],
+['mal','familiar','Alguém da família está mal','Família mal','hand','triste','A vontade de consertar logo vem do incômodo de ver quem amamos sofrer.','Esteja presente sem correr para consertar. Às vezes a pessoa só precisa ser ouvida. Apoie sem se misturar: a dor é dela, o apoio é seu.','Estar junto vale mais que resolver.',1],
+['tempo','familiar','Culpa por pouco tempo','Pouco tempo','clock','culpa','A distância entre o pai e marido que você quer ser e a rotina que você tem.','Marque um momento fixo e curto com o celular longe. Qualidade vale mais que quantidade.','Presença de verdade vale mais que horas distraído.'],
+['ouvido','familiar','Não me sinto ouvido','Não ouvido','ear','triste','A necessidade de pertencer e ser visto.','Numa hora calma, peça: "Preciso de 10 minutos para você me ouvir."','Pedir atenção também é cuidar da relação.'],
+['o-raiva','outro','O outro está com raiva','Com raiva','fire','raiva','Sinais: inclinado para frente, movimentos firmes, respiração funda. Quer dizer: um limite ou valor dele foi cruzado.','Em vez de se defender, pergunte com calma o que foi cruzado. Fale baixo e devagar.','Atrás da raiva dele existe um limite.'],
+['o-ansioso','outro','O outro está ansioso','Ansioso','wave','medo','Sinais: respiração curta, ombros tensos, inquieto, fala rápida. Quer dizer: ele está inseguro se vai dar conta.','Não diga "relaxa, não é nada". Ofereça segurança e informação: o que vai acontecer, quem ajuda, qual o próximo passo.','Ansiedade se acalma com clareza.'],
+['o-triste','outro','O outro está triste','Triste','drop','triste','Sinais: postura curvada, voz baixa e lenta, pouco movimento. Quer dizer: uma perda real ou temida.','Reconheça a perda e não fuja do assunto. "Estou aqui" vale mais que conselho.','Presença primeiro, solução depois.'],
+['o-bem','outro','Diz "tá tudo bem", mas…','"Tá tudo bem"','mask','medo','O corpo vaza o que a boca esconde: ombros nas orelhas, voz diferente do normal dele.','Responda ao corpo, não à frase: "Percebi que você está diferente. Quer falar?" E proteja seu centro para não pegar o clima dele.','Escuto o corpo, não só as palavras.'],
+['manipulado','outro','Estou sendo manipulado?','Manipulação','strings','medo','Teste principal: como você se sente depois de falar com essa pessoa? Confuso, esgotado ou meio pressionado são sinais de alerta.','Observe: as conversas sempre beneficiam mais ela? Ela se interessa por você quando não ganha nada? Usa seus pontos fracos? Proteja-se com limites firmes e coragem de se afastar.','Relação boa deixa os dois melhores.',1]
+].map(r=>({id:r[0],area:r[1],nome:r[2],curto:r[3],ic:r[4],fam:r[5],esc:SC[r[5]],gat:r[6],faca:r[7],frase:r[8],novo:r[9]}));
+
+const app=document.getElementById('app');
+const SITE='https://www.studioevolutiontech.com.br/emotion/';
+const PFX='emotion_',KEYS=['sessoes','checkin','revisao'];
+/* migra quem usava as chaves antigas sem prefixo: copia so se a nova nao existir; nao apaga as antigas */
+try{KEYS.forEach(k=>{if(localStorage.getItem(PFX+k)===null&&localStorage.getItem(k)!==null)localStorage.setItem(PFX+k,localStorage.getItem(k))})}catch(e){}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(PFX+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const go=h=>{location.hash=h};
+const acc=(title,html,open)=>`<div class="acc${open?' open':''}"><button aria-expanded="${!!open}">${title}${ic('chev')}</button><div class="body"><div>${html}</div></div></div>`;
+const chips=(list,cur,key)=>`<div class="chips">${list.map(x=>`<button class="chip" data-${key}="${esc(x)}" aria-pressed="${cur===x}">${esc(x)}</button>`).join('')}</div>`;
+const lc=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
+const trim=s=>(s||'').trim().replace(/[.!]+$/,'');
+
+/* ---------- conhecimento ---------- */
+const WI={irritação:'Irritação é o primeiro sinal: algo te incomodou. Ainda dá para escolher a resposta com calma.',frustração:'Frustração é a distância entre o que você esperava e o que aconteceu.',raiva:'Raiva é o alarme de limite cruzado. Ela dá energia; a pergunta é para onde direcionar.',fúria:'Fúria é o alarme no máximo. Não decida nada agora: corpo primeiro, conversa depois.',
+nervosismo:'Nervosismo é energia antes de algo importante. Ele pode virar foco.',preocupação:'Preocupação é o cérebro tentando resolver o futuro antes da hora. Vamos dar a ela uma tarefa.',ansiedade:'Ansiedade é o alarme dizendo "perigo" sem perigo claro na sua frente. É desconfortável, mas não é perigosa e passa.',pânico:'Pânico é o alarme no máximo. Faça a respiração e o 5-4-3-2-1 antes de qualquer coisa.',
+desânimo:'Desânimo é a energia baixa depois de um esforço ou de uma decepção.',decepção:'Decepção é uma expectativa que não se cumpriu.',tristeza:'Tristeza é o sinal de uma perda. Ela pede pausa e apoio, não pressa.',luto:'Luto é a dor de uma perda grande. Não precisa resolver; precisa de tempo e companhia.',
+desconforto:'Desconforto é o primeiro sinal de que algo mexeu com a sua imagem.',constrangimento:'Constrangimento é sentir os olhos dos outros em você. Costuma passar rápido.',vergonha:'Vergonha diz "eu sou errado". Ela mente: um erro não define quem você é.',humilhação:'Humilhação é a vergonha diante dos outros. Fale com alguém de confiança.',
+arrependimento:'Arrependimento é querer ter feito diferente. Ele aponta o que você valoriza.',culpa:'Culpa diz "fiz algo errado". Ela é útil quando leva a consertar.',remorso:'Remorso é a culpa que pesa há muito tempo. Talvez seja hora de reparar ou de se perdoar.'};
+const GAT={
+pessoal:{'Algo que aconteceu hoje':'Um fato concreto mexeu com você. Vamos separar o fato da história que o cérebro conta sobre ele.','Uma lembrança':'Uma memória antiga foi tocada. Você pode estar reagindo hoje a algo de anos atrás.','O futuro / "e se…"':'O cérebro prefere uma má notícia certa a uma dúvida. Por isso ele aumenta o "e se".','Comparação com outros':'O cérebro compara o seu bastidor com a vitrine dos outros. A comparação é injusta.','Cansaço, fome ou sono':'O corpo cansado deixa o alarme mais sensível. Às vezes o problema é a hora, não o fato.','Sem motivo claro':'O gatilho pode ter passado abaixo da consciência: um tom de voz, um cheiro, uma lembrança. Não precisa achar o motivo para se acalmar.'},
+profissional:{'Cobrança de cima':'Pressão de quem está acima. O alarme costuma ser medo de perder respeito ou lugar.','Alguém da equipe':'O comportamento de alguém do time. O alarme pode ser respeito ou confiança.','Meta ou resultado':'A distância entre o esperado e o que aconteceu. O alarme é segurança e reconhecimento.','Reunião ou apresentação':'Exposição diante do grupo. O cérebro trata o julgamento como ameaça real.','Excesso de tarefas':'O cérebro junta tudo numa ameaça só. Dividir é o que acalma.','Cliente ou conflito':'Um choque de interesses. O alarme é limite e respeito.'},
+familiar:{'Esposa':'Quem a gente mais ama é quem mais mexe com os nossos alarmes antigos.','Filho':'O desejo de proteger e educar mistura amor com medo.','Pais ou parentes':'Padrões de infância acordam com força perto da família de origem.','Rotina da casa':'Coisas pequenas (louça, horário, bagunça) carregam necessidades grandes.','Dinheiro em casa':'O alarme é segurança: proteger quem depende de você.','Falta de tempo juntos':'A distância entre quem você quer ser e a rotina que você tem.'}};
+const NEC={
+'Respeito':['Quando o respeito parece ameaçado, o alarme é dos mais fortes.','"Minha voz só importa se eu brigar por ela."'],
+'Reconhecimento':['Você precisa que o seu esforço seja visto.','"Só tenho valor quando sou elogiado."'],
+'Autonomia':['Você precisa de espaço para decidir do seu jeito. Sentir-se controlado dispara o alarme.','"Se eu não controlar, dá errado."'],
+'Segurança':['Você precisa de previsibilidade: saber que vai ficar tudo bem.','"Se eu relaxar, algo ruim acontece."'],
+'Conexão':['Você precisa se sentir perto e pertencendo. Distância ou rejeição dispara o alarme.','"Se eu errar, vão me deixar de lado."']};
+const BODY={cabeca:['Cabeça','Pensamento acelerado. A respiração 4-8 ajuda a desacelerar.'],maxilar:['Maxilar e rosto','Abra levemente a boca, solte a língua do céu da boca e deixe o maxilar cair por 10 segundos.'],ombros:['Ombros','Suba os ombros até as orelhas, segure 5 segundos e solte de uma vez. Repita 3 vezes.'],peito:['Peito','Aperto no peito pede expiração longa: soltar o ar mais devagar do que puxa.'],estomago:['Estômago','Mão na barriga: sinta ela subir ao puxar o ar. Isso avisa o corpo que está seguro.'],maos:['Mãos','Abra e feche as mãos com força 10 vezes. A energia precisa sair.'],pernas:['Pernas','Levante e caminhe 2 minutos, ou pressione os pés firmes no chão.']};
+const OTHER={
+'o-raiva':{sinais:['Inclinado para a frente','Voz alta ou cortante','Movimentos firmes','Maxilar travado','Respiração funda'],sig:'Um limite ou valor dele foi cruzado.',pre:'O que foi cruzado para ele?',resp:['Perguntar o que foi cruzado','Reconhecer antes de explicar','Combinar de falar depois']},
+'o-ansioso':{sinais:['Fala rápida','Inquieto, mexendo nas mãos','Ombros tensos','Respiração curta','Pergunta a mesma coisa várias vezes'],sig:'Ele está inseguro se vai dar conta.',pre:'Que segurança ou informação falta para ele?',resp:['Dar clareza do próximo passo','Mostrar que ele não está sozinho','Dividir a tarefa em partes']},
+'o-triste':{sinais:['Postura curvada','Voz baixa e lenta','Pouco movimento','Olhar baixo','Mais calado que o normal'],sig:'Uma perda, real ou temida.',pre:'O que ele pode ter perdido?',resp:['Só estar presente','Reconhecer a perda','Oferecer ajuda prática']},
+'o-bem':{sinais:['Diz "tá tudo bem" com o corpo tenso','Sorriso que não chega aos olhos','Voz diferente do normal dele','Respostas curtas','Evita o olhar'],sig:'O corpo está dizendo o que a boca esconde.',pre:'O que ele pode não estar conseguindo dizer?',resp:['Comentar o que você percebeu','Abrir espaço sem pressionar','Voltar ao assunto mais tarde']}};
+const RESPTXT={
+'Perguntar o que foi cruzado':n=>`"${n}, percebi que isso te incomodou de verdade. O que foi que pegou para você?"`,
+'Reconhecer antes de explicar':n=>`"${n}, entendo que você ficou bravo, e faz sentido. Quero entender o seu lado antes de falar o meu."`,
+'Combinar de falar depois':n=>`"${n}, a gente está os dois quentes agora. Vamos conversar daqui a pouco, com calma? É importante para mim."`,
+'Dar clareza do próximo passo':n=>`"${n}, vamos por partes: o próximo passo é só este. O resto a gente vê depois, juntos."`,
+'Mostrar que ele não está sozinho':n=>`"${n}, você não está sozinho nisso. Estou aqui e a gente resolve junto."`,
+'Dividir a tarefa em partes':n=>`"${n}, vamos quebrar isso em 3 partes pequenas e começar pela mais fácil?"`,
+'Só estar presente':n=>`"${n}, não precisa falar nada. Só quero que saiba que estou aqui."`,
+'Reconhecer a perda':n=>`"${n}, sei que isso é difícil para você. Faz sentido estar assim."`,
+'Oferecer ajuda prática':n=>`"${n}, tem alguma coisa prática que eu possa fazer para te ajudar hoje?"`,
+'Comentar o que você percebeu':n=>`"${n}, percebi você diferente hoje. Está tudo bem mesmo? Se quiser falar, estou aqui."`,
+'Abrir espaço sem pressionar':n=>`"${n}, não precisa me contar agora. Quando quiser, eu escuto sem julgar."`,
+'Voltar ao assunto mais tarde':n=>`"${n}, lembrei de você mais cedo. Como você está agora, de verdade?"`};
+const MANIP=['Depois de falar com essa pessoa, costumo sair confuso','Depois de falar com ela, saio esgotado','Sinto que fui pressionado a concordar','As conversas quase sempre beneficiam mais ela','Ela só se interessa por mim quando ganha algo','Ela usa meus pontos fracos (aprovação, medo de perder)','Ela muda a história e eu acabo duvidando de mim','Tenho medo de dizer "não" para ela'];
+const word=v=>v<=2?'Tranquilo':v<=4?'Incomodado':v<=6?'Bem mexido':v<=8?'Muito forte':'No limite';
+
+/* ---------- sessão ---------- */
+let S=null,si=0,timers=[],curChk=null;
+app.addEventListener('click',()=>setTimeout(()=>curChk&&curChk(),0));
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+function newS(e){return{id:e.id,emo:e.nome,area:e.area,fam:e.fam,antes:5,depois:null,corpo:[],palavra:'',gat:'',nec:'',hist:'',fato:'',pct:30,amigo:'',rota:'',passo:'',quando:'hoje',f1:'',f2:'',f3:'',g:[0,0,0,0,0],breath:false,quem:'',nome:'',sinais:[],resp:'',meu:3,result:'',mq:[]}}
+function breathBox(){return `<div class="card" style="text-align:center"><div class="mini" id="mc"><span id="mn"></span></div><p class="phase" id="mph">${S.breath?'Feito.':'Respiração 4-8: 4 para dentro, 8 para fora'}</p><button class="chip" id="mgo" aria-pressed="false">${S.breath?'Fazer de novo':'Começar (48 s)'}</button></div>`}
+function bindBreath(){const b=document.getElementById('mgo');if(!b)return;b.onclick=()=>{clear();const c=document.getElementById('mc'),n=document.getElementById('mn'),ph=document.getElementById('mph');let t=0;
+ for(let r=0;r<4;r++)[['Puxe o ar',4],['Solte devagar',8]].forEach(([x,s],j)=>{timers.push(setTimeout(()=>{ph.textContent=`${x} (${r+1}/4)`;c.style.transitionDuration=s+'s';c.style.transform=j?'scale(.55)':'scale(1)'},t*1e3));
+  for(let k=0;k<s;k++)timers.push(setTimeout(()=>n.textContent=k+1,(t+k)*1e3));t+=s});
+ timers.push(setTimeout(()=>{ph.textContent='Feito. Pode continuar.';n.textContent='';S.breath=true},t*1e3))}}
+function slider(id,val,lbl){return `<div class="card"><div class="big2" id="${id}v">${val}</div><div class="lbl" id="${id}w">${word(val)}</div><input type="range" min="0" max="10" value="${val}" id="${id}" aria-label="${lbl}"><div class="scale"><span>0 calmo</span><span>10 no limite</span></div></div>`}
+function bindSlider(id,fn){const r=document.getElementById(id);const up=()=>{const v=+r.value;document.getElementById(id+'v').textContent=v;document.getElementById(id+'w').textContent=word(v);fn(v)};r.oninput=up;up()}
+const toggle=(sel,attr,fn)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(b.getAttribute(attr));});
+
+const ST={
+termo:{t:'Intensidade',r:e=>`<h2>Quanto ${lc(e.nome).startsWith('o outro')?'isso mexe':'está forte'} agora?</h2><p class="mut">De 0 a 10. Seja honesto, é só para você.</p>${slider('ta',S.antes,'Intensidade agora')}<div id="lv"></div>`,
+ b(){bindSlider('ta',v=>{S.antes=v;document.getElementById('lv').innerHTML=v>=7?`<div class="live"><b>Acima de 7, a parte do cérebro que pensa fica fraca.</b> Por isso o próximo passo é acalmar o corpo primeiro.</div>`:`<div class="live">Bom nível para trabalhar. Vamos entender o que está acontecendo.</div>`})}},
+corpo:{t:'Corpo',r:()=>`<h2>Primeiro o corpo</h2><p class="mut">${S.antes>=7?'Faça a respiração antes de seguir.':'Se quiser, faça a respiração. Depois toque onde você sente.'}</p>${breathBox()}
+ <h3 style="margin-top:6px">Onde você sente?</h3><div class="bodymap"><svg viewBox="20 10 440 960" aria-label="Mapa do corpo"><defs><clipPath id="cb"><path d="M233 23 L223 27 L213 35 L204 49 L200 62 L199 78 L202 94 L207 105 L216 117 L219 126 L219 137 L216 151 L209 157 L189 159 L174 165 L151 169 L144 173 L138 179 L131 193 L90 342 L86 367 L69 437 L69 441 L66 450 L66 454 L63 463 L60 480 L56 489 L53 492 L48 501 L47 517 L50 529 L55 539 L63 546 L70 546 L75 541 L77 535 L77 523 L73 509 L73 499 L79 491 L83 483 L104 412 L104 409 L107 402 L109 392 L112 385 L114 375 L120 357 L124 349 L147 281 L153 268 L157 264 L160 264 L164 270 L166 278 L172 334 L173 335 L173 341 L175 348 L175 354 L176 355 L176 361 L177 362 L177 368 L178 369 L178 375 L181 390 L181 402 L169 456 L168 475 L163 492 L162 507 L163 508 L163 518 L164 519 L168 570 L169 571 L171 601 L172 602 L172 611 L173 612 L173 622 L174 623 L174 632 L175 633 L175 643 L176 644 L178 674 L179 675 L179 684 L180 685 L181 706 L182 707 L183 741 L184 742 L186 769 L188 779 L192 829 L193 830 L193 840 L194 841 L194 851 L195 852 L196 874 L197 875 L197 885 L198 886 L198 896 L199 897 L198 920 L195 930 L191 937 L190 946 L194 953 L202 957 L213 956 L218 953 L222 947 L222 926 L223 925 L224 906 L225 905 L226 868 L227 867 L228 831 L229 830 L229 813 L230 812 L228 693 L229 692 L229 673 L230 672 L230 654 L231 653 L231 636 L232 635 L234 593 L235 592 L235 583 L236 582 L237 571 L240 566 L243 571 L244 582 L245 583 L245 592 L246 593 L248 635 L249 636 L249 653 L250 654 L250 672 L251 673 L251 692 L252 693 L250 812 L251 813 L252 849 L253 850 L253 867 L254 868 L255 905 L256 906 L256 917 L258 926 L258 947 L261 952 L265 955 L270 957 L278 957 L286 953 L290 946 L289 937 L285 930 L282 920 L281 897 L282 896 L282 886 L283 885 L283 875 L284 874 L285 852 L286 851 L286 841 L287 840 L287 830 L288 829 L292 779 L293 778 L294 760 L295 759 L295 751 L297 741 L298 707 L299 706 L302 664 L303 663 L307 612 L308 611 L308 602 L309 601 L309 591 L310 590 L314 539 L315 538 L317 508 L318 507 L317 492 L312 475 L311 456 L299 402 L299 390 L300 389 L300 382 L301 381 L305 348 L308 334 L314 278 L316 270 L320 264 L323 264 L327 268 L333 281 L356 349 L360 357 L366 375 L368 385 L371 392 L371 395 L376 409 L376 412 L397 483 L401 491 L407 499 L407 509 L403 523 L403 535 L405 541 L410 546 L417 546 L425 539 L430 529 L432 522 L433 505 L429 495 L424 489 L420 480 L417 463 L414 454 L414 450 L411 441 L411 437 L394 367 L390 342 L382 315 L381 308 L379 304 L378 297 L376 293 L375 286 L373 282 L372 275 L370 271 L369 264 L367 260 L366 253 L364 249 L363 242 L361 238 L360 231 L358 227 L357 220 L355 216 L354 209 L347 188 L342 179 L336 173 L329 169 L306 165 L291 159 L271 157 L264 151 L261 137 L261 126 L264 117 L273 105 L278 94 L281 78 L280 62 L278 54 L273 43 L264 32 L257 27 L247 23Z"/></clipPath></defs><g clip-path="url(#cb)"><rect class="skin" x="0" y="0" width="480" height="1000"/>
+ <rect class="zone" data-z="cabeca" x="0" y="0" width="480" height="90"/><rect class="zone" data-z="maxilar" x="170" y="92" width="140" height="40"/>
+ <rect class="zone" data-z="ombros" x="0" y="160" width="480" height="60"/><rect class="zone" data-z="peito" x="150" y="222" width="180" height="116"/>
+ <rect class="zone" data-z="estomago" x="150" y="340" width="180" height="168"/><polygon class="zone" data-z="maos" points="0,222 158,222 162,290 150,620 0,620"/><polygon class="zone" data-z="maos" points="480,222 322,222 318,290 330,620 480,620"/>
+ <rect class="zone" data-z="pernas" x="150" y="510" width="180" height="490"/></g><path class="outl" d="M233 23 L223 27 L213 35 L204 49 L200 62 L199 78 L202 94 L207 105 L216 117 L219 126 L219 137 L216 151 L209 157 L189 159 L174 165 L151 169 L144 173 L138 179 L131 193 L90 342 L86 367 L69 437 L69 441 L66 450 L66 454 L63 463 L60 480 L56 489 L53 492 L48 501 L47 517 L50 529 L55 539 L63 546 L70 546 L75 541 L77 535 L77 523 L73 509 L73 499 L79 491 L83 483 L104 412 L104 409 L107 402 L109 392 L112 385 L114 375 L120 357 L124 349 L147 281 L153 268 L157 264 L160 264 L164 270 L166 278 L172 334 L173 335 L173 341 L175 348 L175 354 L176 355 L176 361 L177 362 L177 368 L178 369 L178 375 L181 390 L181 402 L169 456 L168 475 L163 492 L162 507 L163 508 L163 518 L164 519 L168 570 L169 571 L171 601 L172 602 L172 611 L173 612 L173 622 L174 623 L174 632 L175 633 L175 643 L176 644 L178 674 L179 675 L179 684 L180 685 L181 706 L182 707 L183 741 L184 742 L186 769 L188 779 L192 829 L193 830 L193 840 L194 841 L194 851 L195 852 L196 874 L197 875 L197 885 L198 886 L198 896 L199 897 L198 920 L195 930 L191 937 L190 946 L194 953 L202 957 L213 956 L218 953 L222 947 L222 926 L223 925 L224 906 L225 905 L226 868 L227 867 L228 831 L229 830 L229 813 L230 812 L228 693 L229 692 L229 673 L230 672 L230 654 L231 653 L231 636 L232 635 L234 593 L235 592 L235 583 L236 582 L237 571 L240 566 L243 571 L244 582 L245 583 L245 592 L246 593 L248 635 L249 636 L249 653 L250 654 L250 672 L251 673 L251 692 L252 693 L250 812 L251 813 L252 849 L253 850 L253 867 L254 868 L255 905 L256 906 L256 917 L258 926 L258 947 L261 952 L265 955 L270 957 L278 957 L286 953 L290 946 L289 937 L285 930 L282 920 L281 897 L282 896 L282 886 L283 885 L283 875 L284 874 L285 852 L286 851 L286 841 L287 840 L287 830 L288 829 L292 779 L293 778 L294 760 L295 759 L295 751 L297 741 L298 707 L299 706 L302 664 L303 663 L307 612 L308 611 L308 602 L309 601 L309 591 L310 590 L314 539 L315 538 L317 508 L318 507 L317 492 L312 475 L311 456 L299 402 L299 390 L300 389 L300 382 L301 381 L305 348 L308 334 L314 278 L316 270 L320 264 L323 264 L327 268 L333 281 L356 349 L360 357 L366 375 L368 385 L371 392 L371 395 L376 409 L376 412 L397 483 L401 491 L407 499 L407 509 L403 523 L403 535 L405 541 L410 546 L417 546 L425 539 L430 529 L432 522 L433 505 L429 495 L424 489 L420 480 L417 463 L414 454 L414 450 L411 441 L411 437 L394 367 L390 342 L382 315 L381 308 L379 304 L378 297 L376 293 L375 286 L373 282 L372 275 L370 271 L369 264 L367 260 L366 253 L364 249 L363 242 L361 238 L360 231 L358 227 L357 220 L355 216 L354 209 L347 188 L342 179 L336 173 L329 169 L306 165 L291 159 L271 157 L264 151 L261 137 L261 126 L264 117 L273 105 L278 94 L281 78 L280 62 L278 54 L273 43 L264 32 L257 27 L247 23Z"/></svg><div id="tips"></div></div>`,
+ b(){bindBreath();const d=()=>{app.querySelectorAll('.zone').forEach(z=>z.classList.toggle('on',S.corpo.includes(z.dataset.z)));
+  document.getElementById('tips').innerHTML=S.corpo.length?S.corpo.map(k=>`<div class="live"><b>${BODY[k][0]}:</b> ${BODY[k][1]}</div>`).join(''):'<p class="mut">Toque nas partes do corpo.</p>'};
+  app.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{const k=z.dataset.z;S.corpo=S.corpo.includes(k)?S.corpo.filter(x=>x!==k):[...S.corpo,k];d()});d()}},
+nome:{t:'Nome exato',r:e=>`<h2>Qual é a palavra exata?</h2><p class="mut">Dar o nome certo já diminui a força da emoção.</p>${chips(e.esc,S.palavra,'w')}<div id="lv"></div>`,
+ b(){const d=()=>{app.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.palavra));
+  document.getElementById('lv').innerHTML=S.palavra?`<div class="live">${WI[S.palavra]||''}</div>${['pânico','fúria','humilhação','luto'].includes(S.palavra)?'<button class="sos2" data-sos>Preciso de ajuda agora: CVV 188 · SAMU 192</button>':''}`:''};
+  toggle('[data-w]','data-w',v=>{S.palavra=v;d()});d()},ok:()=>!!S.palavra},
+gat:{t:'Gatilho',r:e=>`<h2>O que disparou?</h2><div class="live" style="margin-top:0"><b>Sobre ${esc(lc(e.nome))}:</b> ${e.gat}</div><p class="mut">Escolha o mais próximo.</p>${chips(Object.keys(GAT[e.area]),S.gat,'g')}<div id="lv"></div>`,
+ b(e){const d=()=>{app.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.gat));document.getElementById('lv').innerHTML=S.gat?`<div class="live">${GAT[e.area][S.gat]}</div>`:''};
+  toggle('[data-g]','data-g',v=>{S.gat=v;d()});d()},ok:()=>!!S.gat},
+nec:{t:'Necessidade',r:()=>`<h2>Que necessidade sua foi tocada?</h2><p class="mut">Todo gatilho protege uma necessidade. Escolha a que mais pesa.</p>
+ <div class="opts">${Object.entries(NEC).map(([k,v])=>`<button class="opt" data-n="${k}" aria-pressed="${S.nec===k}"><span><b>${k}</b><small>${v[0]}</small></span></button>`).join('')}</div><div id="lv"></div>`,
+ b(){const d=()=>{app.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===S.nec));
+  document.getElementById('lv').innerHTML=S.nec?`<div class="live"><b>Camada mais funda:</b> muita gente carrega, desde a infância, a crença ${NEC[S.nec][1]} Pergunte: isso ainda é verdade para mim hoje?</div>`:''};
+  toggle('[data-n]','data-n',v=>{S.nec=v;d()});d()},ok:()=>!!S.nec},
+pens:{t:'Fato ou história',r:()=>`<h2>Fato ou história?</h2><p class="mut">A emoção informa sobre a realidade, mas não é a realidade.</p>
+ <div class="card"><label for="ph">Que história eu estou contando para mim?</label><textarea id="ph" placeholder="Ex.: Ele me interrompeu porque não me respeita.">${esc(S.hist)}</textarea>
+ <label for="pf">O que é fato? (o que uma câmera teria gravado)</label><textarea id="pf" placeholder="Ex.: Ele falou enquanto eu explicava o número da loja.">${esc(S.fato)}</textarea></div>
+ <div class="card"><p style="font-weight:800;margin:0">Quanto da história é certeza?</p><div class="big2" id="pcv" style="font-size:42px">${S.pct}%</div><input type="range" min="0" max="100" step="5" value="${S.pct}" id="pc" aria-label="Quanto é certeza"></div>
+ <div class="card"><label for="pa" style="margin-top:0">O que você diria a um amigo nessa situação?</label><textarea id="pa" placeholder="Ex.: Pode ter sido pressa dele, não falta de respeito.">${esc(S.amigo)}</textarea></div><div id="lv"></div>`,
+ b(){const ids=['ph','pf','pc','pa'].map(x=>document.getElementById(x));const d=()=>{S.hist=ids[0].value.trim();S.fato=ids[1].value.trim();S.pct=+ids[2].value;S.amigo=ids[3].value.trim();document.getElementById('pcv').textContent=S.pct+'%';
+  document.getElementById('lv').innerHTML=S.hist?`<div class="live"><b>Seu pensamento equilibrado:</b><br>"A história que eu conto é que ${esc(lc(trim(S.hist)))}.${S.fato?' O fato é que '+esc(lc(trim(S.fato)))+'.':''} Disso, só uns ${S.pct}% é certeza.${S.amigo?' '+esc(trim(S.amigo))+'.':''}"</div>`:''};ids.forEach(x=>x.oninput=d);d()},ok:()=>S.hist.length>2},
+acao:{t:'O que fazer',r:e=>acaoR(e),b:e=>acaoB(e),ok:()=>!!S.rota},
+fim:{t:'Resultado',r:()=>{if(S.depois===null)S.depois=Math.max(0,S.antes-2);return `<h2>E agora, como está?</h2><p class="mut">Mesma régua de antes.</p>${slider('td',S.depois,'Intensidade agora')}<div id="res"></div>`},
+ b(e){bindSlider('td',v=>{S.depois=v;const d=S.antes-v,p=S.antes?Math.round(d/S.antes*100):0;
+  document.getElementById('res').innerHTML=`<div class="card"><div class="cmp"><div class="a"><span>Antes</span><span><i style="width:${S.antes*10}%"></i></span><b>${S.antes}</b></div><div><span>Agora</span><span><i style="width:${v*10}%"></i></span><b>${v}</b></div></div>
+  <p style="font-weight:800;margin:6px 0 0">${d>0?`Caiu ${d} ponto${d>1?'s':''} (${p}%). Você fez o alarme baixar.`:d===0?'Ficou igual. Tudo bem: às vezes leva mais tempo. Repita a respiração ou caminhe 5 minutos.':'Subiu. Isso acontece. Se estiver difícil, use Ajuda agora: CVV 188.'}</p>${S.passo?`<p class="mut" style="margin-top:8px">Seu passo: <b>${esc(S.passo)}</b> (${esc(S.quando)}).</p>`:''}</div>
+  <div class="card"><p class="mut" style="margin:0">Frase para lembrar</p><p class="quote">${e.frase}</p></div>`})}}};
+
+function acaoR(e){
+ const tip=`<div class="live" style="margin-top:0"><b>Para ${esc(lc(e.nome))}:</b> ${e.faca}</div>`;
+ const R={pessoal:['Agir: isso depende de mim','Soltar: não depende de mim','Parte depende, parte não'],profissional:['Vou conversar com a pessoa','Vou resolver sozinho','Vou deixar passar'],familiar:['Vou conversar','Preciso de um tempo antes','Vou cuidar de mim primeiro']}[e.area];
+ return `<h2>O que você vai fazer?</h2>${tip}${chips(R,S.rota,'r')}<div id="ar"></div>`}
+function acaoB(e){
+ const ar=()=>document.getElementById('ar');
+ const passo=`<div class="card"><label for="ap" style="margin-top:0">Qual é o menor passo possível?</label><input type="text" id="ap" value="${esc(S.passo)}" placeholder="Ex.: Mandar mensagem para o gerente às 14h"><div style="margin-top:10px">${chips(['agora','hoje','amanhã'],S.quando,'q')}</div></div>`;
+ const soltar=`<div class="card"><p style="font-weight:800">Volte para o agora: 5-4-3-2-1</p><p class="mut">Olhe em volta e toque em cada linha quando achar.</p><div class="g54">${[['5 coisas que você vê',5],['4 que você toca',4],['3 sons que você ouve',3],['2 cheiros',2],['1 respiração lenta',1]].map(([x,n],k)=>`<button data-k="${k}" class="${S.g[k]>=n?'done':''}"><span>${x}</span><b>${Math.min(S.g[k],n)}/${n}</b></button>`).join('')}</div></div>`;
+ const fato=S.fato||S.hist||'';
+ const prof=`<div class="card"><p style="font-weight:800">Monte a conversa em 3 partes</p>
+  <label for="f1">1. O que aconteceu (só o fato)</label><input type="text" id="f1" value="${esc(S.f1||fato)}">
+  <label for="f2">2. O impacto disso</label><input type="text" id="f2" value="${esc(S.f2)}" placeholder="Ex.: o relatório da loja atrasou">
+  <label for="f3">3. O que eu espero daqui pra frente</label><input type="text" id="f3" value="${esc(S.f3)}" placeholder="Ex.: que me avise antes do prazo"></div><div id="scr"></div>`;
+ const fam=`<div class="card"><p style="font-weight:800">Monte a mensagem sem acusar</p>
+  <label for="f1">Quando… (o fato)</label><input type="text" id="f1" value="${esc(S.f1||fato)}">
+  <label for="f3">Você poderia… (o pedido)</label><input type="text" id="f3" value="${esc(S.f3)}" placeholder="Ex.: me avisar quando for chegar tarde"></div><div id="scr"></div>`;
+ const tempo=`<div class="script">"Estou com a cabeça cheia agora e não quero falar do jeito errado. Me dá 10 minutos e eu volto para a gente conversar."</div>${breathBox()}`;
+ function d(){app.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===S.rota));const r=S.rota;let h='';
+  if(e.area==='pessoal')h=r.startsWith('Agir')?passo:r.startsWith('Soltar')?soltar:r?passo+soltar:'';
+  if(e.area==='profissional')h=r==='Vou conversar com a pessoa'?prof:r==='Vou resolver sozinho'?passo:r?`<div class="live">Deixar passar é uma escolha, não fuga, quando o assunto é pequeno. Pergunte: daqui a uma semana isso vai importar?</div>${soltar}`:'';
+  if(e.area==='familiar')h=r==='Vou conversar'?fam:r==='Preciso de um tempo antes'?tempo:r?passo:'';
+  ar().innerHTML=h;bindBreath();
+  const ap=document.getElementById('ap');if(ap)ap.oninput=()=>S.passo=ap.value.trim();
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{S.quando=b.dataset.q;app.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,mx=[5,4,3,2,1][k];S.g[k]=Math.min(S.g[k]+1,mx);b.classList.toggle('done',S.g[k]>=mx);b.querySelector('b').textContent=`${S.g[k]}/${mx}`});
+  const f=['f1','f2','f3'].map(x=>document.getElementById(x));if(document.getElementById('scr')){const sc=()=>{S.f1=f[0]?.value.trim()||'';S.f2=f[1]?.value.trim()||'';S.f3=f[2]?.value.trim()||'';
+   const txt=e.area==='profissional'?`"Quero falar com você sobre uma coisa. ${S.f1?'Aconteceu que '+lc(trim(S.f1))+'. ':''}${S.f2?'Isso fez com que '+lc(trim(S.f2))+'. ':''}${S.f3?'Daqui pra frente, eu espero '+lc(trim(S.f3))+'. ':''}Posso contar com você?"`
+    :`"${S.f1?'Quando '+lc(trim(S.f1))+', ':''}eu me senti ${S.palavra||lc(e.nome)}${S.nec?', porque preciso de '+lc(S.nec):''}. ${S.f3?'Você poderia '+lc(trim(S.f3))+'?':''}"`;
+   document.getElementById('scr').innerHTML=`<p class="mut" style="margin:6px 0 0">Sua frase pronta:</p><div class="script" id="sct">${esc(txt)}</div><button class="copy" id="cp">Copiar frase</button>`;
+   document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado'}catch(x){ev.target.textContent='Segure o texto para copiar'}}};
+   f.forEach(x=>x&&(x.oninput=sc));sc()}}
+ toggle('[data-r]','data-r',v=>{S.rota=v;d()});d()}
+
+/* fluxo "quando é o outro" */
+const OT={
+quem:{t:'Quem',r:()=>`<h2>Com quem está acontecendo?</h2>${chips(['Alguém da equipe','Esposa','Filho','Outra pessoa'],S.quem,'p')}<label for="on">Nome ou apelido (opcional)</label><input type="text" id="on" value="${esc(S.nome)}" placeholder="Ex.: Carlos">`,
+ b(){toggle('[data-p]','data-p',v=>{S.quem=v;app.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===v))});const o=document.getElementById('on');o.oninput=()=>S.nome=o.value.trim()},ok:()=>!!S.quem},
+sinais:{t:'Sinais',r:e=>`<h2>Que sinais você está vendo?</h2><p class="mut">O corpo vaza o que a boca não diz. Marque os que percebe.</p><div class="opts">${OTHER[e.id].sinais.map(x=>`<button class="opt" data-s="${esc(x)}" aria-pressed="${S.sinais.includes(x)}"><span><b>${esc(x)}</b></span></button>`).join('')}</div><div id="lv"></div>`,
+ b(e){const d=()=>{app.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',S.sinais.includes(b.dataset.s)));const n=S.sinais.length;
+  document.getElementById('lv').innerHTML=n?`<div class="live"><b>${n>=3?'Leitura forte':'Leitura inicial'} (${n} de 5 sinais).</b> ${OTHER[e.id].sig}</div>`:''};
+  toggle('[data-s]','data-s',v=>{S.sinais=S.sinais.includes(v)?S.sinais.filter(x=>x!==v):[...S.sinais,v];d()});d()},ok:()=>S.sinais.length>0},
+meu:{t:'Seu centro',r:()=>`<h2>E você, como está perto disso?</h2><p class="mut">Emoção pega. Perto de alguém agitado, você absorve o clima dele.</p>${slider('tm',S.meu,'Como você está')}<div id="lv"></div>`,
+ b(){bindSlider('tm',v=>{S.meu=v;S.antes=v;document.getElementById('lv').innerHTML=v>=6?`<div class="live"><b>Proteja seu centro antes de responder.</b></div>${breathBox()}`:`<div class="live">Você está estável. Ótimo: sua calma vai ajudar a acalmar o outro.</div>`;bindBreath()})}},
+resp:{t:'Resposta',r:e=>`<h2>Como responder</h2><div class="live" style="margin-top:0"><b>${OTHER[e.id].pre}</b> ${e.faca}</div>${chips(OTHER[e.id].resp,S.resp,'x')}<div id="scr"></div>`,
+ b(e){const d=()=>{app.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===S.resp));if(!S.resp)return;const txt=RESPTXT[S.resp](S.nome||({'Esposa':'Amor','Filho':'Filho'}[S.quem]||'Ei'));
+  document.getElementById('scr').innerHTML=`<p class="mut" style="margin:8px 0 0">Frase pronta para usar:</p><div class="script">${esc(txt)}</div><button class="copy" id="cp">Copiar frase</button>`;
+  document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado'}catch(x){ev.target.textContent='Segure o texto para copiar'}}};
+  toggle('[data-x]','data-x',v=>{S.resp=v;S.rota=v;d()});d()},ok:()=>!!S.resp},
+como:{t:'Depois',r:e=>`<h2>Depois da conversa</h2><p class="mut">Volte aqui depois e registre como foi. Também pode concluir agora.</p>${chips(['Melhorou','Ficou igual','Piorou','Ainda não conversei'],S.result,'c')}<div id="lv"></div><div class="card"><p class="mut" style="margin:0">Frase para lembrar</p><p class="quote">${e.frase}</p></div>`,
+ b(){const d=()=>{app.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.result));
+  document.getElementById('lv').innerHTML={'Melhorou':'<div class="live"><b>Isso é sintonia emocional.</b> Você respondeu à necessidade, não só ao comportamento.</div>','Ficou igual':'<div class="live">Às vezes a pessoa precisa de tempo. Volte ao assunto mais tarde, com calma.</div>','Piorou':'<div class="live">Acontece. Pergunte: eu estava no meu centro? Tente de novo depois, começando por reconhecer o que ela sente.</div>','Ainda não conversei':'<div class="live">Guarde a frase pronta e escolha um momento calmo.</div>'}[S.result]||''};
+  toggle('[data-c]','data-c',v=>{S.result=v;d()});d()}}};
+const MT={
+teste:{t:'Teste',r:()=>`<h2>Estou sendo manipulado?</h2><p class="mut">Pense numa pessoa específica e marque o que é verdade.</p><div class="opts">${MANIP.map((x,k)=>`<button class="opt" data-m="${k}" aria-pressed="${S.mq.includes(k)}"><span><b>${x}</b></span></button>`).join('')}</div><div id="lv"></div>`,
+ b(){const d=()=>{app.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',S.mq.includes(+b.dataset.m)));const n=S.mq.length;
+  document.getElementById('lv').innerHTML=`<div class="live"><b>${n} de ${MANIP.length}.</b> ${n<=1?'Poucos sinais. Relações têm atritos normais.':n<=3?'Sinais de atenção. Observe como você se sente depois das próximas conversas.':'Muitos sinais. Essa relação pode estar te usando. O próximo passo mostra como se proteger.'}</div>`};
+  toggle('[data-m]','data-m',v=>{v=+v;S.mq=S.mq.includes(v)?S.mq.filter(x=>x!==v):[...S.mq,v];d()});d()}},
+limite:{t:'Proteção',r:e=>`<h2>Como se proteger</h2><div class="live" style="margin-top:0">${e.faca}</div>
+ <div class="opts">${[['Pedir tempo antes de responder','"Vou pensar e te respondo amanhã."'],['Dizer não sem justificar demais','"Não vou conseguir dessa vez."'],['Voltar aos fatos','"Eu me lembro diferente. Vamos olhar o que foi combinado por escrito?"'],['Diminuir a distância','Menos conversas a sós, mais conversas com outras pessoas por perto.']].map(([a,b])=>`<div class="card" style="margin:0"><b>${a}</b><p class="mut" style="margin:4px 0 0">${b}</p></div>`).join('')}</div>
+ <div class="card"><p class="mut" style="margin:0">Frase para lembrar</p><p class="quote">${e.frase}</p></div>`,b(){}}};
+
+function flowFor(e){if(e.id==='manipulado')return[MT.teste,MT.limite];if(e.area==='outro')return[OT.quem,OT.sinais,OT.meu,OT.resp,OT.como];return[ST.termo,ST.corpo,ST.nome,ST.gat,ST.nec,ST.pens,ST.acao,ST.fim]}
+function emo(id){
+ const e=E.find(x=>x.id===id);if(!e)return home();
+ if(!S||S.id!==id){S=newS(e);si=0}
+ document.body.classList.add('sess');renderStep(e)}
+function renderStep(e){clear();const F=flowFor(e),s=F[si];
+ app.innerHTML=`<div class="sprog"><small>${esc(e.nome)} · passo ${si+1} de ${F.length}</small><div class="track"><i style="width:${(si+1)/F.length*100}%"></i></div></div><div class="st">${s.r(e)}</div><button class="sos2" data-sos>Ajuda agora: CVV 188</button>`;
+ s.b&&s.b(e);let nav=document.getElementById('snav');
+ if(!nav){nav=document.createElement('nav');nav.className='snav';nav.id='snav';nav.innerHTML='<div><button id="sPrev">Voltar</button><button id="sNext">Continuar</button></div>';document.body.appendChild(nav)}
+ const p=document.getElementById('sPrev'),n=document.getElementById('sNext');
+ p.textContent=si?'Voltar':'Sair';n.textContent=si===F.length-1?'Concluir e salvar':'Continuar';
+ const chk=()=>{n.disabled=s.ok?!s.ok():false};chk();curChk=chk;app.oninput=chk;
+ p.onclick=()=>{if(si){si--;renderStep(e)}else{endSess();go('area-'+e.area)}};
+ n.onclick=()=>{if(si<F.length-1){si++;renderStep(e);window.scrollTo(0,0)}else saveSess(e)};
+ window.scrollTo(0,0)}
+function endSess(){clear();curChk=null;document.body.classList.remove('sess');document.getElementById('snav')?.remove();app.oninput=null}
+function saveSess(e){
+ const d=store.get('sessoes',[]);
+ d.push({t:Date.now(),id:e.id,emo:e.nome,area:e.area,antes:S.antes,depois:S.depois??S.antes,corpo:S.corpo,palavra:S.palavra,gat:S.gat,nec:S.nec,rota:S.rota,passo:S.passo,quem:S.quem,result:S.result,manip:e.id==='manipulado'?S.mq.length:null});
+ store.set('sessoes',d);S=null;endSess();
+ app.innerHTML=`<div class="st"><h2>Sessão salva</h2><p>Você parou, olhou para dentro e escolheu o que fazer. Isso é treino, e cada sessão deixa a próxima mais fácil.</p>
+ <button class="cta" data-go="padroes">${ic('target')}Ver meus padrões</button><button class="cta alt" data-go="">Voltar ao início</button></div>`}
+
+/* ---------- cabeçalho e barra ---------- */
+function setHead(h){const t=document.getElementById('hdT'),bk=document.getElementById('nBack');
+ const home=!h;t.className='ttl'+(home?' logo':'');t.innerHTML=home?'<b>&amp;</b>motion':h.startsWith('area-')?'O que você está sentindo?':'';
+ bk.classList.toggle('hid',home);
+ document.querySelectorAll('.bar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===h))}
+/* ---------- telas ---------- */
+function home(){
+ const d=store.get('sessoes',[]);const last=d.slice(-7);const drop=last.filter(x=>x.antes!=null).reduce((a,x)=>a+(x.antes-x.depois),0);
+ const h=new Date().getHours(),oi=h<12?'Bom dia.':h<18?'Boa tarde.':'Boa noite.';const u=d[d.length-1];
+ app.innerHTML=`<p class="hello">${oi}</p>
+ <p class="mut">Seu cérebro dispara alarmes antigos. Aqui você ganha os segundos entre o alarme e a atitude.</p>
+ ${u?`<div class="last"><small>Última sessão · ${new Date(u.t).toLocaleDateString('pt-BR')}</small><b>${esc(u.emo)}${u.area!=='outro'?`: ${u.antes} → ${u.depois}`:''}</b><p>${d.length} ${d.length>1?'sessões':'sessão'} feita${d.length>1?'s':''}. ${d.length>1?'Nas últimas, seu':'Nessa sessão, seu'} nível caiu ${drop} ponto${drop===1?'':'s'}${d.length>1?' no total':''}.</p><button data-go="padroes">Ver meus padrões ${ic('chev','r90')}</button></div>`:''}
+ <p class="sec">O que está pegando agora?</p>
+ <div class="ga">${Object.entries(AREAS).map(([k,a])=>`<button class="tile" data-go="area-${k}"><span class="ring">${ic(a.i)}</span><span><b>${a.t}</b><small>${a.s}</small></span></button>`).join('')}</div>
+ <p class="sec">Ferramentas rápidas</p>
+ <div class="tools"><button class="tool" data-tool="breath"><span>${ic('wave')}</span>Respirar</button><button class="tool" data-tool="relax"><span>${ic('hand')}</span>Relaxar</button><button class="tool" data-go="pratica"><span>${ic('book')}</span>Prática</button><button class="tool" data-go="padroes"><span>${ic('target')}</span>Padrões</button></div>
+ <button class="row" data-go="sobre"><span class="ring">${ic('shield')}</span><span><b>Sobre e privacidade</b><small>Seus dados ficam só no seu celular</small></span></button>
+ <button class="cta alt" id="share" style="margin-top:14px">${ic('heart')}Compartilhar o &amp;motion</button><p class="mut" id="shareMsg" style="text-align:center;font-size:14px"></p>
+ <div style="margin-top:12px">${acc('Por que isso funciona',`<p>Imagine um segurança que vigia há 30 anos um prédio vazio e ainda dispara alarme por qualquer barulho. Muitos alarmes do seu cérebro foram instalados na infância e continuam tocando hoje.</p>
+ <p>Uma emoção <b>informa</b> sobre a realidade, mas <b>não é</b> a realidade. Cada sessão treina o cérebro a baixar o alarme mais rápido.</p>
+ <p class="mut">Exemplo: Marcos gritava com a equipe por uma planilha atrasada. Hoje ele sente o calor subindo pelo pescoço, respira 4 por 8, dá nome ao que sente e responde firme, sem gritar.</p>`)}</div>`;
+ document.getElementById('share').onclick=shareApp}
+const FAM={raiva:'Raiva',medo:'Medo',triste:'Tristeza',vergonha:'Vergonha',culpa:'Culpa'};
+function emRow(e,i){const sub=e.nome!==e.curto?`<small>${esc(e.nome)}</small>`:'';return `<button class="em" style="animation-delay:${i*35}ms" data-go="e-${e.id}" aria-label="${esc(e.nome)}"><span class="ring">${ic(e.ic)}</span><span><b>${esc(e.curto)}${e.novo?'<span class="tag">novo</span>':''}</b>${sub}</span><span class="go">›</span></button>`}
+function areaList(k,q){
+ q=(q||'').trim().toLowerCase();const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const list=q?E.filter(e=>norm(e.nome+' '+e.curto).includes(norm(q))):E.filter(e=>e.area===k);
+ if(!list.length)return '<p class="empty">Nada encontrado.</p>';
+ let h='',i=0;Object.keys(FAM).forEach(f=>{const g=list.filter(e=>e.fam===f);if(!g.length)return;h+=`<p class="fam"><i></i>${FAM[f]}</p>`+g.map(e=>emRow(e,i++)).join('')});return h}
+function area(k){const a=AREAS[k];if(!a)return home();
+ app.innerHTML=`<div class="atabs" role="tablist">${Object.entries(AREAS).map(([x,v])=>`<button class="atab" data-go="area-${x}" aria-pressed="${x===k}">${x==='outro'?'O outro':v.t}</button>`).join('')}</div>
+ <label class="srch">${ic('search')}<input type="search" id="q" placeholder="Procurar emoção…" aria-label="Procurar emoção"></label>
+ <p class="mut" style="font-size:14px">Toque no que você está sentindo. Abre uma sessão guiada de 3 a 5 minutos.</p>
+ <div id="lst">${areaList(k)}</div>`;
+ const q=document.getElementById('q');q.oninput=()=>{const on=!!q.value.trim();app.querySelector('.atabs').classList.toggle('all',on);document.getElementById('lst').innerHTML=(on?'<p class="mut" style="font-size:13px;margin:8px 0 0">Resultado em todas as áreas</p>':'')+areaList(k,q.value)};
+}
+function topN(arr,n=3){const c={};arr.forEach(x=>{if(x)c[x]=(c[x]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function padroes(){
+ const d=store.get('sessoes',[]);const self=d.filter(x=>x.area!=='outro');
+ if(!d.length){app.innerHTML=`<h2>Meus padrões</h2><div class="card"><p>Ainda vazio. Faça algumas sessões e aqui vai aparecer:</p><p class="mut">o que mais te dispara, em que área, onde o corpo avisa primeiro, qual necessidade mais pesa e qual caminho baixa mais o seu nível.</p></div><button class="cta" data-go="">Fazer a primeira sessão</button>${backupCard()}`;bindBackup();return}
+ const avg=self.length?(self.reduce((a,x)=>a+(x.antes-x.depois),0)/self.length).toFixed(1).replace('.',','):'0';
+ const rotas={};self.forEach(x=>{if(!x.rota)return;(rotas[x.rota]=rotas[x.rota]||[]).push(x.antes-x.depois)});
+ const best=Object.entries(rotas).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]).sort((a,b)=>b[1]-a[1])[0];
+ const last=self.slice(-12),mx=10;
+ const kv=(t,list,map=x=>x)=>`<div class="card"><h3>${t}</h3>${list.length?list.map(([k,v])=>`<div class="kv"><span>${esc(map(k))}</span><b>${v}x</b></div>`).join(''):'<p class="mut">Sem dados ainda.</p>'}</div>`;
+ app.innerHTML=`<h2>Meus padrões</h2>
+ <div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="stat">${d.length}</div><small class="mut">${d.length===1?'sessão':'sessões'}</small></div><div><div class="stat">${avg}</div><small class="mut">pontos a menos por sessão, em média</small></div>${best?`<div><div class="stat" style="font-size:20px;max-width:200px">${esc(best[0])}</div><small class="mut">caminho que mais te acalma</small></div>`:''}</div>
+ ${last.length?`<div class="card"><h3>Antes e depois (últimas sessões)</h3><div class="hist">${last.map(x=>`<div title="${esc(x.emo)}"><i style="height:${x.antes/mx*100}%"></i><i style="height:${x.depois/mx*100}%"></i></div>`).join('')}</div><p class="mut" style="font-size:13px">Coral = antes · verde = depois</p></div>`:''}
+ ${kv('O que mais aparece',topN(d.map(x=>x.emo)))}
+ ${kv('Área que mais pesa',topN(d.map(x=>x.area)),k=>AREAS[k]?.t||k)}
+ ${kv('Onde o corpo avisa primeiro',topN(self.flatMap(x=>x.corpo||[])),k=>BODY[k]?.[0]||k)}
+ ${kv('Necessidade mais tocada',topN(self.map(x=>x.nec)))}
+ ${kv('O que mais dispara',topN(self.map(x=>x.gat)))}
+ ${acc('Histórico completo',d.slice().reverse().map(x=>`<div class="entry"><b>${esc(x.emo)}</b> <span class="mut">· ${new Date(x.t).toLocaleDateString('pt-BR')}${x.area!=='outro'?` · ${x.antes} → ${x.depois}`:''}</span>${x.passo?`<br>Passo: ${esc(x.passo)}`:''}${x.result?`<br>Resultado: ${esc(x.result)}`:''}</div>`).join('')+'<p class="mut" style="font-size:13px;margin-top:8px">Fica guardado só neste aparelho.</p>')}${backupCard()}`;bindBackup()}
+function pratica(){const h=new Date().getHours();
+ app.innerHTML=`<h2>Prática diária</h2><p class="mut">5 minutos de manhã e 5 à noite. É a repetição que muda, não só a leitura.</p>
+ ${acc('Check-in da manhã',`<p class="mut">Como estou agora? Qual padrão vou vigiar hoje? Como quero me comportar hoje?</p><textarea id="ck" placeholder="Escreva aqui…">${esc(store.get('checkin',''))}</textarea>`,h<12)}
+ ${acc('Revisão da noite',`<p class="mut">O que eu conduzi bem hoje? O que quero melhorar amanhã?</p><textarea id="rv" placeholder="Escreva aqui…">${esc(store.get('revisao',''))}</textarea>`,h>=19)}
+ ${acc('Treino leve',`<p>Pratique a respiração quando estiver só um pouco estressado, não só no limite. Assim, na hora difícil, o corpo já sabe o caminho.</p><button class="cta" id="tr">Respirar 4-8 agora</button>`)}`;
+ const ck=document.getElementById('ck'),rv=document.getElementById('rv');ck.oninput=()=>store.set('checkin',ck.value);rv.oninput=()=>store.set('revisao',rv.value);document.getElementById('tr').onclick=()=>openBreath(0)}
+
+async function shareApp(){const msg=document.getElementById('shareMsg');const txt='Conheci o &motion, um app gratuito que te guia em minutos quando bate ansiedade, raiva ou tristeza. Seus dados ficam só no seu celular.';
+ try{if(navigator.share){await navigator.share({title:'&motion',text:txt,url:SITE});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt+' '+SITE);msg.textContent='Link copiado. É só colar no WhatsApp.'}catch(e){msg.textContent=txt+' '+SITE}}
+function backupData(){const o={app:'emotion',versao:2,data:new Date().toISOString(),chaves:{}};
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX)){let v=localStorage.getItem(k);try{v=JSON.parse(v)}catch(e){}o.chaves[k]=v}}}catch(e){}
+ return JSON.stringify(o,null,1)}
+/* le o arquivo e devolve {chaves} ou dá erro; aceita tambem o formato antigo (versao 1) */
+function parseCopia(txt){let o;try{o=JSON.parse(txt)}catch(e){throw new Error('formato')}
+ if(!o||typeof o!=='object'||o.app!=='emotion')throw new Error('formato');
+ let ch={};if(o.chaves&&typeof o.chaves==='object'){Object.keys(o.chaves).forEach(k=>{if(k.startsWith(PFX))ch[k]=o.chaves[k]})}
+ else KEYS.forEach(k=>{if(o[k]!=null)ch[PFX+k]=o[k]});
+ const ss=ch[PFX+'sessoes'];if(ss!=null&&!Array.isArray(ss))throw new Error('formato');
+ if(!Object.keys(ch).length)throw new Error('vazio');return ch}
+function applyCopia(ch){const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(PFX))old.push(k)}
+ old.forEach(k=>localStorage.removeItem(k));Object.entries(ch).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));return (store.get('sessoes',[])||[]).length}
+function saveCopia(m){try{const b=new Blob([backupData()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='emotion-copia-'+new Date().toLocaleDateString('sv-SE')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);m('Cópia salva. Guarde o arquivo no Drive, no iCloud ou mande para você mesmo.',1)}catch(e){m('Não deu para salvar a cópia neste navegador. Tente pelo Chrome ou Safari.',0)}}
+function restoreCopia(txt,m,after){let ch;try{ch=parseCopia(txt)}catch(e){m(e.message==='vazio'?'Essa cópia está vazia. Nada foi trocado.':'Esse arquivo não é uma cópia do &motion. Nada foi trocado.',0);return}
+ if(!confirm('Isso troca seus dados atuais pelos da cópia. Continuar?')){m('Nada foi trocado.',0);return}
+ try{const n=applyCopia(ch);m(`Cópia recuperada: ${n} ${n===1?'sessão':'sessões'} no seu histórico.`,1);after&&setTimeout(after,1200)}catch(e){m('Não deu para recuperar a cópia. Tente de novo.',0)}}
+/* bloco dos botoes de copia: usado em Sobre e em Meus padroes */
+function copiaHtml(id){return `<p>Seus dados ficam só neste aparelho. Guarde uma cópia para não perder ao trocar de celular.</p>
+ <button class="cta" id="${id}Save">Salvar cópia</button><button class="cta alt" id="${id}Open">Recuperar cópia</button>
+ <input type="file" id="${id}File" accept=".json,application/json" hidden><p class="bkmsg" id="${id}Msg" role="status" aria-live="polite"></p>`}
+function bindCopia(id,after){const msg=document.getElementById(id+'Msg');const m=(t,ok)=>{msg.textContent=t;msg.className='bkmsg '+(ok?'ok':'err')};
+ const f=document.getElementById(id+'File');
+ document.getElementById(id+'Save').onclick=()=>saveCopia(m);
+ document.getElementById(id+'Open').onclick=()=>{f.value='';f.click()};
+ f.onchange=()=>{const x=f.files[0];if(!x)return;if(x.size>5e6){m('Arquivo grande demais para ser uma cópia do &motion.',0);return}const r=new FileReader();r.onload=()=>restoreCopia(String(r.result),m,after);r.onerror=()=>m('Não deu para ler o arquivo.',0);r.readAsText(x)}}
+function backupCard(){return acc('Salvar ou recuperar cópia',copiaHtml('bk'))}
+function bindBackup(){bindCopia('bk',padroes)}
+function sobre(){app.innerHTML=`<h2>Sobre o &amp;motion</h2>
+ <div class="card"><h3>O que é</h3><p>Um app gratuito de autocuidado emocional. Em 3 a 5 minutos, ele te guia para acalmar o corpo, entender o que disparou a emoção e escolher o que fazer, em casa, no trabalho e na vida pessoal.</p><p class="mut" style="margin:0">Baseado em conceitos conhecidos de inteligência emocional, neurociência e terapia cognitiva, escritos com palavras nossas.</p></div>
+ <div class="card"><h3>Seus dados são só seus</h3><p>Tudo o que você escreve fica guardado <b>apenas neste celular</b>. O &amp;motion não envia nada para servidor nenhum: nem nós, nem ninguém, consegue ver suas sessões.</p><p class="mut" style="margin:0">Se você limpar o navegador ou trocar de celular, o histórico some. Para guardar, use "Salvar cópia" logo abaixo.</p></div>
+ <div class="card" id="copia"><h3>Cópia dos seus dados</h3>${copiaHtml('sb')}</div>
+ <div class="card"><h3>Importante</h3><p>O &amp;motion é uma ferramenta de autocuidado. Ele não faz diagnóstico e não substitui psicólogo, médico ou atendimento de emergência.</p><button class="sos2" data-sos>Em crise? CVV 188 · SAMU 192</button></div>
+ <div class="card"><h3>Quem fez</h3><p style="margin:0">Criado pelo <a class="lk" href="https://www.studioevolutiontech.com.br/" target="_blank" rel="noopener"><b>Studio Evolution Tech</b></a>.<br><span class="mut">Instagram: @studioevolutiontech</span></p></div>
+ <button class="cta alt" id="share">${ic('heart')}Compartilhar o &amp;motion</button><p class="mut" id="shareMsg" style="text-align:center;font-size:14px"></p>`;document.getElementById('share').onclick=shareApp;bindCopia('sb')}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);setHead(h);
+ if(!h.startsWith('e-'))endSess();
+ if(h.startsWith('area-'))area(h.slice(5));else if(h.startsWith('e-'))emo(h.slice(2));else if(h==='pratica')pratica();else if(h==='padroes')padroes();else if(h==='sobre')sobre();else home()}
+document.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-sos]')){document.getElementById('ovSos').classList.add('on');return}
+ const a=ev.target.closest('.acc>button');if(a){const p=a.parentElement;p.classList.toggle('open');a.setAttribute('aria-expanded',p.classList.contains('open'));return}
+ const tl=ev.target.closest('#app [data-tool]');if(tl){tl.dataset.tool==='breath'?openBreath(0):openRelax();return}
+ const b=ev.target.closest('#app [data-go]');if(b)go(b.dataset.go)});
+window.addEventListener('hashchange',route);route();
+document.getElementById('nBack').onclick=()=>{if(!location.hash)return;if(history.length>1)history.back();else go('')};
+document.querySelectorAll('.bar [data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+
+/* abertura */
+const intro=document.getElementById('intro');
+const endIntro=()=>{if(!intro.isConnected)return;intro.classList.add('off');setTimeout(()=>intro.remove(),700)};
+intro.addEventListener('click',endIntro);intro.addEventListener('keydown',e=>{if(e.key==='Enter')endIntro()});setTimeout(endIntro,3800);
+
+/* janelas */
+const ov=id=>document.getElementById(id);
+let ot=[];const oclear=()=>{ot.forEach(clearTimeout);ot=[]};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{oclear();b.closest('.ov').classList.remove('on')});
+const MODES=[{t:'Acalmar 4-8',p:[['Puxe o ar',4],['Solte devagar',8]],i:'Soltar mais devagar do que puxa avisa o cérebro que o perigo passou.'},
+{t:'Focar 4-4',p:[['Puxe o ar',4],['Solte',4]],i:'Ritmo igual para dentro e para fora. Bom antes de uma tarefa ou reunião.'},
+{t:'Coragem',p:[['Puxe com força',2],['Solte com controle',6]],i:'Puxe firme pelo nariz e solte com controle. Bom antes de uma conversa difícil.'}];
+let mode=0;const circ=ov('circ'),cnt=ov('cnt'),phase=ov('phase');
+function drawModes(){ov('bModes').innerHTML=MODES.map((m,i)=>`<button class="chip" aria-pressed="${i===mode}" data-m2="${i}">${m.t}</button>`).join('');ov('bInfo').textContent=MODES[mode].i}
+function resetB(){oclear();phase.textContent='Toque em começar';cnt.textContent='';circ.style.transitionDuration='.4s';circ.style.transform='scale(.55)'}
+ov('bModes').onclick=ev=>{const b=ev.target.closest('[data-m2]');if(!b)return;mode=+b.dataset.m2;drawModes();resetB()};
+function openBreath(m){mode=m;drawModes();resetB();ov('ovBreath').classList.add('on')}
+ov('bBreath').onclick=()=>openBreath(mode);
+ov('bGo').onclick=()=>{oclear();const m=MODES[mode];let t=0;
+ for(let r=0;r<4;r++)m.p.forEach(([txt,sec],j)=>{ot.push(setTimeout(()=>{phase.textContent=`${txt} (${r+1}/4)`;circ.style.transitionDuration=sec+'s';circ.style.transform=j===0?'scale(1)':'scale(.55)'},t*1000));
+  for(let s=0;s<sec;s++)ot.push(setTimeout(()=>{cnt.textContent=s+1},(t+s)*1000));t+=sec});
+ ot.push(setTimeout(()=>{phase.textContent='Pronto. Como está agora?';cnt.textContent=''},t*1000))};
+const PARTS=['Pés','Pernas','Barriga','Mãos e braços','Ombros','Rosto e maxilar'];
+function openRelax(){oclear();ov('rPart').textContent='Pronto?';ov('rPhase').textContent='';ov('ovRelax').classList.add('on')}
+ov('rGo').onclick=()=>{oclear();let t=0;PARTS.forEach(p=>{ot.push(setTimeout(()=>{ov('rPart').textContent=p;ov('rPhase').textContent='Contraia… 5 segundos'},t*1000));
+ ot.push(setTimeout(()=>{ov('rPhase').textContent='Solte… sinta a diferença (10 s)'},(t+5)*1000));t+=15});
+ ot.push(setTimeout(()=>{ov('rPart').textContent='Pronto';ov('rPhase').textContent='Corpo mais leve, cabeça mais clara.'},t*1000))};
+ov('bSos').onclick=()=>ov('ovSos').classList.add('on');
+ov('nHelp').onclick=()=>ov('ovHelp').classList.add('on');
+}
+</script>
+</body>
+</html>
