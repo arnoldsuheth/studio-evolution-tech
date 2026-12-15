@@ -636,8 +636,12 @@ function sobre(){app.innerHTML=`<h2>Sobre o &amp;motion</h2>
  <div class="card"><h3>O que é</h3><p>Um app gratuito de autocuidado emocional. Em 3 a 5 minutos, ele te guia para acalmar o corpo, entender o que disparou a emoção e escolher o que fazer, em casa, no trabalho e na vida pessoal.</p><p class="mut" style="margin:0">Baseado em conceitos conhecidos de inteligência emocional, neurociência e terapia cognitiva, escritos com palavras nossas.</p></div>
  <div class="card"><h3>Seus dados são só seus</h3><p>Tudo o que você escreve fica guardado <b>apenas neste celular</b>. O &amp;motion não envia nada para servidor nenhum: nem nós, nem ninguém, consegue ver suas sessões.</p><p class="mut" style="margin:0">Se você limpar o navegador ou trocar de celular, o histórico some. Para guardar, use "Salvar cópia" logo abaixo.</p></div>
  <div class="card" id="copia"><h3>Cópia dos seus dados</h3>${copiaHtml('sb')}</div>
- <div class="card"><h3>Importante</h3><p>O &amp;motion é uma ferramenta de autocuidado. Ele não faz diagnóstico e não substitui psicólogo, médico ou atendimento de emergência.</p><button class="sos2" data-sos>Em crise? CVV 188 · SAMU 192</button></div>
- <div class="card"><h3>Quem fez</h3><p style="margin:0">Criado pelo <a class="lk" href="https://www.studioevolutiontech.com.br/" target="_blank" rel="noopener"><b>Studio Evolution Tech</b></a>.<br><span class="mut">Instagram: @studioevolutiontech</span></p></div>
+ <div class="card"><h3>Importante</h3><p>O &amp;motion é uma ferramenta de autocuidado. Ele não faz diagnóstico e não substitui psicólogo, médico ou atendimento de emergência.</p>
+ <p>Se você estiver em sofrimento ou pensando em se machucar, ligue <a class="lk" href="tel:188"><b>188</b></a> (CVV, gratuito, 24 horas) ou procure o CAPS ou a UBS mais perto.</p><p class="mut">Também tem chat no site <a class="lk" href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></p><button class="sos2" data-sos>Em crise? CVV 188 · SAMU 192</button></div>
+ <div class="card"><h3>Quem fez</h3><p style="margin:0">Criado por <b>Arnold Suheth</b> · <a class="lk" href="https://www.studioevolutiontech.com.br/" target="_blank" rel="noopener"><b>Studio Evolution Tech</b></a>. 2026.<br><span class="mut">Instagram: @studioevolutiontech</span></p>
+ <!-- Reservado para depois da revisão técnica (deixar invisível até o parecer assinado):
+ <p class="mut" style="margin:8px 0 0">Conteúdo revisado por NOME, psicólogo(a) CRP 00/00000, e NOME, psicanalista.</p>
+ --></div>
  <button class="cta alt" id="share">${ic('heart')}Compartilhar o &amp;motion</button><p class="mut" id="shareMsg" style="text-align:center;font-size:14px"></p>`;document.getElementById('share').onclick=shareApp;bindCopia('sb')}
 function route(){const h=location.hash.slice(1);window.scrollTo(0,0);setHead(h);
  if(!h.startsWith('e-'))endSess();
