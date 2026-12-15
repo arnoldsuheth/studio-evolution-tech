@@ -214,6 +214,7 @@ input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px 
 .zone.on{fill:var(--green)!important;fill-opacity:.88}
 .skin{fill:var(--leaf)}.outl{fill:none;stroke:var(--green);stroke-opacity:.55;stroke-width:2.2;stroke-linejoin:round;pointer-events:none}
 .bkmsg{margin:4px 0 0;font-size:15px;min-height:1.2em}.bkmsg.ok{color:var(--green);font-weight:600}.bkmsg.err{color:var(--sos);font-weight:600}
+.lk.tap{padding:12px 8px;margin:0 -8px}
 .lk{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 </style>
 </head>
@@ -277,7 +278,7 @@ input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px 
    <div class="step"><span class="n">4</span><div><h3>Veja o que mais se repete</h3><p>Tudo fica salvo sozinho. Em "Padrões" você vê o que mais se repete com você: o que mais mexe com você, onde o corpo avisa e o que mais te acalma.</p></div></div>
    <div class="step"><span class="n">5</span><div><h3>Pratique todo dia</h3><p>Em "Prática", escreva um pouco de manhã e à noite. O que muda você é fazer todo dia, não só ler.</p></div></div>
   </div>
-  <div class="card"><h3>Botões de baixo</h3><p><b>Respirar:</b> para se acalmar (4-8), focar (4-4) ou ter coragem. <b>Ajuda:</b> ligar para o CVV 188 ou o SAMU 192. <b>Relaxar</b> fica na tela de início e solta o corpo dos pés ao rosto.</p></div>
+  <div class="card"><h3>Botões de baixo</h3><p><b>Respirar:</b> para se acalmar&nbsp;(4&#8209;8), focar&nbsp;(4&#8209;4) ou ter coragem. <b>Ajuda:</b> ligar para o CVV 188 ou o SAMU 192. <b>Relaxar</b> fica na tela de início e solta o corpo dos pés ao rosto.</p></div>
   <div class="card"><h3>Instalar na tela do celular</h3><p><b>iPhone:</b> no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".<br><b>Android:</b> no Chrome, toque nos 3 pontinhos e depois em "Adicionar à tela inicial".</p>
   <p class="mut">O que você escreve fica guardado só neste celular.</p></div>
 </main></div>
@@ -433,7 +434,8 @@ corpo:{t:'Corpo',r:()=>`<h2>Primeiro, acalme o corpo</h2><p class="mut">${S.ante
   app.querySelectorAll('.zone').forEach(z=>z.onclick=()=>{const k=z.dataset.z;S.corpo=S.corpo.includes(k)?S.corpo.filter(x=>x!==k):[...S.corpo,k];d()});d()}},
 nome:{t:'Nome exato',r:e=>`<h2>Qual palavra mostra melhor o que você sente?</h2><p class="mut">Toque em uma. Dar o nome certo já deixa a emoção mais fraca.</p>${chips(e.esc,S.palavra,'w')}<div id="lv"></div>`,
  b(){const d=()=>{app.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.palavra));
-  document.getElementById('lv').innerHTML=S.palavra?`<div class="live">${WI[S.palavra]||''}</div>${['pânico','fúria','humilhação','luto'].includes(S.palavra)?'<button class="sos2" data-sos>Preciso de ajuda agora: CVV 188 · SAMU 192</button>':''}`:''};
+  document.getElementById('lv').innerHTML=S.palavra?`<div class="live">${WI[S.palavra]||''}</div>${['pânico','fúria','humilhação','luto'].includes(S.palavra)?'<button class="sos2" data-sos>Preciso de ajuda agora: CVV 188 · SAMU 192</button>':''}`:'';
+  const sb=app.querySelector(':scope>.sos2');if(sb)sb.hidden=['pânico','fúria','humilhação','luto'].includes(S.palavra)};
   toggle('[data-w]','data-w',v=>{S.palavra=v;d()});d()},ok:()=>!!S.palavra},
 gat:{t:'Gatilho',r:e=>`<h2>O que fez você sentir isso?</h2><div class="live" style="margin-top:0"><b>Sobre ${esc(lc(e.nome))}:</b> ${e.gat}</div><p class="mut">Toque no que mais parece com o que aconteceu.</p>${chips(Object.keys(GAT[e.area]),S.gat,'g')}<div id="lv"></div>`,
  b(e){const d=()=>{app.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.gat));document.getElementById('lv').innerHTML=S.gat?`<div class="live">${GAT[e.area][S.gat]}</div>`:''};
@@ -484,7 +486,7 @@ function acaoB(e){
   app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,mx=[5,4,3,2,1][k];S.g[k]=Math.min(S.g[k]+1,mx);b.classList.toggle('done',S.g[k]>=mx);b.querySelector('b').textContent=`${S.g[k]}/${mx}`});
   const f=['f1','f2','f3'].map(x=>document.getElementById(x));if(document.getElementById('scr')){const sc=()=>{S.f1=f[0]?.value.trim()||'';S.f2=f[1]?.value.trim()||'';S.f3=f[2]?.value.trim()||'';
    const txt=e.area==='profissional'?`"Quero falar com você sobre uma coisa. ${S.f1?'Aconteceu que '+lc(trim(S.f1))+'. ':''}${S.f2?'Isso fez com que '+lc(trim(S.f2))+'. ':''}${S.f3?'Daqui pra frente, eu espero '+lc(trim(S.f3))+'. ':''}Posso contar com você?"`
-    :`"${S.f1?'Quando '+lc(trim(S.f1))+', ':''}eu me senti ${S.palavra||lc(e.nome)}${S.nec?', porque preciso de '+lc(S.nec):''}. ${S.f3?'Você poderia '+lc(trim(S.f3))+'?':''}"`;
+    :`"${S.f1?'Quando '+lc(trim(S.f1))+', ':''}eu ${S.palavra==='sem graça'?'fiquei sem graça':S.palavra?'senti '+S.palavra:'fiquei mal'}${S.nec?', porque preciso de '+lc(S.nec):''}. ${S.f3?'Você poderia '+lc(trim(S.f3))+'?':''}"`;
    document.getElementById('scr').innerHTML=`<p class="mut" style="margin:6px 0 0">Sua frase pronta:</p><div class="script" id="sct">${esc(txt)}</div><button class="copy" id="cp">Copiar frase</button>`;
    document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='Copiado'}catch(x){ev.target.textContent='Segure o texto para copiar'}}};
    f.forEach(x=>x&&(x.oninput=sc));sc()}}
@@ -594,7 +596,7 @@ function padroes(){
  const last=self.slice(-12),mx=10;
  const kv=(t,list,map=x=>x)=>`<div class="card"><h3>${t}</h3>${list.length?list.map(([k,v])=>`<div class="kv"><span>${esc(map(k))}</span><b>${v}x</b></div>`).join(''):'<p class="mut">Nada ainda.</p>'}</div>`;
  app.innerHTML=`<h2>Meus padrões</h2>
- <p class="mut">Aqui você vê o que mais se repete com você.</p><div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="stat">${d.length}</div><small class="mut">${d.length===1?'vez':'vezes'}</small></div><div><div class="stat">${avg}</div><small class="mut">pontos a menos cada vez, em média</small></div>${best?`<div><div class="stat" style="font-size:20px;max-width:200px">${esc(best[0])}</div><small class="mut">o que mais te acalma</small></div>`:''}</div>
+ <p class="mut">Aqui você vê o que mais se repete com você.</p><div class="card" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="stat">${d.length}</div><small class="mut">${d.length===1?'vez':'vezes'}</small></div><div><div class="stat">${avg}</div><small class="mut">pontos a menos cada vez, em média</small></div>${best?`<div style="flex:1 1 100%"><div class="stat" style="font-size:20px">${esc(best[0])}</div><small class="mut">o que mais te acalma</small></div>`:''}</div>
  ${last.length?`<div class="card"><h3>Antes e depois (últimas vezes)</h3><div class="hist">${last.map(x=>`<div title="${esc(x.emo)}"><i style="height:${x.antes/mx*100}%"></i><i style="height:${x.depois/mx*100}%"></i></div>`).join('')}</div><p class="mut" style="font-size:13px">Barra laranja = antes · barra verde = depois</p></div>`:''}
  ${kv('O que mais aparece',topN(d.map(x=>x.emo)))}
  ${kv('Parte da vida que mais pesa',topN(d.map(x=>x.area)),k=>AREAS[k]?.t||k)}
@@ -644,7 +646,7 @@ function sobre(){app.innerHTML=`<h2>Sobre o &amp;motion</h2>
  <div class="card"><h3>Seus dados são só seus</h3><p>Tudo o que você escreve fica guardado <b>apenas neste celular</b>. O &amp;motion não manda o que você escreve para lugar nenhum. Ninguém consegue ver o que você fez aqui, nem nós.</p><p class="mut" style="margin:0">Se você limpar o navegador ou trocar de celular, tudo some. Para não perder, toque em "Salvar cópia" logo abaixo.</p></div>
  <div class="card" id="copia"><h3>Cópia dos seus dados</h3>${copiaHtml('sb')}</div>
  <div class="card"><h3>Importante</h3><p>O &amp;motion ajuda você a se cuidar. Ele não diz se você tem uma doença. Ele não substitui psicólogo, médico ou atendimento de emergência.</p>
- <p>Se você estiver sofrendo muito ou pensando em se machucar, ligue <a class="lk" href="tel:188"><b>188</b></a> (CVV, grátis, 24 horas). Ou procure o CAPS ou o posto de saúde (UBS) mais perto.</p><p class="mut">Também dá para conversar por escrito no site <a class="lk" href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></p><button class="sos2" data-sos>Em crise? CVV 188 · SAMU 192</button></div>
+ <p>Se você estiver sofrendo muito ou pensando em se machucar, ligue <a class="lk tap" href="tel:188"><b>188</b></a> (CVV, grátis, 24 horas). Ou procure o CAPS ou o posto de saúde (UBS) mais perto.</p><p class="mut">Também dá para conversar por escrito no site <a class="lk" href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></p><button class="sos2" data-sos>Em crise? CVV 188 · SAMU 192</button></div>
  <div class="card"><h3>Quem fez</h3><p style="margin:0">Criado por <b>Arnold Suheth</b> · <a class="lk" href="https://www.studioevolutiontech.com.br/" target="_blank" rel="noopener"><b>Studio Evolution Tech</b></a>. 2026.<br><span class="mut">Instagram: @studioevolutiontech</span></p>
  <!-- Reservado para depois da revisão técnica (deixar invisível até o parecer assinado):
  <p class="mut" style="margin:8px 0 0">Conteúdo revisado por NOME, psicólogo(a) CRP 00/00000, e NOME, psicanalista.</p>
