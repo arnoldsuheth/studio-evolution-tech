@@ -548,7 +548,7 @@ function setHead(h){const t=document.getElementById('hdT'),bk=document.getElemen
  document.querySelectorAll('.bar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===h))}
 /* ---------- telas ---------- */
 function home(){
- const d=store.get('sessoes',[]);const last=d.slice(-7);const drop=last.filter(x=>x.antes!=null).reduce((a,x)=>a+(x.antes-x.depois),0);
+ const d=lerSessoes();const last=d.slice(-7);const drop=last.filter(x=>x.antes!=null).reduce((a,x)=>a+(x.antes-x.depois),0);
  const h=new Date().getHours(),oi=h<12?'Bom dia.':h<18?'Boa tarde.':'Boa noite.';const u=d[d.length-1];
  app.innerHTML=`<p class="hello">${oi}</p>
  <p class="mut">Às vezes a emoção chega forte e rápido. Aqui você ganha um tempo para pensar antes de agir.</p>
@@ -577,9 +577,16 @@ function area(k){const a=AREAS[k];if(!a)return home();
  <div id="lst">${areaList(k)}</div>`;
  const q=document.getElementById('q');q.oninput=()=>{const on=!!q.value.trim();app.querySelector('.atabs').classList.toggle('all',on);document.getElementById('lst').innerHTML=(on?'<p class="mut" style="font-size:13px;margin:8px 0 0">Resultado em todas as listas</p>':'')+areaList(k,q.value)};
 }
+/* sessoes antigas guardam nomes velhos: traduz so na leitura (nao regrava o aparelho) */
+const VELHO={'Comparação com outros':'Me comparei com outros','Sem motivo claro':'Não sei o motivo','Cobrança de cima':'Cobrança do chefe','Excesso de tarefas':'Tarefa demais','Cliente ou conflito':'Cliente ou briga',
+'Autonomia':'Liberdade','Conexão':'Companhia',
+'Soltar: não depende de mim':'Deixar para lá: não depende de mim','Parte depende, parte não':'Parte depende de mim, parte não',
+'Perguntar o que foi cruzado':'Perguntar o que incomodou','Reconhecer antes de explicar':'Entender antes de explicar','Dar clareza do próximo passo':'Explicar o próximo passo','Só estar presente':'Só ficar perto','Reconhecer a perda':'Dizer que entende a perda','Comentar o que você percebeu':'Dizer o que você notou','Abrir espaço sem pressionar':'Deixar ele à vontade para falar'};
+const nv=v=>VELHO[v]||v;
+const lerSessoes=()=>store.get('sessoes',[]).map(x=>({...x,emo:E.find(z=>z.id===x.id)?.nome||x.emo,gat:nv(x.gat),nec:nv(x.nec),rota:nv(x.rota)}));
 function topN(arr,n=3){const c={};arr.forEach(x=>{if(x)c[x]=(c[x]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 function padroes(){
- const d=store.get('sessoes',[]);const self=d.filter(x=>x.area!=='outro');
+ const d=lerSessoes();const self=d.filter(x=>x.area!=='outro');
  if(!d.length){app.innerHTML=`<h2>Meus padrões</h2><p class="mut">Aqui você vê o que mais se repete com você.</p><div class="card"><p>Ainda não tem nada aqui. Use o app algumas vezes e aqui vai aparecer:</p><p class="mut">o que mais mexe com você, em que parte da vida, onde o corpo avisa primeiro, do que você mais precisa e o que mais te acalma.</p></div><button class="cta" data-go="">Usar pela primeira vez</button>${backupCard()}`;bindBackup();return}
  const avg=self.length?(self.reduce((a,x)=>a+(x.antes-x.depois),0)/self.length).toFixed(1).replace('.',','):'0';
  const rotas={};self.forEach(x=>{if(!x.rota)return;(rotas[x.rota]=rotas[x.rota]||[]).push(x.antes-x.depois)});
