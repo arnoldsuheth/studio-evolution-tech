@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1530">
 <title>Pagamento · Studio Evolution Tech</title>
 <meta property="og:title" content="Pagamento · Studio Evolution Tech">
 <meta property="og:description" content="Toque para ver o valor e copiar o código Pix.">
@@ -10,15 +11,19 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="apple-touch-icon" href="../apple-touch-icon-v2.png">
 <style>
-*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;touch-action:manipulation;overflow-x:clip}
-html{background:#0b1530}body{min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 80% 0%,#1d4ed8,#0b1530 60%) fixed;color:#0f1a33;display:flex;justify-content:center;padding:28px 16px 40px}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;touch-action:manipulation;overflow-x:clip;background:#0B1530}
+body{min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0B1530;color:#0f1a33;display:flex;justify-content:center;padding:28px 16px 40px}
 .w{width:100%;max-width:440px}
-.marca{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 4px 18px}.marca svg{width:34px;height:34px}.marca b{font-size:13px;letter-spacing:4px}.marca span{display:block;font-size:12px;color:#9fb8e8;letter-spacing:0}
+/* cabeçalho centralizado: logo em cima, nome embaixo (o padding-left compensa o espaço da última letra) */
+.marca{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;margin:0 0 20px}
+.marca svg{width:40px;height:40px;display:block;margin-bottom:10px}
+.marca b{font-size:13px;letter-spacing:.3em;padding-left:.3em;white-space:nowrap}
+.marca span{display:block;font-size:13px;color:#9fb8e8;margin-top:4px}
 .c{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px #0007}
 .lin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1.5px dashed #e1e7f2;font-size:16px}
 .lin small{display:block;color:#5b6b85;font-size:14px;margin-top:2px}.lin b{text-align:right}
-.num{background:#f4f8ff;color:#5b6b85;font-size:14px}
-.pix{display:flex;align-items:center;gap:8px;font-weight:800;color:#0f766e}.pix i{width:20px;height:20px;background:#32bcad;transform:rotate(45deg);border-radius:5px;display:inline-block}
+.cab{background:#f4f8ff}.cab .tt{font-weight:800;font-size:17px}
+.pix{display:flex;align-items:center;gap:8px;font-weight:800;color:#0f766e}.pix svg{width:22px;height:22px;display:block;flex:none}
 .tot{font-size:18px;font-weight:800}.tot b{font-size:30px;white-space:nowrap}
 .acoes{padding:20px 22px 22px;display:grid;gap:12px}
 .bt{width:100%;min-height:64px;border-radius:18px;border:0;display:flex;align-items:center;gap:14px;padding:10px 16px;cursor:pointer;text-decoration:none;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .2s,background .25s}
@@ -26,6 +31,7 @@ html{background:#0b1530}body{min-height:100vh;font-family:Inter,system-ui,-apple
 .bt:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 .dica{font-size:14px;color:#5b6b85;text-align:center;line-height:1.4}
 @keyframes brilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+/* padrão D (aprovado): pílula; principal azul em degradê (verde ao concluir); secundários brancos com bolinha colorida e seta */
 .v-d .bt{border-radius:999px;min-height:58px;padding:8px 20px 8px 9px;gap:12px}.v-d .bt .ic{width:42px;height:42px;border-radius:50%}
 .v-d .copiar{border:1.5px solid transparent;background:linear-gradient(135deg,#1E3A8A,#3B82F6) border-box;color:#fff;box-shadow:0 10px 24px #1e3a8a55;position:relative;overflow:hidden}.v-d .copiar .ic{background:rgba(255,255,255,.2)}
 .v-d .copiar::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:brilho 3.2s ease-in-out infinite;pointer-events:none}
@@ -36,14 +42,14 @@ html{background:#0b1530}body{min-height:100vh;font-family:Inter,system-ui,-apple
 #qr{display:flex;justify-content:center;padding:6px 0 2px}#qr[hidden]{display:none}#qr img{width:200px;height:200px;image-rendering:pixelated}
 .dica,.ft,.lin,.erro{text-wrap:pretty}
 .bt .tx{min-width:0}
-@media (max-width:360px){.marca b{letter-spacing:2px}.v-d .bt{gap:10px;padding-right:14px}.v-d .bt .ic{width:38px;height:38px}.v-d .bt b{font-size:16px;white-space:nowrap}.v-d .bt small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v-d .ja::after,.v-d .qrb::after{display:none}.tot b{font-size:26px}}
+@media (max-width:360px){.marca b{letter-spacing:.2em;padding-left:.2em}.lin{padding:16px 18px}.acoes{padding:18px 18px 20px}.v-d .bt{gap:10px;padding-right:14px}.v-d .bt .ic{width:38px;height:38px}.v-d .bt b{font-size:16px;white-space:nowrap}.v-d .bt small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v-d .ja::after,.v-d .qrb::after{font-size:22px}.v-d .bt .tx{min-width:0;flex:1}.tot b{font-size:26px}}
 .ft{color:#9fb8e8;text-align:center;font-size:12px;margin-top:18px;line-height:1.5}
 .erro{padding:30px 22px;text-align:center;font-size:16px}
 </style></head><body><div class="w">
-<div class="marca"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="38" width="13" height="20" rx="3.5" fill="#1E3A8A"/><rect x="25.5" y="26" width="13" height="32" rx="3.5" fill="#3B82F6"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg>
-<div><b>STUDIO EVOLUTION TECH</b><span>Pagamento seguro por Pix</span></div></div>
+<div class="marca"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="6" y="38" width="13" height="20" rx="3.5" fill="#1E3A8A"/><rect x="25.5" y="26" width="13" height="32" rx="3.5" fill="#3B82F6"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg>
+<b>STUDIO EVOLUTION TECH</b><span>Pagamento seguro por Pix</span></div>
 <div class="c v-d" id="c"></div>
-<p class="ft">O valor já vem certo no código. Confira no app do banco o nome Arnold Suheth antes de confirmar.</p>
+<p class="ft">Antes de confirmar, confira no app do banco o nome Arnold Suheth.</p>
 </div>
 <script src="../ainodelite/qrcode.js"></script>
 <script>
@@ -70,25 +76,35 @@ function brcode(chave, nome, cidade, valor, txid) {
 (function(){
 const q=new URLSearchParams(location.search),c=document.getElementById('c');
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const cent=parseInt(q.get('v')||'0',10),nome=q.get('n')||'',ref=q.get('r')||'Pagamento',venc=q.get('d')||'',id=(q.get('id')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
+const cent=parseInt(q.get('v')||'0',10),nome=q.get('n')||'',venc=q.get('d')||'',id=(q.get('id')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
+let ref=q.get('r')||'Pagamento';
+// "Mensalidade 1 de 6": vem de p (qual) e t (total). Links antigos traziam "1/6" no fim do r.
+let pa=parseInt(q.get('p')||'',10),pt=parseInt(q.get('t')||'',10);
+const m=ref.match(/\s+(\d{1,2})\/(\d{1,2})$/);if(m){ref=ref.slice(0,m.index)||'Pagamento';if(!(pa>0)){pa=+m[1];pt=+m[2]}}
+const parc=pa>0?('Mensalidade '+pa+(pt>=pa?' de '+pt:'')):'';
 if(!(cent>0)){c.innerHTML='<p class="erro">Link de pagamento incompleto. Fale com o Studio Evolution Tech.</p>';document.querySelector('.ft').hidden=true;return}
 const valor=(cent/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const dv=/^\d{4}-\d{2}-\d{2}$/.test(venc)?venc.slice(8)+'/'+venc.slice(5,7)+'/'+venc.slice(0,4):'';
 const OK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+// símbolo oficial do Pix (manual da marca do Banco Central), na cor #32BCAD
+const PIX='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M5.283 18.36a3.5 3.5 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.5 3.5 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.5 3.5 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.5 3.5 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.48 2.48 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.48 2.48 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.48 2.48 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.48 2.48 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg>';
+// o id (ex.: AP1) só vai por dentro, no identificador do Pix
 const codigo=brcode('+5527999998911','ARNOLD SUHETH','VITORIA',cent/100,id.replace(/-/g,'')||'***');
-const zap='https://wa.me/5527999998911?text='+encodeURIComponent('Oi! Paguei: '+ref+(nome?' ('+nome+')':'')+' · R$ '+valor+'. Segue o comprovante.');
-c.innerHTML=(id?'<div class="lin num"><span>Nº do pagamento</span><span>'+esc(id)+'</span></div>':'')+
- '<div class="lin"><div>'+esc(ref)+(nome?'<small>'+esc(nome)+'</small>':'')+'</div></div>'+
+const oque=parc?'Paguei a '+parc.toLowerCase()+' do '+ref:'Paguei: '+ref;
+const zap='https://wa.me/5527999998911?text='+encodeURIComponent('Oi! '+oque+(nome?' ('+nome+')':'')+' · R$ '+valor+'. Segue o comprovante.');
+// cabeçalho: "Mensalidade 1 de 6" em destaque; embaixo o plano e o nome
+const sub=parc?[ref,nome].filter(Boolean).join(' · '):nome;
+c.innerHTML='<div class="lin cab"><div><span class="tt">'+esc(parc||ref)+'</span>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div></div>'+
  (dv?'<div class="lin"><span>Vencimento</span><b>'+dv+'</b></div>':'')+
- '<div class="lin"><span>Pagar com</span><span class="pix"><i></i>Pix</span></div>'+
+ '<div class="lin"><span>Pagar com</span><span class="pix">'+PIX+'Pix</span></div>'+
  '<div class="lin tot"><span>Total</span><b>R$ '+valor+'</b></div>'+
  '<div class="acoes"><button class="bt copiar" id="cp" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="tx"><b>Copiar código Pix</b><small>O valor já vai junto</small></span></button>'+
- '<p class="dica">Depois de copiar, abra o app do banco, escolha <b>Pix Copia e Cola</b> e cole.</p>'+
- '<a class="bt ja" href="'+zap+'"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tx"><b>Já paguei</b><small>Avisar pelo WhatsApp</small></span></a>'+
+ '<p class="dica">Depois de copiar, abra o app do banco, escolha <b style="white-space:nowrap">Pix Copia e Cola</b> e cole.</p>'+
+ '<a class="bt ja" href="'+zap+'"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12v18.4l-3-1.9-3 1.9-3-1.9-3 1.9z"/><path d="m8.8 11.2 2.2 2.2 4.2-4.4"/></svg></span><span class="tx"><b>Já paguei</b><small>Mandar o comprovante</small></span></a>'+
  '<button class="bt qrb" id="qrb" type="button" aria-expanded="false"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/></svg></span><span class="tx"><b>Mostrar QR Code</b><small>Para pagar com a câmera</small></span></button><div id="qr" hidden></div></div>';
 const b=document.getElementById('cp');
 b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(codigo);ok=true}catch(e){const t=document.createElement('textarea');t.value=codigo;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99999);try{ok=document.execCommand('copy')}catch(_){}t.remove()}
- const tx=b.querySelector('.tx'),ic=b.querySelector('.ic');if(ok){tx.innerHTML='<b>Código copiado!</b><small>Agora cole no app do banco</small>';ic.innerHTML=OK;b.classList.add('ok')}else{tx.innerHTML='<b>Não deu para copiar</b><small>Use o QR Code abaixo</small>';abrirQR(true)}};
+ const tx=b.querySelector('.tx'),ic=b.querySelector('.ic');if(ok){tx.innerHTML='<b>Código copiado!</b><small>Agora cole no app do banco</small>';ic.innerHTML=OK;b.classList.add('ok');const dc=c.querySelector('.dica');if(dc)dc.hidden=true}else{tx.innerHTML='<b>Não deu para copiar</b><small>Use o QR Code abaixo</small>';abrirQR(true)}};
 const qb=document.getElementById('qrb'),qd=document.getElementById('qr');function abrirQR(v){qd.hidden=!v;qb.setAttribute('aria-expanded',v);qb.querySelector('b').textContent=v?'Esconder QR Code':'Mostrar QR Code';if(v)qd.scrollIntoView({behavior:'smooth',block:'nearest'})}
 qb.onclick=()=>abrirQR(qd.hidden);
 try{const qr=qrcode(0,'M');qr.addData(codigo);qr.make();document.getElementById('qr').innerHTML=qr.createImgTag(6,8)}catch(e){}
