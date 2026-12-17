@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pagamento · Studio Evolution Tech</title>
+<meta property="og:title" content="Pagamento · Studio Evolution Tech">
+<meta property="og:description" content="Toque para ver o valor e copiar o código Pix.">
+<meta property="og:image" content="https://www.studioevolutiontech.com.br/pagar/cartao.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="apple-touch-icon" href="../apple-touch-icon-v2.png">
+<style>
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;touch-action:manipulation;overflow-x:clip}
+html{background:#0b1530}body{min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 80% 0%,#1d4ed8,#0b1530 60%) fixed;color:#0f1a33;display:flex;justify-content:center;padding:28px 16px 40px}
+.w{width:100%;max-width:440px}
+.marca{display:flex;align-items:center;gap:12px;color:#fff;margin:4px 4px 18px}.marca svg{width:34px;height:34px}.marca b{font-size:13px;letter-spacing:4px}.marca span{display:block;font-size:12px;color:#9fb8e8;letter-spacing:0}
+.c{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px #0007}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1.5px dashed #e1e7f2;font-size:16px}
+.lin small{display:block;color:#5b6b85;font-size:14px;margin-top:2px}.lin b{text-align:right}
+.num{background:#f4f8ff;color:#5b6b85;font-size:14px}
+.pix{display:flex;align-items:center;gap:8px;font-weight:800;color:#0f766e}.pix i{width:20px;height:20px;background:#32bcad;transform:rotate(45deg);border-radius:5px;display:inline-block}
+.tot{font-size:18px;font-weight:800}.tot b{font-size:30px;white-space:nowrap}
+.acoes{padding:20px 22px 22px;display:grid;gap:12px}
+.bt{width:100%;min-height:64px;border-radius:18px;border:0;display:flex;align-items:center;gap:14px;padding:10px 16px;cursor:pointer;text-decoration:none;font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .2s,background .25s}
+.bt:active{transform:scale(.98)}.bt .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}.bt .tx{display:flex;flex-direction:column;line-height:1.2}.bt b{font-size:17px;font-weight:800}.bt small{font-size:13px;opacity:.8;margin-top:2px}
+.bt:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+.dica{font-size:14px;color:#5b6b85;text-align:center;line-height:1.4}
+@keyframes brilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.v-d .bt{border-radius:999px;min-height:58px;padding:8px 20px 8px 9px;gap:12px}.v-d .bt .ic{width:42px;height:42px;border-radius:50%}
+.v-d .copiar{border:1.5px solid transparent;background:linear-gradient(135deg,#1E3A8A,#3B82F6) border-box;color:#fff;box-shadow:0 10px 24px #1e3a8a55;position:relative;overflow:hidden}.v-d .copiar .ic{background:rgba(255,255,255,.2)}
+.v-d .copiar::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:brilho 3.2s ease-in-out infinite;pointer-events:none}
+.v-d .copiar.ok{background:linear-gradient(135deg,#0f8a4f,#22c55e) border-box;box-shadow:0 10px 24px #0f8a4f55}.v-d .copiar.ok::after{display:none}
+.v-d .ja,.v-d .qrb{background:#fff;color:#0f1a33;border:1.5px solid #d6e2f5;box-shadow:0 4px 14px #1e3a8a14}.v-d .ja .ic{background:#0f8a4f;color:#fff}.v-d .qrb .ic{background:#3B82F6;color:#fff}
+.v-d .ja::after,.v-d .qrb::after{content:"\203A";margin-left:auto;font-size:26px;color:#9fb0cc}
+@media (prefers-reduced-motion:reduce){.v-d .copiar::after{animation:none;display:none}}
+#qr{display:flex;justify-content:center;padding:6px 0 2px}#qr[hidden]{display:none}#qr img{width:200px;height:200px;image-rendering:pixelated}
+.dica,.ft,.lin,.erro{text-wrap:pretty}
+.bt .tx{min-width:0}
+@media (max-width:360px){.marca b{letter-spacing:2px}.v-d .bt{gap:10px;padding-right:14px}.v-d .bt .ic{width:38px;height:38px}.v-d .bt b{font-size:16px;white-space:nowrap}.v-d .bt small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v-d .ja::after,.v-d .qrb::after{display:none}.tot b{font-size:26px}}
+.ft{color:#9fb8e8;text-align:center;font-size:12px;margin-top:18px;line-height:1.5}
+.erro{padding:30px 22px;text-align:center;font-size:16px}
+</style></head><body><div class="w">
+<div class="marca"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="38" width="13" height="20" rx="3.5" fill="#1E3A8A"/><rect x="25.5" y="26" width="13" height="32" rx="3.5" fill="#3B82F6"/><path d="M45 58V16l6.5-10L58 16v42z" fill="#22D3EE"/></svg>
+<div><b>STUDIO EVOLUTION TECH</b><span>Pagamento seguro por Pix</span></div></div>
+<div class="c v-d" id="c"></div>
+<p class="ft">O valor já vem certo no código. Confira no app do banco o nome Arnold Suheth antes de confirmar.</p>
+</div>
+<script src="../ainodelite/qrcode.js"></script>
+<script>
+// Pix copia e cola (BR Code) com valor e identificador. Mesma conta do pix-copia-e-cola.py.
+function campo(id, v) { return id + String(v.length).padStart(2, "0") + v; }
+function crc16(s) {
+  let c = 0xffff;
+  for (const b of new TextEncoder().encode(s)) {
+    c ^= b << 8;
+    for (let i = 0; i < 8; i++) { c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1); c &= 0xffff; }
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+function brcode(chave, nome, cidade, valor, txid) {
+  const limpo = (t, n) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().slice(0, n);
+  const mai = campo("00", "br.gov.bcb.pix") + campo("01", chave);
+  let s = campo("00", "01") + campo("26", mai) + campo("52", "0000") + campo("53", "986");
+  if (valor) s += campo("54", valor.toFixed(2));
+  s += campo("58", "BR") + campo("59", limpo(nome, 25)) + campo("60", limpo(cidade, 15));
+  s += campo("62", campo("05", (txid || "***").replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***")) + "6304";
+  return s + crc16(s);
+}
+
+(function(){
+const q=new URLSearchParams(location.search),c=document.getElementById('c');
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const cent=parseInt(q.get('v')||'0',10),nome=q.get('n')||'',ref=q.get('r')||'Pagamento',venc=q.get('d')||'',id=(q.get('id')||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,20);
+if(!(cent>0)){c.innerHTML='<p class="erro">Link de pagamento incompleto. Fale com o Studio Evolution Tech.</p>';document.querySelector('.ft').hidden=true;return}
+const valor=(cent/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const dv=/^\d{4}-\d{2}-\d{2}$/.test(venc)?venc.slice(8)+'/'+venc.slice(5,7)+'/'+venc.slice(0,4):'';
+const OK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+const codigo=brcode('+5527999998911','ARNOLD SUHETH','VITORIA',cent/100,id.replace(/-/g,'')||'***');
+const zap='https://wa.me/5527999998911?text='+encodeURIComponent('Oi! Paguei: '+ref+(nome?' ('+nome+')':'')+' · R$ '+valor+'. Segue o comprovante.');
+c.innerHTML=(id?'<div class="lin num"><span>Nº do pagamento</span><span>'+esc(id)+'</span></div>':'')+
+ '<div class="lin"><div>'+esc(ref)+(nome?'<small>'+esc(nome)+'</small>':'')+'</div></div>'+
+ (dv?'<div class="lin"><span>Vencimento</span><b>'+dv+'</b></div>':'')+
+ '<div class="lin"><span>Pagar com</span><span class="pix"><i></i>Pix</span></div>'+
+ '<div class="lin tot"><span>Total</span><b>R$ '+valor+'</b></div>'+
+ '<div class="acoes"><button class="bt copiar" id="cp" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="tx"><b>Copiar código Pix</b><small>O valor já vai junto</small></span></button>'+
+ '<p class="dica">Depois de copiar, abra o app do banco, escolha <b>Pix Copia e Cola</b> e cole.</p>'+
+ '<a class="bt ja" href="'+zap+'"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tx"><b>Já paguei</b><small>Avisar pelo WhatsApp</small></span></a>'+
+ '<button class="bt qrb" id="qrb" type="button" aria-expanded="false"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v.01"/></svg></span><span class="tx"><b>Mostrar QR Code</b><small>Para pagar com a câmera</small></span></button><div id="qr" hidden></div></div>';
+const b=document.getElementById('cp');
+b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(codigo);ok=true}catch(e){const t=document.createElement('textarea');t.value=codigo;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99999);try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+ const tx=b.querySelector('.tx'),ic=b.querySelector('.ic');if(ok){tx.innerHTML='<b>Código copiado!</b><small>Agora cole no app do banco</small>';ic.innerHTML=OK;b.classList.add('ok')}else{tx.innerHTML='<b>Não deu para copiar</b><small>Use o QR Code abaixo</small>';abrirQR(true)}};
+const qb=document.getElementById('qrb'),qd=document.getElementById('qr');function abrirQR(v){qd.hidden=!v;qb.setAttribute('aria-expanded',v);qb.querySelector('b').textContent=v?'Esconder QR Code':'Mostrar QR Code';if(v)qd.scrollIntoView({behavior:'smooth',block:'nearest'})}
+qb.onclick=()=>abrirQR(qd.hidden);
+try{const qr=qrcode(0,'M');qr.addData(codigo);qr.make();document.getElementById('qr').innerHTML=qr.createImgTag(6,8)}catch(e){}
+})();
+</script></body></html>
